@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# CampusCart
+# Local embedded PostgreSQL data directory
+/.pgdata/
+# Locally-stored uploads (dev image adapter)
+/public/uploads/
+# Generated deliverables that are rebuilt from source
+/docs/generated/
+
+# Keep the example env committed so a fresh clone knows what to set
+!.env.example
+
+# Prisma generated client (rebuilt by `npm run db:generate`)
+/src/generated/

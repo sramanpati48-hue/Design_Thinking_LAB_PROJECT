@@ -1,0 +1,506 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  CampusCart — a college-exclusive, student-to-student marketplace
+//
+//  Design notes that are easy to miss when reading the models:
+//
+//  1. MONEY IS STORED AS INTEGER PAISE, never as Float or Decimal-as-float.
+//     Floating point cannot represent 0.1 exactly, so repeated arithmetic on
+//     rupee floats drifts. `priceInPaise = 29900` means ₹299.00, exactly.
+//
+//  2. ORDERS SPLIT PER SELLER. One checkout (`Order`) fans out into one
+//     `SubOrder` per seller, because each seller is a separate human who must
+//     be met separately and who confirms their own handoff with their own
+//     pickup code. A flat Order → OrderItem model cannot express "the textbook
+//     arrived but the calculator seller never showed up".
+//
+//  3. THE PLATFORM NEVER HOLDS MONEY. There is deliberately no Payment or
+//     Transaction table. Buyer and seller settle in cash or UPI when they meet.
+//     Collecting and settling funds would make CampusCart a payment aggregator
+//     under RBI rules, which requires a licence and per-seller KYC.
+//
+//  4. PRODUCTS ARE SOFT-DELETED (status REMOVED), never hard-deleted, because
+//     completed orders must keep pointing at what was actually sold.
+// ─────────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── Enumerations ─────────────────────────────────────────────────────────────
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+/// Physical condition of a second-hand item, worst to best is POOR → NEW.
+enum Condition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+  POOR
+}
+
+/// Lifecycle of a listing.
+///   DRAFT    — being written, not visible to anyone else
+///   ACTIVE   — on sale
+///   RESERVED — held for a buyer with a live sub-order; invisible to new buyers
+///   SOLD     — handover confirmed
+///   REMOVED  — withdrawn by the seller or taken down by an admin
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  RESERVED
+  SOLD
+  REMOVED
+}
+
+/// Lifecycle of one seller's half of an order.
+///   PENDING   — buyer placed it, seller has not responded
+///   CONFIRMED — seller accepted, meeting being arranged
+///   READY     — meeting time and place agreed
+///   COMPLETED — pickup code verified, goods and money exchanged
+///   CANCELLED — called off by either side
+///   EXPIRED   — the reservation window elapsed with no handover
+enum SubOrderStatus {
+  PENDING
+  CONFIRMED
+  READY
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+
+enum NotificationType {
+  ORDER_PLACED
+  ORDER_CONFIRMED
+  PICKUP_READY
+  ORDER_COMPLETED
+  ORDER_CANCELLED
+  RESERVATION_EXPIRING
+  RESERVATION_EXPIRED
+  ITEM_SOLD
+  NEW_REVIEW
+  LISTING_REMOVED
+}
+
+enum ReportReason {
+  PROHIBITED_ITEM
+  MISLEADING
+  SPAM
+  OFFENSIVE
+  SCAM
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  ACTIONED
+  DISMISSED
+}
+
+// ── Identity ─────────────────────────────────────────────────────────────────
+// User / Session / Account / Verification are the shape Better Auth expects.
+// The campus-specific columns are additions on User.
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // ── Campus identity ──
+  /// Institute roll number. Unique, and validated against a configured regex at
+  /// signup. The email domain alone is not proof of enrolment — alumni keep
+  /// their addresses for life — so this is the second half of the campus gate.
+  rollNumber String  @unique
+  department String
+  hostel     String?
+
+  /// Revealed to the counterparty only once a sub-order is CONFIRMED.
+  phone String?
+
+  /// UPI VPA, used to build a `upi://pay` deep link on the buyer's order page.
+  /// The link opens the buyer's own UPI app and pays the seller directly; no
+  /// money passes through CampusCart.
+  upiId String?
+
+  bio  String?
+  role UserRole @default(STUDENT)
+
+  isBanned   Boolean   @default(false)
+  bannedAt   DateTime?
+  banReason  String?
+
+  /// Denormalised so listing cards can show a seller's rating without a join.
+  /// Recomputed inside the same transaction that writes a Review.
+  ratingAvg   Float @default(0)
+  ratingCount Int   @default(0)
+
+  sessions          Session[]
+  accounts          Account[]
+  products          Product[]
+  cartItems         CartItem[]
+  orders            Order[]
+  subOrdersAsSeller SubOrder[]        @relation("SellerSubOrders")
+  notifications     Notification[]
+  reviewsWritten    Review[]          @relation("ReviewAuthor")
+  reviewsReceived   Review[]          @relation("ReviewSubject")
+  reportsFiled      Report[]          @relation("Reporter")
+  reportsResolved   Report[]          @relation("ReportResolver")
+  auditLogs         AuditLog[]
+
+  @@index([department])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime
+  updatedAt DateTime
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Scrypt hash. Never a plaintext password.
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+/// Short-lived tokens: email one-time codes, password resets.
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ── Catalogue ────────────────────────────────────────────────────────────────
+
+/// Two-level category tree: "Books" → "Engineering Textbooks".
+model Category {
+  id       String  @id @default(cuid())
+  name     String
+  slug     String  @unique
+  /// Lucide icon name, so the UI can render a category without an image asset.
+  icon     String?
+  position Int     @default(0)
+
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+
+  products Product[]
+
+  @@index([parentId])
+  @@map("category")
+}
+
+model Product {
+  id          String @id @default(cuid())
+  /// URL-safe title plus a short suffix, so two "Engineering Mathematics"
+  /// listings do not collide.
+  slug        String @unique
+  title       String
+  description String
+
+  /// ₹299.00 is stored as 29900. See the header note on money.
+  priceInPaise Int
+  /// Original retail price, if the seller supplies it, to show a discount.
+  mrpInPaise   Int?
+
+  condition Condition
+  status    ProductStatus @default(ACTIVE)
+
+  /// Almost always 1 — used goods are unique. This is what makes checkout a
+  /// locking problem rather than a simple decrement.
+  quantity Int @default(1)
+
+  /// Where on campus the seller prefers to hand over, e.g. "Library Gate".
+  /// A public place, never a hostel room number.
+  pickupArea String?
+
+  viewCount Int @default(0)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  soldAt    DateTime?
+
+  sellerId String
+  seller   User   @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  images     ProductImage[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+  reports    Report[]
+
+  /// PostgreSQL-maintained full-text index over title + description.
+  /// Prisma has no tsvector type, so the generated column and its GIN index are
+  /// created in a hand-written migration. Declared here so Prisma does not try
+  /// to drop a column it cannot see.
+  searchVector Unsupported("tsvector")?
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([categoryId, status])
+  @@index([sellerId, status])
+  @@index([priceInPaise])
+  /// GIN index backing full-text ranking. Declared here, not just in SQL, or
+  /// Prisma's diff would try to drop an index it did not know about.
+  @@index([searchVector], type: Gin, map: "product_search_idx")
+  /// Trigram index for typo tolerance: "calculater" still finds "Calculator".
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "product_title_trgm_idx")
+  @@map("product")
+}
+
+model ProductImage {
+  id  String @id @default(cuid())
+  /// Public URL served from the CDN (or /uploads in local mode).
+  url String
+  /// Storage-provider key, needed to delete the blob when the listing goes.
+  storageKey String
+  width      Int
+  height     Int
+  /// Tiny base64 placeholder so grids do not flash grey while loading.
+  blurDataUrl String?
+  position    Int     @default(0)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, position])
+  @@index([productId])
+  @@map("product_image")
+}
+
+// ── Cart ─────────────────────────────────────────────────────────────────────
+
+/// Soft intent only. Two students may hold the same item in their carts at
+/// once; nothing is locked until checkout. Blocking at cart-add would let
+/// anyone freeze the whole marketplace for free.
+///
+/// Server-persisted rather than localStorage so a cart survives a phone/laptop
+/// switch, which matters on a campus.
+model CartItem {
+  id        String   @id @default(cuid())
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+  @@map("cart_item")
+}
+
+// ── Orders ───────────────────────────────────────────────────────────────────
+
+/// One checkout. Holds no state of its own beyond the total — every meaningful
+/// status lives on the per-seller SubOrder below.
+model Order {
+  id           String   @id @default(cuid())
+  /// Short human-readable reference shown in the UI, e.g. "CC-7F3K2A".
+  reference    String   @unique
+  totalInPaise Int
+  note         String?
+  placedAt     DateTime @default(now())
+
+  buyerId String
+  buyer   User   @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+
+  subOrders SubOrder[]
+
+  @@index([buyerId, placedAt(sort: Desc)])
+  @@map("order")
+}
+
+/// One seller's half of an order — the unit that is actually fulfilled.
+model SubOrder {
+  id              String         @id @default(cuid())
+  status          SubOrderStatus @default(PENDING)
+  subtotalInPaise Int
+
+  /// SHA-256 of the 6-digit pickup code. The plaintext is shown to the buyer
+  /// once and never stored, so a database dump does not let anyone claim
+  /// collections they did not make.
+  pickupCodeHash String
+
+  pickupArea String?
+  meetAt     DateTime?
+
+  /// When the reservation lapses and the items return to sale.
+  expiresAt DateTime
+
+  confirmedAt  DateTime?
+  completedAt  DateTime?
+  cancelledAt  DateTime?
+  cancelledBy  String?
+  cancelReason String?
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  sellerId String
+  seller   User   @relation("SellerSubOrders", fields: [sellerId], references: [id], onDelete: Cascade)
+
+  items   OrderItem[]
+  reviews Review[]
+
+  @@index([sellerId, status])
+  /// Drives the sweep that expires stale reservations.
+  @@index([status, expiresAt])
+  @@index([orderId])
+  @@map("sub_order")
+}
+
+model OrderItem {
+  id       String @id @default(cuid())
+  quantity Int    @default(1)
+
+  /// Price and title are snapshotted at order time. If the seller later edits
+  /// the listing, the order must still show what was agreed.
+  unitPriceInPaise Int
+  titleSnapshot    String
+
+  subOrderId String
+  subOrder   SubOrder @relation(fields: [subOrderId], references: [id], onDelete: Cascade)
+
+  /// Restrict, not Cascade: a sold product can never be hard-deleted out from
+  /// under a completed order. Withdrawals set status = REMOVED instead.
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([subOrderId])
+  @@index([productId])
+  @@map("order_item")
+}
+
+// ── Trust & safety ───────────────────────────────────────────────────────────
+
+/// Written after a COMPLETED sub-order. Both sides may rate each other once.
+model Review {
+  id      String  @id @default(cuid())
+  rating  Int
+  comment String?
+
+  createdAt DateTime @default(now())
+
+  subOrderId String
+  subOrder   SubOrder @relation(fields: [subOrderId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation("ReviewAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  subjectId String
+  subject   User   @relation("ReviewSubject", fields: [subjectId], references: [id], onDelete: Cascade)
+
+  /// One review per person per sub-order.
+  @@unique([subOrderId, authorId])
+  @@index([subjectId, createdAt(sort: Desc)])
+  @@map("review")
+}
+
+model Report {
+  id     String       @id @default(cuid())
+  reason ReportReason
+  detail String?
+  status ReportStatus @default(OPEN)
+
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+
+  reporterId String
+  reporter   User   @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  resolvedById String?
+  resolvedBy   User?   @relation("ReportResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  /// A student may report a given listing only once.
+  @@unique([productId, reporterId])
+  @@index([status, createdAt])
+  @@map("report")
+}
+
+model Notification {
+  id    String           @id @default(cuid())
+  type  NotificationType
+  title String
+  body  String
+  /// Where clicking it should take the user.
+  href  String?
+
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt(sort: Desc)])
+  @@map("notification")
+}
+
+/// Append-only record of privileged actions, so a takedown can always be
+/// traced back to the admin who made it.
+model AuditLog {
+  id       String   @id @default(cuid())
+  action   String
+  entity   String
+  entityId String
+  meta     Json?
+  createdAt DateTime @default(now())
+
+  actorId String?
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_log")
+}
