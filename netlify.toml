@@ -18,6 +18,14 @@
   NODE_VERSION = "22"
   # sharp ships prebuilt binaries; let npm fetch the Linux ones.
   NPM_FLAGS = "--include=optional"
+  # Deploys the demonstration build: the catalogue is a bundled snapshot, the
+  # cart and orders live in the visitor's own cookie, and no database, mail
+  # provider or image host is contacted. It is what makes this site deployable
+  # with nothing configured.
+  #
+  # DELETE THIS LINE to deploy the real application, and set the variables
+  # listed under [template.environment] below instead.
+  DEMO_MODE = "true"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

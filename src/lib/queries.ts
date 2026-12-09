@@ -1,5 +1,9 @@
 import "server-only";
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
+import { DEMO } from "./demo/mode";
+import * as demo from "./demo/data";
+import { demoStatuses } from "./demo/state";
 
 /**
  * Everything a listing card needs, and nothing it does not. Shared so the
@@ -27,9 +31,32 @@ export const listingCardSelect = {
   },
 } as const;
 
-export type ListingCardData = Awaited<ReturnType<typeof getRecentListings>>[number];
+export type ListingCardData = Prisma.ProductGetPayload<{ select: typeof listingCardSelect }>;
 
-export async function getRecentListings(limit: number, skip = 0) {
+export type CategoryStripItem = {
+  name: string;
+  slug: string;
+  icon: string | null;
+  count: number;
+};
+
+export type CategoryOption = {
+  id: string;
+  name: string;
+  parentId: string | null;
+  children: { id: string; name: string; parentId: string | null }[];
+};
+
+export type MarketplaceTotals = { listings: number; sellers: number; categories: number };
+
+export async function getRecentListings(
+  limit: number,
+  skip = 0,
+): Promise<ListingCardData[]> {
+  if (DEMO) {
+    const gone = new Set(Object.keys(await demoStatuses()));
+    return demo.demoListings(gone).slice(skip, skip + limit);
+  }
   return db.product.findMany({
     where: { status: "ACTIVE" },
     orderBy: { createdAt: "desc" },
@@ -45,7 +72,8 @@ export async function getRecentListings(limit: number, skip = 0) {
  * shelf is information, and hiding it would make the row jump around as
  * students list and sell.
  */
-export async function getCategoryStrip() {
+export async function getCategoryStrip(): Promise<CategoryStripItem[]> {
+  if (DEMO) return demo.catalogue.categoryStrip;
   const categories = await db.category.findMany({
     where: { parentId: null },
     orderBy: { position: "asc" },
@@ -76,7 +104,8 @@ export async function getCategoryStrip() {
 }
 
 /** The counts the home page states in prose. Real numbers, not decoration. */
-export async function getMarketplaceTotals() {
+export async function getMarketplaceTotals(): Promise<MarketplaceTotals> {
+  if (DEMO) return demo.catalogue.totals;
   const [listings, sellers, categories] = await Promise.all([
     db.product.count({ where: { status: "ACTIVE" } }),
     db.product
@@ -96,10 +125,7 @@ export async function getMarketplaceTotals() {
  * the same reason: a name, a block and a photograph is more than a stranger
  * needs before they have agreed to meet.
  */
-export async function getListingBySlug(slug: string) {
-  return db.product.findFirst({
-    where: { slug, status: { in: ["ACTIVE", "RESERVED", "SOLD"] } },
-    select: {
+const listingDetailSelect = {
       id: true,
       slug: true,
       title: true,
@@ -135,11 +161,24 @@ export async function getListingBySlug(slug: string) {
         select: { url: true, width: true, height: true },
         orderBy: { position: "asc" },
       },
-    },
+    } as const;
+
+export type ListingDetail = Prisma.ProductGetPayload<{ select: typeof listingDetailSelect }>;
+
+export async function getListingBySlug(slug: string): Promise<ListingDetail | null> {
+  if (DEMO) {
+    const detail = demo.demoDetail(slug);
+    if (!detail) return null;
+    /* The snapshot is shared and immutable, so the visitor's own reservation
+       or pickup is layered on at read time rather than written into it. */
+    const status = (await demoStatuses())[slug];
+    return status ? { ...detail, status } : detail;
+  }
+  return db.product.findFirst({
+    where: { slug, status: { in: ["ACTIVE", "RESERVED", "SOLD"] } },
+    select: listingDetailSelect,
   });
 }
-
-export type ListingDetail = NonNullable<Awaited<ReturnType<typeof getListingBySlug>>>;
 
 /** Other things in the same category, for when this one is not quite right. */
 export async function getRelatedListings(
@@ -147,6 +186,10 @@ export async function getRelatedListings(
   excludeId: string,
   limit = 4,
 ): Promise<ListingCardData[]> {
+  if (DEMO) {
+    const gone = new Set(Object.keys(await demoStatuses()));
+    return demo.demoRelated(categorySlug, excludeId, limit, gone);
+  }
   return db.product.findMany({
     where: {
       status: "ACTIVE",
@@ -164,7 +207,8 @@ export async function getRelatedListings(
  * is selectable in its own right, because plenty of things ("Electric
  * Kettle") belong to a top-level category and no subcategory below it.
  */
-export async function getCategoryOptions() {
+export async function getCategoryOptions(): Promise<CategoryOption[]> {
+  if (DEMO) return demo.catalogue.categoryOptions;
   const categories = await db.category.findMany({
     orderBy: [{ position: "asc" }, { name: "asc" }],
     select: { id: true, name: true, parentId: true },
@@ -177,14 +221,9 @@ export async function getCategoryOptions() {
   }));
 }
 
-export type CategoryOption = Awaited<ReturnType<typeof getCategoryOptions>>[number];
 
 /** Everything a student has listed, newest first, whatever its state. */
-export async function getOwnListings(sellerId: string) {
-  return db.product.findMany({
-    where: { sellerId },
-    orderBy: [{ createdAt: "desc" }],
-    select: {
+const ownListingSelect = {
       id: true,
       slug: true,
       title: true,
@@ -195,8 +234,22 @@ export async function getOwnListings(sellerId: string) {
       category: { select: { name: true } },
       images: { select: { url: true }, orderBy: { position: "asc" }, take: 1 },
       _count: { select: { cartItems: true } },
-    },
+    } as const;
+
+export type OwnListing = Prisma.ProductGetPayload<{ select: typeof ownListingSelect }>;
+
+export async function getOwnListings(sellerId: string): Promise<OwnListing[]> {
+  if (DEMO) {
+    if (sellerId !== demo.demoUser.id) return [];
+    const statuses = await demoStatuses();
+    return demo.catalogue.ownListings.map((l) =>
+      statuses[l.slug] ? { ...l, status: statuses[l.slug]! } : l,
+    );
+  }
+  return db.product.findMany({
+    where: { sellerId },
+    orderBy: [{ createdAt: "desc" }],
+    select: ownListingSelect,
   });
 }
 
-export type OwnListing = Awaited<ReturnType<typeof getOwnListings>>[number];

@@ -4,6 +4,9 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/session";
+import { DEMO } from "@/lib/demo/mode";
+import { demoSellerOf, demoSlugForId, demoUser } from "@/lib/demo/data";
+import { demoAddToCart, demoCart, demoRemoveFromCart, readState, writeState } from "@/lib/demo/state";
 
 export type CartActionState = {
   status: "idle" | "added" | "error" | "signin";
@@ -33,6 +36,23 @@ export async function addToCart(
   const session = await getSession();
   if (!session) {
     return { status: "signin", message: "Sign in with your college email to use a cart." };
+  }
+
+  if (DEMO) {
+    const slug = demoSlugForId(parsed.data.productId);
+    if (!slug) return { status: "error", message: "This listing is no longer up." };
+    if (demoSellerOf(slug) === demoUser.id) {
+      return { status: "error", message: "This is your own listing." };
+    }
+    const outcome = await demoAddToCart(slug);
+    revalidatePath("/", "layout");
+    if (outcome === "gone") {
+      return { status: "error", message: "Someone reserved this a few minutes ago." };
+    }
+    if (outcome === "full") {
+      return { status: "error", message: "The demo cart holds twelve items." };
+    }
+    return { status: "added", message: outcome === "already" ? "Already in your cart." : "In your cart." };
   }
 
   /* Re-read the product server-side. Status and seller come from the
@@ -81,6 +101,13 @@ export async function removeFromCart(formData: FormData): Promise<void> {
   const parsed = z.string().min(1).max(40).safeParse(formData.get("cartItemId"));
   if (!parsed.success) return;
 
+  if (DEMO) {
+    /* A demo cart line is identified by the listing's slug. */
+    await demoRemoveFromCart(parsed.data);
+    revalidatePath("/", "layout");
+    return;
+  }
+
   await db.cartItem.deleteMany({
     where: { id: parsed.data, userId: session.user.id },
   });
@@ -92,6 +119,18 @@ export async function removeFromCart(formData: FormData): Promise<void> {
 export async function removeUnavailable(): Promise<void> {
   const session = await getSession();
   if (!session) return;
+
+  if (DEMO) {
+    const cart = await demoCart();
+    const keep = new Set(
+      cart.lines.filter((line) => line.product.status === "ACTIVE").map((line) => line.id),
+    );
+    const state = await readState();
+    state.cart = state.cart.filter((slug) => keep.has(slug));
+    await writeState(state);
+    revalidatePath("/", "layout");
+    return;
+  }
 
   await db.cartItem.deleteMany({
     where: {

@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { getSellerSubOrders } from "@/lib/orders";
 import { db } from "@/lib/db";
+import { DEMO } from "@/lib/demo/mode";
+import { catalogue } from "@/lib/demo/data";
 import { formatRupees, rollPrefix, timeUntil } from "@/lib/format";
 import { Thumb } from "@/components/listing/thumb";
 import { StatusPill } from "@/components/orders/status-pill";
@@ -20,13 +22,25 @@ export default async function DashboardPage() {
   const session = await getSession();
   if (!session) redirect("/sign-in?next=%2Fdashboard");
 
+  /* The tiles count the student's own listings by status. In a demo build
+     those listings are in the snapshot, so they are counted there rather
+     than grouped in SQL. */
   const [{ live, settled }, counts] = await Promise.all([
     getSellerSubOrders(session.user.id),
-    db.product.groupBy({
-      by: ["status"],
-      where: { sellerId: session.user.id },
-      _count: true,
-    }),
+    DEMO
+      ? Promise.resolve(
+          Object.entries(
+            catalogue.ownListings.reduce<Record<string, number>>((acc, listing) => {
+              acc[listing.status] = (acc[listing.status] ?? 0) + 1;
+              return acc;
+            }, {}),
+          ).map(([status, _count]) => ({ status, _count })),
+        )
+      : db.product.groupBy({
+          by: ["status"],
+          where: { sellerId: session.user.id },
+          _count: true,
+        }),
   ]);
 
   const countOf = (status: string) =>
@@ -39,6 +53,13 @@ export default async function DashboardPage() {
         <p className="mt-1 text-sm text-ink-soft">
           When you meet a buyer, type the code they read out. That completes the sale.
         </p>
+        {DEMO ? (
+          <p className="mt-2 max-w-prose text-sm text-marigold-deep">
+            In this demo you are the only student, so you see the seller&rsquo;s side of your own
+            orders and play both parts. In the real build a seller sees only what was bought from
+            them.
+          </p>
+        ) : null}
       </header>
 
       <dl className="grid grid-cols-2 gap-px border-b border-rule bg-rule sm:grid-cols-4">

@@ -11,6 +11,13 @@
  * sweep writes to every live reservation in the system.
  */
 export default async () => {
+  /* A demonstration build holds its reservations in the visitor's own
+     cookie, where no server-side sweep can reach them — and they lapse on
+     their own when the cookie expires. Nothing to do. */
+  if (process.env.DEMO_MODE === "true") {
+    return new Response("demo build: no reservations to sweep", { status: 200 });
+  }
+
   const base = process.env.URL ?? process.env.DEPLOY_URL;
   if (!base) {
     console.error("No site URL in the environment; skipping the sweep.");

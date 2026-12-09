@@ -1,5 +1,6 @@
 "use server";
 
+import { DEMO } from "@/lib/demo/mode";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -61,6 +62,16 @@ export async function createListing(
   _previous: ListingFormState,
   formData: FormData,
 ): Promise<ListingFormState> {
+  if (DEMO) {
+    return {
+      status: "error",
+      message:
+        "Listing is off in the demo build: there is no database to store a listing in and nowhere to put its photographs. Everything else works.",
+      field: null,
+      values: {},
+    };
+  }
+
   const session = await getSession();
   if (!session) redirect("/sign-in?next=%2Fsell");
 
@@ -196,6 +207,7 @@ export async function createListing(
  * which is exactly how an IDOR gets written.
  */
 export async function withdrawListing(formData: FormData): Promise<void> {
+  if (DEMO) return;
   const session = await getSession();
   if (!session) return;
 
@@ -255,6 +267,7 @@ export async function withdrawListing(formData: FormData): Promise<void> {
 
 /** Put a withdrawn listing back up. */
 export async function relistListing(formData: FormData): Promise<void> {
+  if (DEMO) return;
   const session = await getSession();
   if (!session) return;
 

@@ -4,6 +4,7 @@ import { SheetFrame } from "@/components/layout/sheet-frame";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteClickSpark } from "@/components/layout/click-spark";
+import { DemoBanner } from "@/components/layout/demo-banner";
 
 /**
  * Everything a signed-in or browsing student sees sits on one sheet laid on
@@ -35,6 +36,7 @@ export default function MainLayout({ children }: LayoutProps<"/">) {
         <StickyHeader>
           <SiteHeader />
         </StickyHeader>
+        <DemoBanner />
         <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>

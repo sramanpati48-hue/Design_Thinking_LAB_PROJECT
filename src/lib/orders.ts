@@ -1,5 +1,8 @@
 import "server-only";
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
+import { DEMO } from "./demo/mode";
+import * as demoState from "./demo/state";
 
 /**
  * Reservations lapse. When they do the items must return to sale, or a
@@ -46,6 +49,7 @@ export const EXPIRY_WARNING_HOURS = 6;
  * means a crash between the two cannot produce a second one either.
  */
 export async function warnExpiringReservations(): Promise<number> {
+  if (DEMO) return 0;
   const now = new Date();
   const cutoff = new Date(now.getTime() + EXPIRY_WARNING_HOURS * 3_600_000);
 
@@ -97,6 +101,7 @@ export async function warnExpiringReservations(): Promise<number> {
 }
 
 export async function expireStaleReservations(force = false): Promise<number> {
+  if (DEMO) return 0;
   const startedAt = Date.now();
   if (!force && startedAt - lastSweep < SWEEP_INTERVAL_MS) return 0;
   lastSweep = startedAt;
@@ -188,7 +193,19 @@ export const cartLineSelect = {
  * Showing a flat list and then splitting it at checkout would surprise
  * someone who thought they were making a single arrangement.
  */
-export async function getCart(userId: string) {
+export type CartLine = Prisma.CartItemGetPayload<{ select: typeof cartLineSelect }>;
+export type CartGroup = { seller: CartLine["product"]["seller"]; lines: CartLine[] };
+export type CartView = {
+  lines: CartLine[];
+  groups: CartGroup[];
+  total: number;
+  availableCount: number;
+  unavailableCount: number;
+};
+
+export async function getCart(userId: string): Promise<CartView> {
+  if (DEMO) return demoState.demoCart();
+
   await expireStaleReservations();
 
   const lines = await db.cartItem.findMany({
@@ -197,8 +214,7 @@ export async function getCart(userId: string) {
     select: cartLineSelect,
   });
 
-  type Line = (typeof lines)[number];
-  const groups = new Map<string, { seller: Line["product"]["seller"]; lines: Line[] }>();
+  const groups = new Map<string, CartGroup>();
   for (const line of lines) {
     const existing = groups.get(line.product.seller.id);
     if (existing) existing.lines.push(line);
@@ -220,8 +236,6 @@ export async function getCart(userId: string) {
   };
 }
 
-export type CartLine = Awaited<ReturnType<typeof getCart>>["lines"][number];
-export type CartGroup = Awaited<ReturnType<typeof getCart>>["groups"][number];
 
 const subOrderSelect = {
   id: true,
@@ -245,14 +259,7 @@ const subOrderSelect = {
   },
 } as const;
 
-/** The buyer's orders, newest first. */
-export async function getBuyerOrders(userId: string) {
-  await expireStaleReservations();
-
-  return db.order.findMany({
-    where: { buyerId: userId },
-    orderBy: { placedAt: "desc" },
-    select: {
+const buyerOrderSelect = {
       id: true,
       reference: true,
       totalInPaise: true,
@@ -274,20 +281,26 @@ export async function getBuyerOrders(userId: string) {
           },
         },
       },
-    },
+    } as const;
+
+export type BuyerOrder = Prisma.OrderGetPayload<{ select: typeof buyerOrderSelect }>;
+
+/** The buyer's orders, newest first. */
+export async function getBuyerOrders(userId: string): Promise<BuyerOrder[]> {
+  if (DEMO) return demoState.demoBuyerOrders();
+
+  await expireStaleReservations();
+
+  return db.order.findMany({
+    where: { buyerId: userId },
+    orderBy: { placedAt: "desc" },
+    select: buyerOrderSelect,
   });
 }
 
-export type BuyerOrder = Awaited<ReturnType<typeof getBuyerOrders>>[number];
 
 /** What a seller owes somebody: their sub-orders, live ones first. */
-export async function getSellerSubOrders(sellerId: string) {
-  await expireStaleReservations();
-
-  const subOrders = await db.subOrder.findMany({
-    where: { sellerId },
-    orderBy: [{ status: "asc" }, { expiresAt: "asc" }],
-    select: {
+const sellerSubOrderSelect = {
       ...subOrderSelect,
       order: {
         select: {
@@ -298,7 +311,21 @@ export async function getSellerSubOrders(sellerId: string) {
           },
         },
       },
-    },
+    } as const;
+
+export type SellerSubOrder = Prisma.SubOrderGetPayload<{ select: typeof sellerSubOrderSelect }>;
+
+export async function getSellerSubOrders(
+  sellerId: string,
+): Promise<{ live: SellerSubOrder[]; settled: SellerSubOrder[] }> {
+  if (DEMO) return demoState.demoSellerSubOrders();
+
+  await expireStaleReservations();
+
+  const subOrders = await db.subOrder.findMany({
+    where: { sellerId },
+    orderBy: [{ status: "asc" }, { expiresAt: "asc" }],
+    select: sellerSubOrderSelect,
   });
 
   const live = new Set(["PENDING", "CONFIRMED", "READY"]);
@@ -308,4 +335,3 @@ export async function getSellerSubOrders(sellerId: string) {
   };
 }
 
-export type SellerSubOrder = Awaited<ReturnType<typeof getSellerSubOrders>>["live"][number];

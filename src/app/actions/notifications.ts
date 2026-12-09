@@ -1,5 +1,6 @@
 "use server";
 
+import { DEMO } from "@/lib/demo/mode";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -15,6 +16,7 @@ import { getSession } from "@/lib/session";
  * there is no row belonging to anyone else for this to touch.
  */
 export async function markAllRead(): Promise<void> {
+  if (DEMO) return;
   const session = await getSession();
   if (!session) return;
 
@@ -39,6 +41,7 @@ export async function markAllRead(): Promise<void> {
  * an expensive thing to notice later.
  */
 export async function openNotification(formData: FormData): Promise<void> {
+  if (DEMO) return;
   const session = await getSession();
   if (!session) redirect("/sign-in");
 

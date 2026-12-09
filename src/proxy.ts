@@ -91,7 +91,14 @@ export function proxy(request: NextRequest) {
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
-  if (needsAccount && !getSessionCookie(request, { cookiePrefix: "campuscart" })) {
+  /* A demo build has no sign-in and therefore no session cookie, but every
+     visitor is treated as a signed-in student. Without this the guard would
+     bounce them off every page that matters. Read straight from the
+     environment rather than through `@/lib/demo/mode`, to keep this file
+     free of application imports. */
+  const demo = process.env.DEMO_MODE === "true";
+
+  if (!demo && needsAccount && !getSessionCookie(request, { cookiePrefix: "campuscart" })) {
     /* Carry where they were going, so signing in finishes the journey
        instead of dumping them on the home page. `safeNext` re-checks this on
        the way back out — it arrives from the URL and is not to be trusted. */

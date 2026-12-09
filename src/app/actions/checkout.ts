@@ -10,6 +10,8 @@ import { reserveCart } from "@/lib/checkout";
 import { consume, retryMessage } from "@/lib/rate-limit";
 import { getSession } from "@/lib/session";
 import type { CheckoutState } from "@/lib/action-state";
+import { DEMO } from "@/lib/demo/mode";
+import { demoCheckout } from "@/lib/demo/state";
 
 /**
  * The action is deliberately thin. Everything that decides whether the order
@@ -22,6 +24,16 @@ export async function checkoutAction(
 ): Promise<CheckoutState> {
   const session = await getSession();
   if (!session) return { status: "signin" };
+
+  if (DEMO) {
+    /* No transaction and no locks, because there is no table to lock. The
+       cookie is this visitor's alone, so the race the real checkout guards
+       against cannot arise between two of them. */
+    const outcome = await demoCheckout();
+    if (!outcome.ok) return { status: "error", message: outcome.reason };
+    revalidatePath("/", "layout");
+    redirect(`/orders?placed=${outcome.reference}`);
+  }
 
   /* Checkout takes `FOR UPDATE` locks on every product in the cart, so a
      failed attempt is not free — it blocks other buyers for the length of

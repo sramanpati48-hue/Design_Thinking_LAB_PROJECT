@@ -23,7 +23,8 @@
     "test:upload": "tsx --conditions=react-server scripts/upload-test.ts",
     "audit:a11y": "./scripts/a11y-audit.sh",
     "test:expiry": "tsx --conditions=react-server scripts/expiry-test.ts",
-    "test:ratelimit": "tsx --conditions=react-server scripts/rate-limit-test.ts"
+    "test:ratelimit": "tsx --conditions=react-server scripts/rate-limit-test.ts",
+    "demo:snapshot": "tsx scripts/snapshot-demo.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

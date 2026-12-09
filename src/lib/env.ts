@@ -84,10 +84,46 @@ const schema = z.object({
    * reservation is not something to leave open.
    */
   CRON_SECRET: z.string().min(16).optional(),
+
+  /** See src/lib/demo/mode.ts. */
+  DEMO_MODE: z.stringbool().default(false),
 });
 
+/**
+ * A demo build has no database, no mailbox and no accounts, so the variables
+ * that configure them have nothing to configure. Rather than make someone
+ * invent seventeen plausible values to show a catalogue, demo mode supplies
+ * its own: a deploy needs DEMO_MODE=true and nothing else.
+ *
+ * These are deliberately inert. The connection string points nowhere and is
+ * never dialled, and the auth secret signs nothing, because demo mode never
+ * reaches the code that would use them.
+ */
+const DEMO_DEFAULTS: Record<string, string> = {
+  DATABASE_URL: "postgresql://demo:demo@127.0.0.1:5432/demo",
+  BETTER_AUTH_SECRET: "demo-mode-no-sessions-are-ever-issued-0000",
+  BETTER_AUTH_URL: "http://localhost:3000",
+  CAMPUS_EMAIL_DOMAINS: "students.example.edu.in",
+  CAMPUS_ROLL_NUMBER_PATTERN: "^[0-9]{2}[A-Z]{2,4}[0-9]{4}$",
+  CAMPUS_ROLL_NUMBER_HINT: "e.g. 21BCS1234",
+  CAMPUS_DEPARTMENTS: "CSE,IT,ECE,EEE,MECH,CIVIL,BIOTECH,MBA,MCA",
+  CAMPUS_PICKUP_AREAS:
+    "Main Library entrance,Academic Block A foyer,Admin Block reception,Central Canteen,Hostel Mess courtyard,Sports Complex gate",
+  EMAIL_PROVIDER: "console",
+  EMAIL_FROM: "CampusCart <no-reply@campuscart.demo>",
+  IMAGE_STORAGE: "local",
+  RESERVATION_HOURS: "48",
+};
+
 function load() {
-  const parsed = schema.safeParse(process.env);
+  const source: Record<string, string | undefined> = { ...process.env };
+  if (source["DEMO_MODE"] === "true") {
+    for (const [key, value] of Object.entries(DEMO_DEFAULTS)) {
+      if (!source[key]) source[key] = value;
+    }
+  }
+
+  const parsed = schema.safeParse(source);
 
   if (!parsed.success) {
     const issues = parsed.error.issues
@@ -104,7 +140,8 @@ function load() {
   if (value.EMAIL_PROVIDER === "resend" && !value.RESEND_API_KEY) {
     throw new Error("EMAIL_PROVIDER is \"resend\" but RESEND_API_KEY is empty.");
   }
-  if (value.NODE_ENV === "production" && !value.CRON_SECRET) {
+  /* The sweep has nothing to sweep without a database. */
+  if (value.NODE_ENV === "production" && !value.DEMO_MODE && !value.CRON_SECRET) {
     throw new Error(
       "CRON_SECRET is required in production — generate one with `openssl rand -base64 32`.",
     );

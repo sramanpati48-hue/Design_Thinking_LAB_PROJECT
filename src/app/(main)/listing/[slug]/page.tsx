@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { db } from "@/lib/db";
+import { DEMO } from "@/lib/demo/mode";
+import { readState } from "@/lib/demo/state";
 import { ReportListing } from "@/components/listing/report-listing";
 import { getSession } from "@/lib/session";
 import { getListingBySlug, getRelatedListings, type ListingDetail } from "@/lib/queries";
@@ -38,12 +40,14 @@ export default async function ListingPage(props: PageProps<"/listing/[slug]">) {
   const session = await getSession();
   const [related, cartItem] = await Promise.all([
     getRelatedListings(listing.category.parent?.slug ?? listing.category.slug, listing.id),
-    session
-      ? db.cartItem.findUnique({
-          where: { userId_productId: { userId: session.user.id, productId: listing.id } },
-          select: { id: true },
-        })
-      : null,
+    DEMO
+      ? readState().then((state) => (state.cart.includes(listing.slug) ? { id: listing.slug } : null))
+      : session
+        ? db.cartItem.findUnique({
+            where: { userId_productId: { userId: session.user.id, productId: listing.id } },
+            select: { id: true },
+          })
+        : null,
   ]);
 
   const isOwnListing = session?.user.id === listing.seller.id;

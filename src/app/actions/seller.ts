@@ -5,6 +5,8 @@ import { z } from "zod";
 
 import { db } from "@/lib/db";
 import { consume } from "@/lib/rate-limit";
+import { DEMO } from "@/lib/demo/mode";
+import { demoCancel, demoCompletePickup } from "@/lib/demo/state";
 import { getSession } from "@/lib/session";
 import {
   generatePickupCode,
@@ -45,6 +47,13 @@ export async function completePickup(
   });
 
   if (code.length !== 6) return fail("A pickup code is six digits.");
+
+  if (DEMO) {
+    const ok = await demoCompletePickup(id.data, code);
+    if (!ok) return fail("That code does not match this order.");
+    revalidatePath("/", "layout");
+    return { status: "done", message: "Handed over. The listing is marked sold.", subOrderId: id.data };
+  }
 
   /* Scoped to this seller in the query. A sub-order belonging to somebody
      else simply does not exist as far as this statement is concerned. */
@@ -116,6 +125,12 @@ export async function cancelSubOrder(formData: FormData): Promise<void> {
   const reason = z.string().max(200).optional().safeParse(formData.get("reason") ?? undefined);
   if (!id.success) return;
 
+  if (DEMO) {
+    await demoCancel(id.data, reason.success ? (reason.data ?? "") : "");
+    revalidatePath("/", "layout");
+    return;
+  }
+
   const userId = session.user.id;
 
   await db.$transaction(async (tx) => {
@@ -175,6 +190,8 @@ export async function cancelSubOrder(formData: FormData): Promise<void> {
  * revoked.
  */
 export async function resendPickupCode(formData: FormData): Promise<void> {
+  if (DEMO) return;
+
   const session = await getSession();
   /* This one sends an email on every call. Unmetered, it is a way to use
      our mail credits to flood a buyer's inbox. */

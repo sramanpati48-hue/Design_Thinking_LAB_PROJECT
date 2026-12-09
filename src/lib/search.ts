@@ -1,3 +1,6 @@
+import { DEMO } from "@/lib/demo/mode";
+import * as demo from "@/lib/demo/data";
+import { demoStatuses } from "@/lib/demo/state";
 import "server-only";
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
@@ -12,6 +15,7 @@ export type SearchResult = {
 };
 
 export async function searchListings(params: BrowseParams): Promise<SearchResult> {
+  if (DEMO) return demo.demoSearch(params, new Set(Object.keys(await demoStatuses())));
   const term = params.q;
 
   /* A category filter covers the category and everything under it — picking
@@ -117,6 +121,7 @@ export async function searchListings(params: BrowseParams): Promise<SearchResult
 
 /** Departments that actually have something for sale, for the filter list. */
 export async function getSellerDepartments(): Promise<string[]> {
+  if (DEMO) return demo.catalogue.departments;
   const rows = await db.$queryRaw<{ department: string }[]>`
     SELECT DISTINCT u.department
     FROM "user" u
@@ -128,6 +133,7 @@ export async function getSellerDepartments(): Promise<string[]> {
 
 /** The cheapest and dearest active listing, in whole rupees, for the price filter. */
 export async function getPriceBounds(): Promise<{ min: number; max: number }> {
+  if (DEMO) return demo.catalogue.priceBounds;
   const result = await db.product.aggregate({
     where: { status: "ACTIVE" },
     _min: { priceInPaise: true },

@@ -1,5 +1,6 @@
 "use server";
 
+import { DEMO } from "@/lib/demo/mode";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -26,6 +27,7 @@ const reportAction = z.object({
  * exists to explain.
  */
 export async function actionReport(formData: FormData): Promise<void> {
+  if (DEMO) return;
   const session = await requireAdmin();
 
   const parsed = reportAction.safeParse({
@@ -97,6 +99,7 @@ export async function actionReport(formData: FormData): Promise<void> {
  * rejected.
  */
 export async function dismissReport(formData: FormData): Promise<void> {
+  if (DEMO) return;
   const session = await requireAdmin();
 
   const parsed = reportAction.safeParse({
@@ -129,6 +132,7 @@ export async function dismissReport(formData: FormData): Promise<void> {
  * mistake is recoverable without a database console.
  */
 export async function restoreListing(formData: FormData): Promise<void> {
+  if (DEMO) return;
   const session = await requireAdmin();
 
   const id = z.string().min(1).max(40).safeParse(formData.get("productId"));

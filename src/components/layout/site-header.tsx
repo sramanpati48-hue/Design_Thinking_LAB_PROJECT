@@ -3,6 +3,8 @@ import { Plus, Search, ShoppingBag } from "lucide-react";
 import { db } from "@/lib/db";
 import { getHeaderNotifications } from "@/lib/notifications";
 import { getSession } from "@/lib/session";
+import { DEMO } from "@/lib/demo/mode";
+import { demoCart } from "@/lib/demo/state";
 import { Brand } from "./brand";
 import { NavLink } from "./nav-link";
 import { AccountMenu } from "./account-menu";
@@ -15,12 +17,17 @@ export async function SiteHeader() {
   /* One round trip rather than three: the header renders on every page in
      the application, so it is the one place where an extra query costs
      something real. */
-  const [cartCount, notifications] = session
-    ? await Promise.all([
-        db.cartItem.count({ where: { userId: session.user.id } }),
-        getHeaderNotifications(session.user.id),
-      ])
-    : [0, null];
+  /* The demo cart lives in the visitor's cookie, and nothing in a demo
+     build generates a notification, so the bell is left off rather than
+     shown permanently empty. */
+  const [cartCount, notifications] = DEMO
+    ? [(await demoCart()).lines.length, null]
+    : session
+      ? await Promise.all([
+          db.cartItem.count({ where: { userId: session.user.id } }),
+          getHeaderNotifications(session.user.id),
+        ])
+      : [0, null];
 
   return (
     <header
@@ -39,10 +46,12 @@ export async function SiteHeader() {
             <span className="max-sm:sr-only">Browse</span>
           </NavLink>
 
-          <NavLink href="/sell">
-            <Plus className="size-4" aria-hidden />
-            <span className="max-sm:sr-only">Sell</span>
-          </NavLink>
+          {!DEMO && (
+            <NavLink href="/sell">
+              <Plus className="size-4" aria-hidden />
+              <span className="max-sm:sr-only">Sell</span>
+            </NavLink>
+          )}
 
           <NavLink href="/cart">
             <span className="relative">

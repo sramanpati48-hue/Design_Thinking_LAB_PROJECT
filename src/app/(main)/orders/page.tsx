@@ -9,6 +9,8 @@ import { formatRupees, rollPrefix, timeUntil, upiLink } from "@/lib/format";
 import { Thumb } from "@/components/listing/thumb";
 import { StatusPill, LIVE_STATUSES } from "@/components/orders/status-pill";
 import { cancelSubOrder, resendPickupCode } from "@/app/actions/seller";
+import { DEMO } from "@/lib/demo/mode";
+import { demoPickupCodes } from "@/lib/demo/state";
 
 export const metadata: Metadata = {
   title: "Your orders",
@@ -19,9 +21,14 @@ export default async function OrdersPage(props: PageProps<"/orders">) {
   const session = await getSession();
   if (!session) redirect("/sign-in?next=%2Forders");
 
-  const [{ placed }, orders] = await Promise.all([
+  /* The real build mails the plaintext code and keeps only its HMAC, so no
+     page can ever show it again. A demo build has no mailbox, so the codes
+     are shown here instead — the one place the demo is deliberately weaker
+     than the real thing. */
+  const [{ placed }, orders, demoCodes] = await Promise.all([
     props.searchParams,
     getBuyerOrders(session.user.id),
+    DEMO ? demoPickupCodes() : Promise.resolve(null),
   ]);
 
   return (
@@ -39,8 +46,9 @@ export default async function OrdersPage(props: PageProps<"/orders">) {
           <div className="text-sm text-ink">
             <p className="font-medium">Order {placed} is placed.</p>
             <p className="mt-0.5 text-ink-soft">
-              Your pickup code is in your college inbox. We only keep a one-way hash of it here, so
-              this page cannot show it to you again — but you can have a new one sent.
+              {DEMO
+                ? "Your pickup code is shown against each seller below. The real build mails it and keeps only a one-way hash, so this page could not show it to you again."
+                : "Your pickup code is in your college inbox. We only keep a one-way hash of it here, so this page cannot show it to you again — but you can have a new one sent."}
             </p>
           </div>
         </div>
@@ -151,17 +159,28 @@ export default async function OrdersPage(props: PageProps<"/orders">) {
                             </a>
                           ) : null}
 
-                          <form action={resendPickupCode}>
-                            <input type="hidden" name="subOrderId" value={subOrder.id} />
-                            <button
-                              type="submit"
-                              aria-label={`Email me a new code — order ${order.reference} from ${subOrder.seller.name}`}
-                              className="flex items-center gap-1.5 pressable border border-rule-strong px-3 py-1.5 text-sm text-ink transition-colors hover:bg-paper-sunk"
-                            >
-                              <Mail aria-hidden className="size-3.5" />
-                              Email me a new code
-                            </button>
-                          </form>
+                          {DEMO ? (
+                            demoCodes?.[subOrder.id] ? (
+                              <p className="flex items-center gap-1.5 border border-dashed border-marigold px-3 py-1.5 text-sm text-ink">
+                                <span className="text-ink-soft">Pickup code</span>
+                                <span className="font-mono text-base font-medium tabular-nums tracking-[0.2em]">
+                                  {demoCodes[subOrder.id]}
+                                </span>
+                              </p>
+                            ) : null
+                          ) : (
+                            <form action={resendPickupCode}>
+                              <input type="hidden" name="subOrderId" value={subOrder.id} />
+                              <button
+                                type="submit"
+                                aria-label={`Email me a new code — order ${order.reference} from ${subOrder.seller.name}`}
+                                className="flex items-center gap-1.5 pressable border border-rule-strong px-3 py-1.5 text-sm text-ink transition-colors hover:bg-paper-sunk"
+                              >
+                                <Mail aria-hidden className="size-3.5" />
+                                Email me a new code
+                              </button>
+                            </form>
+                          )}
 
                           <form action={cancelSubOrder}>
                             <input type="hidden" name="subOrderId" value={subOrder.id} />

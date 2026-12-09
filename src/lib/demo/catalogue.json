@@ -1,0 +1,4857 @@
+{
+ "generatedAt": "2026-12-09T08:48:53.868Z",
+ "listings": [
+  {
+   "id": "dfa97896-72c6-4a50-9117-802ee41ba437",
+   "slug": "wildcraft-backpack-35l-1ba437",
+   "title": "Wildcraft Backpack 35L",
+   "priceInPaise": 89000,
+   "mrpInPaise": 219900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-12-09T06:23:01.407Z",
+   "category": {
+    "name": "Bags & Luggage",
+    "slug": "bags-luggage",
+    "parent": null
+   },
+   "seller": {
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/backpack-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "667e4b16-25cb-4d10-99df-e93215855705",
+   "slug": "jbl-go-3-portable-speaker-855705",
+   "title": "JBL Go 3 Portable Speaker",
+   "priceInPaise": 175000,
+   "mrpInPaise": 349900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-12-09T06:23:01.386Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/speaker-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "3a09637a-0e5d-4a0b-a082-28bb9b6f6bd1",
+   "slug": "sony-wh-ch510-wireless-headphones-6f6bd1",
+   "title": "Sony WH-CH510 Wireless Headphones",
+   "priceInPaise": 165000,
+   "mrpInPaise": 299000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-12-09T06:23:01.385Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "a1c3fb00-6589-4039-b59b-88e82213699f",
+   "slug": "drawing-board-a2-with-clips-13699f",
+   "title": "Drawing Board A2 with Clips",
+   "priceInPaise": 38000,
+   "mrpInPaise": 70000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-12-09T06:23:01.379Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "fb8b4a6a-9722-4fe6-ab63-e34680402e16",
+   "slug": "strength-of-materials-r-k-bansal-402e16",
+   "title": "Strength of Materials — R.K. Bansal",
+   "priceInPaise": 31000,
+   "mrpInPaise": 62500,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-12-09T06:23:01.360Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "1135fe79-a7f0-4569-8db0-33095d6ad3ef",
+   "slug": "bucket-and-mug-set-6ad3ef",
+   "title": "Bucket and Mug Set",
+   "priceInPaise": 14000,
+   "mrpInPaise": 30000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-12-08T06:23:01.406Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/bucket-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "f545a269-d47e-469e-bb8e-76312d0465ad",
+   "slug": "quantitative-aptitude-r-s-aggarwal-0465ad",
+   "title": "Quantitative Aptitude — R.S. Aggarwal",
+   "priceInPaise": 21000,
+   "mrpInPaise": 45000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-12-06T06:23:01.371Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "f4a0d605-47b0-4ba0-a3fd-e57fa251b02e",
+   "slug": "classmate-notebooks-pack-of-6-unused-51b02e",
+   "title": "Classmate Notebooks — Pack of 6 (Unused)",
+   "priceInPaise": 29000,
+   "mrpInPaise": 48000,
+   "condition": "NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-12-05T06:23:01.397Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/notebook-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "8a984931-c658-4230-9cae-845518291e2e",
+   "slug": "engineering-mechanics-s-s-bhavikatti-291e2e",
+   "title": "Engineering Mechanics — S.S. Bhavikatti",
+   "priceInPaise": 26000,
+   "mrpInPaise": 55000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-12-05T06:23:01.351Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "8ccd9b2c-e162-408c-87b0-d71dbd4a2e11",
+   "slug": "arduino-uno-r3-with-usb-cable-4a2e11",
+   "title": "Arduino Uno R3 with USB Cable",
+   "priceInPaise": 48000,
+   "mrpInPaise": 95000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-12-04T06:23:01.388Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "25a3dd56-768e-4ec9-97f6-28ffd01ef30d",
+   "slug": "mini-drafter-drawing-board-attachment-1ef30d",
+   "title": "Mini Drafter (Drawing Board Attachment)",
+   "priceInPaise": 45000,
+   "mrpInPaise": 90000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-12-03T06:23:01.378Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "99a56974-3d7b-458d-a481-a2e570d5aac7",
+   "slug": "yonex-badminton-racket-nanoray-light-d5aac7",
+   "title": "Yonex Badminton Racket — Nanoray Light",
+   "priceInPaise": 98000,
+   "mrpInPaise": 210000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-11-28T06:23:01.410Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/bucket-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "0d32162a-a3ce-4e24-9f8b-54b5e209e23c",
+   "slug": "dell-65w-laptop-charger-original-09e23c",
+   "title": "Dell 65W Laptop Charger (Original)",
+   "priceInPaise": 88000,
+   "mrpInPaise": 189900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-11-28T06:23:01.381Z",
+   "category": {
+    "name": "Laptop Accessories",
+    "slug": "laptop-accessories",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA"
+   },
+   "images": [
+    {
+     "url": "/products/charger-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "9ea792c6-53eb-40f7-9e6a-8b1d9dbd0837",
+   "slug": "cat-verbal-ability-arun-sharma-bd0837",
+   "title": "CAT Verbal Ability — Arun Sharma",
+   "priceInPaise": 28500,
+   "mrpInPaise": 55000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-11-26T06:23:01.373Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "c7c68303-bcd8-4031-a4c2-69e8e4e338fa",
+   "slug": "database-system-concepts-korth-7th-ed-e338fa",
+   "title": "Database System Concepts — Korth, 7th Ed",
+   "priceInPaise": 72000,
+   "mrpInPaise": 129900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-11-26T06:23:01.355Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "5f13ae2b-1114-4570-af8c-2d83ab3d3c70",
+   "slug": "single-bed-mattress-3-inch-foam-3d3c70",
+   "title": "Single Bed Mattress — 3 inch Foam",
+   "priceInPaise": 120000,
+   "mrpInPaise": 350000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-11-24T06:23:01.402Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/mattress-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "3a78790e-a588-4b16-9bd9-b9ca2f74f3a6",
+   "slug": "laboratory-glassware-set-beakers-and-flasks-74f3a6",
+   "title": "Laboratory Glassware Set — Beakers and Flasks",
+   "priceInPaise": 45000,
+   "mrpInPaise": 100000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-11-21T06:23:01.396Z",
+   "category": {
+    "name": "Apparatus",
+    "slug": "apparatus",
+    "parent": {
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/glassware-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "dd32420c-8b39-4e3e-b7a8-8e2a390c4aa4",
+   "slug": "football-size-5-nivia-0c4aa4",
+   "title": "Football — Size 5, Nivia",
+   "priceInPaise": 38000,
+   "mrpInPaise": 85000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-11-19T06:23:01.413Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA"
+   },
+   "images": [
+    {
+     "url": "/products/ball-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "dfd7fd9f-2e66-4608-872c-f7b8d48fb162",
+   "slug": "camlin-geometry-box-with-compass-set-8fb162",
+   "title": "Camlin Geometry Box with Compass Set",
+   "priceInPaise": 12000,
+   "mrpInPaise": 26000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-11-18T06:23:01.377Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "08043b4b-9018-4ba5-aead-90b72d973d8b",
+   "slug": "higher-engineering-mathematics-b-s-grewal-44th-ed-973d8b",
+   "title": "Higher Engineering Mathematics — B.S. Grewal, 44th Ed",
+   "priceInPaise": 42000,
+   "mrpInPaise": 92500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-11-14T06:23:01.319Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "c3d08077-dd69-4020-9ace-de8eb5fd5503",
+   "slug": "boat-rockerz-450-bluetooth-headphones-fd5503",
+   "title": "boAt Rockerz 450 Bluetooth Headphones",
+   "priceInPaise": 89000,
+   "mrpInPaise": 149900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-11-13T06:23:01.384Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "e65c7b93-12f6-412f-a185-c1cd787ec37d",
+   "slug": "safety-goggles-anti-fog-7ec37d",
+   "title": "Safety Goggles — Anti-fog",
+   "priceInPaise": 11000,
+   "mrpInPaise": 25000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-11-12T06:23:01.394Z",
+   "category": {
+    "name": "Lab Coats & Safety",
+    "slug": "lab-coats-safety",
+    "parent": {
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/goggles-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "175353a2-b16d-4f0e-af85-2669f51dad93",
+   "slug": "data-structures-using-c-reema-thareja-1dad93",
+   "title": "Data Structures Using C — Reema Thareja",
+   "priceInPaise": 24000,
+   "mrpInPaise": 49900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-11-12T06:23:01.365Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "92d64e54-ec9c-4d86-9365-97456e859e4a",
+   "slug": "dissection-kit-full-set-859e4a",
+   "title": "Dissection Kit — Full Set",
+   "priceInPaise": 32000,
+   "mrpInPaise": 70000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-11-11T06:23:01.395Z",
+   "category": {
+    "name": "Apparatus",
+    "slug": "apparatus",
+    "parent": {
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/glassware-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "d14da295-f1ce-4a0a-a683-3a595d615436",
+   "slug": "clothes-drying-rack-foldable-615436",
+   "title": "Clothes Drying Rack — Foldable",
+   "priceInPaise": 45000,
+   "mrpInPaise": 99900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-11-09T06:23:01.406Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/bucket-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "b84a39c6-bd72-4325-b415-3a96b58984e4",
+   "slug": "microelectronic-circuits-sedra-smith-8984e4",
+   "title": "Microelectronic Circuits — Sedra Smith",
+   "priceInPaise": 85000,
+   "mrpInPaise": 159500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-11-09T06:23:01.359Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "5c6e4e64-0053-41c6-b572-b0a938d63ed9",
+   "slug": "signals-and-systems-oppenheim-d63ed9",
+   "title": "Signals and Systems — Oppenheim",
+   "priceInPaise": 59000,
+   "mrpInPaise": 110000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-11-09T06:23:01.358Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA"
+   },
+   "images": [
+    {
+     "url": "/products/pens-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "842b915f-14a1-4527-a1c1-8bc18f5b9b7c",
+   "slug": "pilot-v5-pens-box-of-10-5b9b7c",
+   "title": "Pilot V5 Pens — Box of 10",
+   "priceInPaise": 34000,
+   "mrpInPaise": 55000,
+   "condition": "NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-11-08T06:23:01.400Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/pens-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "d571ba21-8847-4334-9317-6176f06a0f24",
+   "slug": "electric-kettle-1-5l-6a0f24",
+   "title": "Electric Kettle 1.5L",
+   "priceInPaise": 58000,
+   "mrpInPaise": 129900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-11-06T06:23:01.403Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA"
+   },
+   "images": [
+    {
+     "url": "/products/kettle-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "2d004e83-2a0b-43d9-9f1e-8bb566fc660b",
+   "slug": "document-file-folders-set-of-12-fc660b",
+   "title": "Document File Folders — Set of 12",
+   "priceInPaise": 18000,
+   "mrpInPaise": 36000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-11-06T06:23:01.401Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/folder-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "45218d29-294d-4936-9db3-7ce1467ac9b3",
+   "slug": "white-lab-coat-size-m-7ac9b3",
+   "title": "White Lab Coat — Size M",
+   "priceInPaise": 24000,
+   "mrpInPaise": 55000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-11-06T06:23:01.393Z",
+   "category": {
+    "name": "Lab Coats & Safety",
+    "slug": "lab-coats-safety",
+    "parent": {
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA"
+   },
+   "images": [
+    {
+     "url": "/products/labcoat-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "06795eb9-b7c4-4dd9-b4f3-82392e3948ab",
+   "slug": "electronics-component-kit-resistors-leds-breadboard-3948ab",
+   "title": "Electronics Component Kit — Resistors, LEDs, Breadboard",
+   "priceInPaise": 39000,
+   "mrpInPaise": 75000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-11-04T06:23:01.390Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "d88635c5-fad4-41ca-965e-a5ad664c74de",
+   "slug": "yoga-mat-6mm-4c74de",
+   "title": "Yoga Mat 6mm",
+   "priceInPaise": 42000,
+   "mrpInPaise": 89900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-11-01T06:23:01.411Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA"
+   },
+   "images": [
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "e91dcc39-4097-4e88-ae50-6166b485553d",
+   "slug": "wired-earphones-with-mic-boat-bassheads-100-85553d",
+   "title": "Wired Earphones with Mic — boAt Bassheads 100",
+   "priceInPaise": 22000,
+   "mrpInPaise": 49900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-11-01T06:23:01.387Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "a44e77a0-a8ff-402a-9f7c-5a05229350b6",
+   "slug": "american-tourister-trolley-bag-55cm-9350b6",
+   "title": "American Tourister Trolley Bag 55cm",
+   "priceInPaise": 190000,
+   "mrpInPaise": 450000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-10-31T06:23:01.408Z",
+   "category": {
+    "name": "Bags & Luggage",
+    "slug": "bags-luggage",
+    "parent": null
+   },
+   "seller": {
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/trolley-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "1ab148e3-e951-4664-a6eb-84f290611fd9",
+   "slug": "vernier-caliper-stainless-steel-150mm-611fd9",
+   "title": "Vernier Caliper — Stainless Steel 150mm",
+   "priceInPaise": 38000,
+   "mrpInPaise": 80000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-10-31T06:23:01.396Z",
+   "category": {
+    "name": "Apparatus",
+    "slug": "apparatus",
+    "parent": {
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "7fd4e393-7455-4687-bd86-00a8e8009a34",
+   "slug": "surveying-vol-1-b-c-punmia-009a34",
+   "title": "Surveying Vol. 1 — B.C. Punmia",
+   "priceInPaise": 33000,
+   "mrpInPaise": 65000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-31T06:23:01.364Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "41279428-2c29-4482-9cd8-d97024a29854",
+   "slug": "organizational-behaviour-stephen-robbins-a29854",
+   "title": "Organizational Behaviour — Stephen Robbins",
+   "priceInPaise": 54000,
+   "mrpInPaise": 99900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-10-30T06:23:01.369Z",
+   "category": {
+    "name": "Management",
+    "slug": "management-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "00b8c27a-734f-40f0-b194-28ff765a87ab",
+   "slug": "marketing-management-kotler-15th-ed-5a87ab",
+   "title": "Marketing Management — Kotler, 15th Ed",
+   "priceInPaise": 78000,
+   "mrpInPaise": 145000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-10-30T06:23:01.368Z",
+   "category": {
+    "name": "Management",
+    "slug": "management-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "64ae72b6-0170-4359-a981-7cb7f5954e8a",
+   "slug": "financial-management-prasanna-chandra-954e8a",
+   "title": "Financial Management — Prasanna Chandra",
+   "priceInPaise": 62000,
+   "mrpInPaise": 115000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-10-29T06:23:01.367Z",
+   "category": {
+    "name": "Management",
+    "slug": "management-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "06b0d573-e58b-4824-a1d8-258d4b2a0e60",
+   "slug": "casio-fx-991es-plus-scientific-calculator-2a0e60",
+   "title": "Casio FX-991ES Plus Scientific Calculator",
+   "priceInPaise": 62000,
+   "mrpInPaise": 109500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-10-27T06:23:01.375Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "96dc6918-41a5-4834-9043-09394ff71b29",
+   "slug": "white-lab-coat-size-l-f71b29",
+   "title": "White Lab Coat — Size L",
+   "priceInPaise": 26000,
+   "mrpInPaise": 55000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-10-26T06:23:01.393Z",
+   "category": {
+    "name": "Lab Coats & Safety",
+    "slug": "lab-coats-safety",
+    "parent": {
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/labcoat-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "14bd1937-1fa5-41e2-87b3-3781347b3851",
+   "slug": "gate-ece-study-material-set-8-booklets-7b3851",
+   "title": "GATE ECE Study Material Set (8 booklets)",
+   "priceInPaise": 140000,
+   "mrpInPaise": 320000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-23T06:23:01.372Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "4bdfb2ad-47a4-4288-a633-9eb4d4003931",
+   "slug": "storage-trunk-metal-lockable-003931",
+   "title": "Storage Trunk — Metal, Lockable",
+   "priceInPaise": 85000,
+   "mrpInPaise": 180000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-10-22T06:23:01.404Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "10245bb9-9dfb-48db-98c6-9781248dd44d",
+   "slug": "texas-instruments-ti-30x-iis-8dd44d",
+   "title": "Texas Instruments TI-30X IIS",
+   "priceInPaise": 48000,
+   "mrpInPaise": 85000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-10-21T06:23:01.376Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "8a1b987d-eafe-4fb9-a06c-11ff1865f1d7",
+   "slug": "operating-system-concepts-silberschatz-65f1d7",
+   "title": "Operating System Concepts — Silberschatz",
+   "priceInPaise": 68000,
+   "mrpInPaise": 115000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-10-21T06:23:01.354Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "1511609b-e6f2-4f89-810a-e095c1cde764",
+   "slug": "introduction-to-algorithms-clrs-3rd-ed-cde764",
+   "title": "Introduction to Algorithms — CLRS, 3rd Ed",
+   "priceInPaise": 125000,
+   "mrpInPaise": 240000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Hostel Mess courtyard",
+   "createdAt": "2026-10-21T06:23:01.353Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "d783aa6e-d94f-4dc3-85c0-e0381b41aeb3",
+   "slug": "casio-fx-82ms-scientific-calculator-41aeb3",
+   "title": "Casio FX-82MS Scientific Calculator",
+   "priceInPaise": 34000,
+   "mrpInPaise": 59500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-10-20T06:23:01.375Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "fb2f8e48-799c-4fc0-8501-208a66a146ce",
+   "slug": "let-us-c-yashavant-kanetkar-18th-ed-a146ce",
+   "title": "Let Us C — Yashavant Kanetkar, 18th Ed",
+   "priceInPaise": 18000,
+   "mrpInPaise": 42500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-10-20T06:23:01.364Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "2e1cd96a-3e0a-46f3-b8bd-65fa1333695e",
+   "slug": "digital-multimeter-dt830d-33695e",
+   "title": "Digital Multimeter — DT830D",
+   "priceInPaise": 31000,
+   "mrpInPaise": 65000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-10-19T06:23:01.392Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "8acb8112-6f08-4fb2-b38d-ff940d9f1005",
+   "slug": "computer-networks-tanenbaum-5th-ed-9f1005",
+   "title": "Computer Networks — Tanenbaum, 5th Ed",
+   "priceInPaise": 54000,
+   "mrpInPaise": 97500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-19T06:23:01.357Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "dd16eefd-24a8-4795-a136-59ad433502cd",
+   "slug": "cricket-bat-kashmir-willow-sh-3502cd",
+   "title": "Cricket Bat — Kashmir Willow, SH",
+   "priceInPaise": 125000,
+   "mrpInPaise": 280000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-10-18T06:23:01.411Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL"
+   },
+   "images": [
+    {
+     "url": "/products/bat-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "81cef161-3477-40eb-a214-eaa619056e2d",
+   "slug": "raspberry-pi-4-model-b-4gb-with-case-056e2d",
+   "title": "Raspberry Pi 4 Model B (4GB) with Case",
+   "priceInPaise": 380000,
+   "mrpInPaise": 650000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-10-15T06:23:01.389Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "eaa52ee8-406f-43f8-a4ae-bfd8824cafdf",
+   "slug": "laptop-cooling-pad-5-fan-4cafdf",
+   "title": "Laptop Cooling Pad — 5 Fan",
+   "priceInPaise": 62000,
+   "mrpInPaise": 129900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-10-15T06:23:01.381Z",
+   "category": {
+    "name": "Laptop Accessories",
+    "slug": "laptop-accessories",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE"
+   },
+   "images": [
+    {
+     "url": "/products/laptopstand-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "2effdefb-594b-418d-8b8f-58a7330f96e3",
+   "slug": "theory-of-machines-r-s-khurmi-0f96e3",
+   "title": "Theory of Machines — R.S. Khurmi",
+   "priceInPaise": 39500,
+   "mrpInPaise": 77500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-13T06:23:01.363Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "1dbc1005-66e8-418b-96c3-0340c48283eb",
+   "slug": "esp32-development-board-2-pieces-8283eb",
+   "title": "ESP32 Development Board (2 pieces)",
+   "priceInPaise": 52000,
+   "mrpInPaise": 110000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-12T06:23:01.391Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "5de2bdea-609e-474c-b7a9-c66c081a8b93",
+   "slug": "engineering-graph-books-set-of-4-1a8b93",
+   "title": "Engineering Graph Books — Set of 4",
+   "priceInPaise": 16000,
+   "mrpInPaise": 30000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-10-10T06:23:01.399Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/notebook-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "9d1dd5c4-5fee-484c-a731-d33bb409735b",
+   "slug": "laptop-stand-adjustable-aluminium-09735b",
+   "title": "Laptop Stand — Adjustable Aluminium",
+   "priceInPaise": 69000,
+   "mrpInPaise": 145000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Sports Complex gate",
+   "createdAt": "2026-10-10T06:23:01.383Z",
+   "category": {
+    "name": "Laptop Accessories",
+    "slug": "laptop-accessories",
+    "parent": {
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/laptopstand-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "3eba96ef-0e47-435b-bf6b-875ae1b4ed79",
+   "slug": "fluid-mechanics-and-hydraulic-machines-r-k-bansal-b4ed79",
+   "title": "Fluid Mechanics and Hydraulic Machines — R.K. Bansal",
+   "priceInPaise": 35000,
+   "mrpInPaise": 70000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Central Canteen",
+   "createdAt": "2026-10-07T06:23:01.362Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "d7d626c7-09ac-4c24-ab2f-1fdd8b041cb7",
+   "slug": "rotring-drawing-set-compass-dividers-extension-bar-041cb7",
+   "title": "Rotring Drawing Set — Compass, Dividers, Extension Bar",
+   "priceInPaise": 89000,
+   "mrpInPaise": 180000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-06T06:23:01.378Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "369d89f6-9ae5-47a7-825d-3a1c28f41200",
+   "slug": "gate-cse-previous-years-solved-papers-made-easy-f41200",
+   "title": "GATE CSE Previous Years Solved Papers — Made Easy",
+   "priceInPaise": 39000,
+   "mrpInPaise": 72000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-05T06:23:01.370Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "76013b41-9270-45b5-8531-3ef59943a8f5",
+   "slug": "study-table-lamp-led-adjustable-arm-43a8f5",
+   "title": "Study Table Lamp — LED, Adjustable Arm",
+   "priceInPaise": 42000,
+   "mrpInPaise": 89900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Admin Block reception",
+   "createdAt": "2026-10-04T06:23:01.402Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "ea5efffd-4918-480e-badd-e6578e4fcaeb",
+   "slug": "duffel-bag-60l-4fcaeb",
+   "title": "Duffel Bag 60L",
+   "priceInPaise": 54000,
+   "mrpInPaise": 120000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "pickupArea": "Main Library entrance",
+   "createdAt": "2026-10-03T06:23:01.409Z",
+   "category": {
+    "name": "Bags & Luggage",
+    "slug": "bags-luggage",
+    "parent": null
+   },
+   "seller": {
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH"
+   },
+   "images": [
+    {
+     "url": "/products/trolley-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "id": "a91fbc96-e942-4ee3-85d6-2fdf029a012b",
+   "slug": "casio-fx-991ex-classwiz-scientific-calculator-9a012b",
+   "title": "Casio FX-991EX Classwiz Scientific Calculator",
+   "priceInPaise": 95000,
+   "mrpInPaise": 139500,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "pickupArea": "Academic Block A foyer",
+   "createdAt": "2026-10-02T06:23:01.374Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  }
+ ],
+ "details": {
+  "wildcraft-backpack-35l-1ba437": {
+   "id": "dfa97896-72c6-4a50-9117-802ee41ba437",
+   "slug": "wildcraft-backpack-35l-1ba437",
+   "title": "Wildcraft Backpack 35L",
+   "description": "Carried it through two years. All zips work, no tears. Laptop sleeve intact.",
+   "priceInPaise": 89000,
+   "mrpInPaise": 219900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 113,
+   "createdAt": "2026-12-09T06:23:01.407Z",
+   "category": {
+    "name": "Bags & Luggage",
+    "slug": "bags-luggage",
+    "parent": null
+   },
+   "seller": {
+    "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-05-23T06:23:01.300Z"
+   },
+   "images": [
+    {
+     "url": "/products/backpack-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "jbl-go-3-portable-speaker-855705": {
+   "id": "667e4b16-25cb-4d10-99df-e93215855705",
+   "slug": "jbl-go-3-portable-speaker-855705",
+   "title": "JBL Go 3 Portable Speaker",
+   "description": "Bought for a fest, used twice. Waterproof, loud for its size.",
+   "priceInPaise": 175000,
+   "mrpInPaise": 349900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 141,
+   "createdAt": "2026-12-09T06:23:01.386Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-03T06:23:01.309Z"
+   },
+   "images": [
+    {
+     "url": "/products/speaker-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "sony-wh-ch510-wireless-headphones-6f6bd1": {
+   "id": "3a09637a-0e5d-4a0b-a082-28bb9b6f6bd1",
+   "slug": "sony-wh-ch510-wireless-headphones-6f6bd1",
+   "title": "Sony WH-CH510 Wireless Headphones",
+   "description": "Used for one semester. Includes charging cable, no box.",
+   "priceInPaise": 165000,
+   "mrpInPaise": 299000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 62,
+   "createdAt": "2026-12-09T06:23:01.385Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-05-23T06:23:01.300Z"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/headphones-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "drawing-board-a2-with-clips-13699f": {
+   "id": "a1c3fb00-6589-4039-b59b-88e82213699f",
+   "slug": "drawing-board-a2-with-clips-13699f",
+   "title": "Drawing Board A2 with Clips",
+   "description": "Surface has pencil marks and a few shallow cuts. Structurally fine.",
+   "priceInPaise": 38000,
+   "mrpInPaise": 70000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 86,
+   "createdAt": "2026-12-09T06:23:01.379Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-17T06:23:01.313Z"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "strength-of-materials-r-k-bansal-402e16": {
+   "id": "fb8b4a6a-9722-4fe6-ab63-e34680402e16",
+   "slug": "strength-of-materials-r-k-bansal-402e16",
+   "title": "Strength of Materials — R.K. Bansal",
+   "description": "Works fine but the spine is cracked and the first two pages are loose. Priced accordingly.",
+   "priceInPaise": 31000,
+   "mrpInPaise": 62500,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 76,
+   "createdAt": "2026-12-09T06:23:01.360Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "e449526f-f022-4730-8133-d7f17fd476a9",
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-19T06:23:01.315Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "bucket-and-mug-set-6ad3ef": {
+   "id": "1135fe79-a7f0-4569-8db0-33095d6ad3ef",
+   "slug": "bucket-and-mug-set-6ad3ef",
+   "title": "Bucket and Mug Set",
+   "description": "Plastic, no cracks.",
+   "priceInPaise": 14000,
+   "mrpInPaise": 30000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 46,
+   "createdAt": "2026-12-08T06:23:01.406Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "id": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-10T06:23:01.317Z"
+   },
+   "images": [
+    {
+     "url": "/products/bucket-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "quantitative-aptitude-r-s-aggarwal-0465ad": {
+   "id": "f545a269-d47e-469e-bb8e-76312d0465ad",
+   "slug": "quantitative-aptitude-r-s-aggarwal-0465ad",
+   "title": "Quantitative Aptitude — R.S. Aggarwal",
+   "description": "Well used for placement prep. Cover is taped but fully readable.",
+   "priceInPaise": 21000,
+   "mrpInPaise": 45000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 75,
+   "createdAt": "2026-12-06T06:23:01.371Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-08T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "classmate-notebooks-pack-of-6-unused-51b02e": {
+   "id": "f4a0d605-47b0-4ba0-a3fd-e57fa251b02e",
+   "slug": "classmate-notebooks-pack-of-6-unused-51b02e",
+   "title": "Classmate Notebooks — Pack of 6 (Unused)",
+   "description": "Bought a pack too many at the start of term. Still shrink-wrapped.",
+   "priceInPaise": 29000,
+   "mrpInPaise": 48000,
+   "condition": "NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 105,
+   "createdAt": "2026-12-05T06:23:01.397Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "id": "561775d7-503f-47bf-9a5d-d2264631e947",
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 4,
+    "ratingCount": 1,
+    "createdAt": "2026-06-14T06:23:01.310Z"
+   },
+   "images": [
+    {
+     "url": "/products/notebook-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/notebook-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "engineering-mechanics-s-s-bhavikatti-291e2e": {
+   "id": "8a984931-c658-4230-9cae-845518291e2e",
+   "slug": "engineering-mechanics-s-s-bhavikatti-291e2e",
+   "title": "Engineering Mechanics — S.S. Bhavikatti",
+   "description": "Used for one semester. Cover has a small crease at the corner, pages are clean.",
+   "priceInPaise": 26000,
+   "mrpInPaise": 55000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 40,
+   "createdAt": "2026-12-05T06:23:01.351Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-03T06:23:01.309Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "arduino-uno-r3-with-usb-cable-4a2e11": {
+   "id": "8ccd9b2c-e162-408c-87b0-d71dbd4a2e11",
+   "slug": "arduino-uno-r3-with-usb-cable-4a2e11",
+   "title": "Arduino Uno R3 with USB Cable",
+   "description": "Used for a mini project. Board is clean, all pins intact.",
+   "priceInPaise": 48000,
+   "mrpInPaise": 95000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 3,
+   "createdAt": "2026-12-04T06:23:01.388Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "af1c7681-8fa4-449d-b134-b724ae613c23",
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-25T06:23:01.311Z"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "mini-drafter-drawing-board-attachment-1ef30d": {
+   "id": "25a3dd56-768e-4ec9-97f6-28ffd01ef30d",
+   "slug": "mini-drafter-drawing-board-attachment-1ef30d",
+   "title": "Mini Drafter (Drawing Board Attachment)",
+   "description": "Used for two semesters of engineering graphics. Clamps hold firmly.",
+   "priceInPaise": 45000,
+   "mrpInPaise": 90000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 21,
+   "createdAt": "2026-12-03T06:23:01.378Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-06T06:23:01.312Z"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "yonex-badminton-racket-nanoray-light-d5aac7": {
+   "id": "99a56974-3d7b-458d-a481-a2e570d5aac7",
+   "slug": "yonex-badminton-racket-nanoray-light-d5aac7",
+   "title": "Yonex Badminton Racket — Nanoray Light",
+   "description": "Restrung two months ago. Grip replaced, no frame cracks.",
+   "priceInPaise": 98000,
+   "mrpInPaise": 210000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 174,
+   "createdAt": "2026-11-28T06:23:01.410Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "id": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-06T06:23:01.312Z"
+   },
+   "images": [
+    {
+     "url": "/products/bucket-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/bucket-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "dell-65w-laptop-charger-original-09e23c": {
+   "id": "0d32162a-a3ce-4e24-9f8b-54b5e209e23c",
+   "slug": "dell-65w-laptop-charger-original-09e23c",
+   "title": "Dell 65W Laptop Charger (Original)",
+   "description": "Genuine Dell adapter, pin type. Cable has no fraying.",
+   "priceInPaise": 88000,
+   "mrpInPaise": 189900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 168,
+   "createdAt": "2026-11-28T06:23:01.381Z",
+   "category": {
+    "name": "Laptop Accessories",
+    "slug": "laptop-accessories",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "e449526f-f022-4730-8133-d7f17fd476a9",
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-19T06:23:01.315Z"
+   },
+   "images": [
+    {
+     "url": "/products/charger-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "cat-verbal-ability-arun-sharma-bd0837": {
+   "id": "9ea792c6-53eb-40f7-9e6a-8b1d9dbd0837",
+   "slug": "cat-verbal-ability-arun-sharma-bd0837",
+   "title": "CAT Verbal Ability — Arun Sharma",
+   "description": "Used for two weeks before I decided against CAT.",
+   "priceInPaise": 28500,
+   "mrpInPaise": 55000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 90,
+   "createdAt": "2026-11-26T06:23:01.373Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "c07e39be-7385-4ae8-8e9e-62a115388340",
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-30T06:23:01.316Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "database-system-concepts-korth-7th-ed-e338fa": {
+   "id": "c7c68303-bcd8-4031-a4c2-69e8e4e338fa",
+   "slug": "database-system-concepts-korth-7th-ed-e338fa",
+   "title": "Database System Concepts — Korth, 7th Ed",
+   "description": "Bought new last semester, used for DBMS. Kept in a cover the whole time.",
+   "priceInPaise": 72000,
+   "mrpInPaise": 129900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 76,
+   "createdAt": "2026-11-26T06:23:01.355Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-06T06:23:01.312Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "single-bed-mattress-3-inch-foam-3d3c70": {
+   "id": "5f13ae2b-1114-4570-af8c-2d83ab3d3c70",
+   "slug": "single-bed-mattress-3-inch-foam-3d3c70",
+   "title": "Single Bed Mattress — 3 inch Foam",
+   "description": "Used for two years with a cover on it throughout. Clean, no sagging.",
+   "priceInPaise": 120000,
+   "mrpInPaise": 350000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 95,
+   "createdAt": "2026-11-24T06:23:01.402Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "id": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-08T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/mattress-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "laboratory-glassware-set-beakers-and-flasks-74f3a6": {
+   "id": "3a78790e-a588-4b16-9bd9-b9ca2f74f3a6",
+   "slug": "laboratory-glassware-set-beakers-and-flasks-74f3a6",
+   "title": "Laboratory Glassware Set — Beakers and Flasks",
+   "description": "One beaker has a chipped rim; everything else is sound.",
+   "priceInPaise": 45000,
+   "mrpInPaise": 100000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 156,
+   "createdAt": "2026-11-21T06:23:01.396Z",
+   "category": {
+    "name": "Apparatus",
+    "slug": "apparatus",
+    "parent": {
+     "name": "Lab Equipment",
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-05-23T06:23:01.300Z"
+   },
+   "images": [
+    {
+     "url": "/products/glassware-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "football-size-5-nivia-0c4aa4": {
+   "id": "dd32420c-8b39-4e3e-b7a8-8e2a390c4aa4",
+   "slug": "football-size-5-nivia-0c4aa4",
+   "title": "Football — Size 5, Nivia",
+   "description": "Holds air well but the outer surface is scuffed from ground play.",
+   "priceInPaise": 38000,
+   "mrpInPaise": 85000,
+   "condition": "FAIR",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 87,
+   "createdAt": "2026-11-19T06:23:01.413Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "id": "e449526f-f022-4730-8133-d7f17fd476a9",
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-19T06:23:01.315Z"
+   },
+   "images": [
+    {
+     "url": "/products/ball-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/ball-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "camlin-geometry-box-with-compass-set-8fb162": {
+   "id": "dfd7fd9f-2e66-4608-872c-f7b8d48fb162",
+   "slug": "camlin-geometry-box-with-compass-set-8fb162",
+   "title": "Camlin Geometry Box with Compass Set",
+   "description": "All pieces present including the divider. Tin has minor dents.",
+   "priceInPaise": 12000,
+   "mrpInPaise": 26000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 125,
+   "createdAt": "2026-11-18T06:23:01.377Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "561775d7-503f-47bf-9a5d-d2264631e947",
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 4,
+    "ratingCount": 1,
+    "createdAt": "2026-06-14T06:23:01.310Z"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "higher-engineering-mathematics-b-s-grewal-44th-ed-973d8b": {
+   "id": "08043b4b-9018-4ba5-aead-90b72d973d8b",
+   "slug": "higher-engineering-mathematics-b-s-grewal-44th-ed-973d8b",
+   "title": "Higher Engineering Mathematics — B.S. Grewal, 44th Ed",
+   "description": "Covers the full first-year maths syllabus. Some pencil underlining in the calculus chapters, nothing in ink. Spine intact, no loose pages.",
+   "priceInPaise": 42000,
+   "mrpInPaise": 92500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 63,
+   "createdAt": "2026-11-14T06:23:01.319Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-05-23T06:23:01.300Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "boat-rockerz-450-bluetooth-headphones-fd5503": {
+   "id": "c3d08077-dd69-4020-9ace-de8eb5fd5503",
+   "slug": "boat-rockerz-450-bluetooth-headphones-fd5503",
+   "title": "boAt Rockerz 450 Bluetooth Headphones",
+   "description": "Battery still lasts around 12 hours. Earcups have light wear.",
+   "priceInPaise": 89000,
+   "mrpInPaise": 149900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 8,
+   "createdAt": "2026-11-13T06:23:01.384Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-21T06:23:01.318Z"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/headphones-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "safety-goggles-anti-fog-7ec37d": {
+   "id": "e65c7b93-12f6-412f-a185-c1cd787ec37d",
+   "slug": "safety-goggles-anti-fog-7ec37d",
+   "title": "Safety Goggles — Anti-fog",
+   "description": "Clear, no scratches on the lens.",
+   "priceInPaise": 11000,
+   "mrpInPaise": 25000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 107,
+   "createdAt": "2026-11-12T06:23:01.394Z",
+   "category": {
+    "name": "Lab Coats & Safety",
+    "slug": "lab-coats-safety",
+    "parent": {
+     "name": "Lab Equipment",
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "id": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-10T06:23:01.317Z"
+   },
+   "images": [
+    {
+     "url": "/products/goggles-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "data-structures-using-c-reema-thareja-1dad93": {
+   "id": "175353a2-b16d-4f0e-af85-2669f51dad93",
+   "slug": "data-structures-using-c-reema-thareja-1dad93",
+   "title": "Data Structures Using C — Reema Thareja",
+   "description": "Practically new, I only read the first three chapters.",
+   "priceInPaise": 24000,
+   "mrpInPaise": 49900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 36,
+   "createdAt": "2026-11-12T06:23:01.365Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-03T06:23:01.309Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "dissection-kit-full-set-859e4a": {
+   "id": "92d64e54-ec9c-4d86-9365-97456e859e4a",
+   "slug": "dissection-kit-full-set-859e4a",
+   "title": "Dissection Kit — Full Set",
+   "description": "Complete set in a roll-up pouch. Instruments cleaned and oiled.",
+   "priceInPaise": 32000,
+   "mrpInPaise": 70000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 20,
+   "createdAt": "2026-11-11T06:23:01.395Z",
+   "category": {
+    "name": "Apparatus",
+    "slug": "apparatus",
+    "parent": {
+     "name": "Lab Equipment",
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "id": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-21T06:23:01.318Z"
+   },
+   "images": [
+    {
+     "url": "/products/glassware-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/glassware-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "clothes-drying-rack-foldable-615436": {
+   "id": "d14da295-f1ce-4a0a-a683-3a595d615436",
+   "slug": "clothes-drying-rack-foldable-615436",
+   "title": "Clothes Drying Rack — Foldable",
+   "description": "Used for one semester. Folds completely flat.",
+   "priceInPaise": 45000,
+   "mrpInPaise": 99900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 64,
+   "createdAt": "2026-11-09T06:23:01.406Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "id": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-21T06:23:01.318Z"
+   },
+   "images": [
+    {
+     "url": "/products/bucket-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "microelectronic-circuits-sedra-smith-8984e4": {
+   "id": "b84a39c6-bd72-4325-b415-3a96b58984e4",
+   "slug": "microelectronic-circuits-sedra-smith-8984e4",
+   "title": "Microelectronic Circuits — Sedra Smith",
+   "description": "Heavy book, served me well. Minor wear on the edges.",
+   "priceInPaise": 85000,
+   "mrpInPaise": 159500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 103,
+   "createdAt": "2026-11-09T06:23:01.359Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-08T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "signals-and-systems-oppenheim-d63ed9": {
+   "id": "5c6e4e64-0053-41c6-b572-b0a938d63ed9",
+   "slug": "signals-and-systems-oppenheim-d63ed9",
+   "title": "Signals and Systems — Oppenheim",
+   "description": "ECE core subject. Clean except for name written on the first page.",
+   "priceInPaise": 59000,
+   "mrpInPaise": 110000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 55,
+   "createdAt": "2026-11-09T06:23:01.358Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA",
+    "bio": null,
+    "ratingAvg": 5,
+    "ratingCount": 1,
+    "createdAt": "2026-07-28T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/pens-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "pilot-v5-pens-box-of-10-5b9b7c": {
+   "id": "842b915f-14a1-4527-a1c1-8bc18f5b9b7c",
+   "slug": "pilot-v5-pens-box-of-10-5b9b7c",
+   "title": "Pilot V5 Pens — Box of 10",
+   "description": "Unopened box. Blue ink.",
+   "priceInPaise": 34000,
+   "mrpInPaise": 55000,
+   "condition": "NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 81,
+   "createdAt": "2026-11-08T06:23:01.400Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "id": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-06T06:23:01.312Z"
+   },
+   "images": [
+    {
+     "url": "/products/pens-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "electric-kettle-1-5l-6a0f24": {
+   "id": "d571ba21-8847-4334-9317-6176f06a0f24",
+   "slug": "electric-kettle-1-5l-6a0f24",
+   "title": "Electric Kettle 1.5L",
+   "description": "Boils fine, auto cut-off works. Slight discolouration inside.",
+   "priceInPaise": 58000,
+   "mrpInPaise": 129900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 14,
+   "createdAt": "2026-11-06T06:23:01.403Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "id": "e449526f-f022-4730-8133-d7f17fd476a9",
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-19T06:23:01.315Z"
+   },
+   "images": [
+    {
+     "url": "/products/kettle-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/kettle-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "document-file-folders-set-of-12-fc660b": {
+   "id": "2d004e83-2a0b-43d9-9f1e-8bb566fc660b",
+   "slug": "document-file-folders-set-of-12-fc660b",
+   "title": "Document File Folders — Set of 12",
+   "description": "Used for one placement season. All clasps work.",
+   "priceInPaise": 18000,
+   "mrpInPaise": 36000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 71,
+   "createdAt": "2026-11-06T06:23:01.401Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "id": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-17T06:23:01.313Z"
+   },
+   "images": [
+    {
+     "url": "/products/folder-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/folder-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "white-lab-coat-size-m-7ac9b3": {
+   "id": "45218d29-294d-4936-9db3-7ce1467ac9b3",
+   "slug": "white-lab-coat-size-m-7ac9b3",
+   "title": "White Lab Coat — Size M",
+   "description": "Washed and pressed. No stains, two buttons replaced.",
+   "priceInPaise": 24000,
+   "mrpInPaise": 55000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 152,
+   "createdAt": "2026-11-06T06:23:01.393Z",
+   "category": {
+    "name": "Lab Coats & Safety",
+    "slug": "lab-coats-safety",
+    "parent": {
+     "name": "Lab Equipment",
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "id": "e449526f-f022-4730-8133-d7f17fd476a9",
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-19T06:23:01.315Z"
+   },
+   "images": [
+    {
+     "url": "/products/labcoat-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "electronics-component-kit-resistors-leds-breadboard-3948ab": {
+   "id": "06795eb9-b7c4-4dd9-b4f3-82392e3948ab",
+   "slug": "electronics-component-kit-resistors-leds-breadboard-3948ab",
+   "title": "Electronics Component Kit — Resistors, LEDs, Breadboard",
+   "description": "Leftover from lab work. Breadboard plus a decent assortment of components.",
+   "priceInPaise": 39000,
+   "mrpInPaise": 75000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 115,
+   "createdAt": "2026-11-04T06:23:01.390Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-17T06:23:01.313Z"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/pcb-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "yoga-mat-6mm-4c74de": {
+   "id": "d88635c5-fad4-41ca-965e-a5ad664c74de",
+   "slug": "yoga-mat-6mm-4c74de",
+   "title": "Yoga Mat 6mm",
+   "description": "Used indoors only, cleaned after each use.",
+   "priceInPaise": 42000,
+   "mrpInPaise": 89900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 17,
+   "createdAt": "2026-11-01T06:23:01.411Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "id": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA",
+    "bio": null,
+    "ratingAvg": 5,
+    "ratingCount": 1,
+    "createdAt": "2026-07-28T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "wired-earphones-with-mic-boat-bassheads-100-85553d": {
+   "id": "e91dcc39-4097-4e88-ae50-6166b485553d",
+   "slug": "wired-earphones-with-mic-boat-bassheads-100-85553d",
+   "title": "Wired Earphones with Mic — boAt Bassheads 100",
+   "description": "Working fine, good for online classes.",
+   "priceInPaise": 22000,
+   "mrpInPaise": 49900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 0,
+   "createdAt": "2026-11-01T06:23:01.387Z",
+   "category": {
+    "name": "Audio",
+    "slug": "audio",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "561775d7-503f-47bf-9a5d-d2264631e947",
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 4,
+    "ratingCount": 1,
+    "createdAt": "2026-06-14T06:23:01.310Z"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "american-tourister-trolley-bag-55cm-9350b6": {
+   "id": "a44e77a0-a8ff-402a-9f7c-5a05229350b6",
+   "slug": "american-tourister-trolley-bag-55cm-9350b6",
+   "title": "American Tourister Trolley Bag 55cm",
+   "description": "Cabin size. Wheels roll smoothly, handle locks properly.",
+   "priceInPaise": 190000,
+   "mrpInPaise": 450000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 78,
+   "createdAt": "2026-10-31T06:23:01.408Z",
+   "category": {
+    "name": "Bags & Luggage",
+    "slug": "bags-luggage",
+    "parent": null
+   },
+   "seller": {
+    "id": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-03T06:23:01.309Z"
+   },
+   "images": [
+    {
+     "url": "/products/trolley-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/trolley-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "vernier-caliper-stainless-steel-150mm-611fd9": {
+   "id": "1ab148e3-e951-4664-a6eb-84f290611fd9",
+   "slug": "vernier-caliper-stainless-steel-150mm-611fd9",
+   "title": "Vernier Caliper — Stainless Steel 150mm",
+   "description": "Workshop lab requirement. Barely used, reads accurately.",
+   "priceInPaise": 38000,
+   "mrpInPaise": 80000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 23,
+   "createdAt": "2026-10-31T06:23:01.396Z",
+   "category": {
+    "name": "Apparatus",
+    "slug": "apparatus",
+    "parent": {
+     "name": "Lab Equipment",
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "id": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-03T06:23:01.309Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "surveying-vol-1-b-c-punmia-009a34": {
+   "id": "7fd4e393-7455-4687-bd86-00a8e8009a34",
+   "slug": "surveying-vol-1-b-c-punmia-009a34",
+   "title": "Surveying Vol. 1 — B.C. Punmia",
+   "description": "Civil second year. Good condition, kept wrapped.",
+   "priceInPaise": 33000,
+   "mrpInPaise": 65000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 20,
+   "createdAt": "2026-10-31T06:23:01.364Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-21T06:23:01.318Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "organizational-behaviour-stephen-robbins-a29854": {
+   "id": "41279428-2c29-4482-9cd8-d97024a29854",
+   "slug": "organizational-behaviour-stephen-robbins-a29854",
+   "title": "Organizational Behaviour — Stephen Robbins",
+   "description": "Readable, light highlighting in two chapters.",
+   "priceInPaise": 54000,
+   "mrpInPaise": 99900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 114,
+   "createdAt": "2026-10-30T06:23:01.369Z",
+   "category": {
+    "name": "Management",
+    "slug": "management-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-17T06:23:01.313Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "marketing-management-kotler-15th-ed-5a87ab": {
+   "id": "00b8c27a-734f-40f0-b194-28ff765a87ab",
+   "slug": "marketing-management-kotler-15th-ed-5a87ab",
+   "title": "Marketing Management — Kotler, 15th Ed",
+   "description": "Bought for an elective I later dropped. Unmarked.",
+   "priceInPaise": 78000,
+   "mrpInPaise": 145000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 99,
+   "createdAt": "2026-10-30T06:23:01.368Z",
+   "category": {
+    "name": "Management",
+    "slug": "management-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-06T06:23:01.312Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "financial-management-prasanna-chandra-954e8a": {
+   "id": "64ae72b6-0170-4359-a981-7cb7f5954e8a",
+   "slug": "financial-management-prasanna-chandra-954e8a",
+   "title": "Financial Management — Prasanna Chandra",
+   "description": "Good condition. Small coffee ring on the back cover, pages unaffected.",
+   "priceInPaise": 62000,
+   "mrpInPaise": 115000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 9,
+   "createdAt": "2026-10-29T06:23:01.367Z",
+   "category": {
+    "name": "Management",
+    "slug": "management-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "af1c7681-8fa4-449d-b134-b724ae613c23",
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-25T06:23:01.311Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "casio-fx-991es-plus-scientific-calculator-2a0e60": {
+   "id": "06b0d573-e58b-4824-a1d8-258d4b2a0e60",
+   "slug": "casio-fx-991es-plus-scientific-calculator-2a0e60",
+   "title": "Casio FX-991ES Plus Scientific Calculator",
+   "description": "Reliable workhorse. Slight scuff on the back, buttons all responsive.",
+   "priceInPaise": 62000,
+   "mrpInPaise": 109500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 65,
+   "createdAt": "2026-10-27T06:23:01.375Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+    "name": "Imran Qureshi",
+    "rollNumber": "22BCE4021",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-21T06:23:01.318Z"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/calculator-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "white-lab-coat-size-l-f71b29": {
+   "id": "96dc6918-41a5-4834-9043-09394ff71b29",
+   "slug": "white-lab-coat-size-l-f71b29",
+   "title": "White Lab Coat — Size L",
+   "description": "Used for one semester of chemistry lab. Freshly laundered.",
+   "priceInPaise": 26000,
+   "mrpInPaise": 55000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 171,
+   "createdAt": "2026-10-26T06:23:01.393Z",
+   "category": {
+    "name": "Lab Coats & Safety",
+    "slug": "lab-coats-safety",
+    "parent": {
+     "name": "Lab Equipment",
+     "slug": "lab-equipment"
+    }
+   },
+   "seller": {
+    "id": "c07e39be-7385-4ae8-8e9e-62a115388340",
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-30T06:23:01.316Z"
+   },
+   "images": [
+    {
+     "url": "/products/labcoat-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "gate-ece-study-material-set-8-booklets-7b3851": {
+   "id": "14bd1937-1fa5-41e2-87b3-3781347b3851",
+   "slug": "gate-ece-study-material-set-8-booklets-7b3851",
+   "title": "GATE ECE Study Material Set (8 booklets)",
+   "description": "Full coaching set. A few booklets have notes, rest are clean.",
+   "priceInPaise": 140000,
+   "mrpInPaise": 320000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 176,
+   "createdAt": "2026-10-23T06:23:01.372Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "e449526f-f022-4730-8133-d7f17fd476a9",
+    "name": "Ananya Das",
+    "rollNumber": "23MBA0054",
+    "department": "MBA",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-19T06:23:01.315Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "storage-trunk-metal-lockable-003931": {
+   "id": "4bdfb2ad-47a4-4288-a633-9eb4d4003931",
+   "slug": "storage-trunk-metal-lockable-003931",
+   "title": "Storage Trunk — Metal, Lockable",
+   "description": "Standard hostel trunk. Lock and key included, a few dents.",
+   "priceInPaise": 85000,
+   "mrpInPaise": 180000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 58,
+   "createdAt": "2026-10-22T06:23:01.404Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "id": "c07e39be-7385-4ae8-8e9e-62a115388340",
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-30T06:23:01.316Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-e.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "texas-instruments-ti-30x-iis-8dd44d": {
+   "id": "10245bb9-9dfb-48db-98c6-9781248dd44d",
+   "slug": "texas-instruments-ti-30x-iis-8dd44d",
+   "title": "Texas Instruments TI-30X IIS",
+   "description": "Barely used. Solar plus battery.",
+   "priceInPaise": 48000,
+   "mrpInPaise": 85000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 31,
+   "createdAt": "2026-10-21T06:23:01.376Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+    "name": "Rahul Menon",
+    "rollNumber": "21BCS1187",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-03T06:23:01.309Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "operating-system-concepts-silberschatz-65f1d7": {
+   "id": "8a1b987d-eafe-4fb9-a06c-11ff1865f1d7",
+   "slug": "operating-system-concepts-silberschatz-65f1d7",
+   "title": "Operating System Concepts — Silberschatz",
+   "description": "The dinosaur book. Highlighting in the scheduling and deadlock chapters, which honestly helps.",
+   "priceInPaise": 68000,
+   "mrpInPaise": 115000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 161,
+   "createdAt": "2026-10-21T06:23:01.354Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "af1c7681-8fa4-449d-b134-b724ae613c23",
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-25T06:23:01.311Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "introduction-to-algorithms-clrs-3rd-ed-cde764": {
+   "id": "1511609b-e6f2-4f89-810a-e095c1cde764",
+   "slug": "introduction-to-algorithms-clrs-3rd-ed-cde764",
+   "title": "Introduction to Algorithms — CLRS, 3rd Ed",
+   "description": "Barely opened — I switched to watching lectures instead. No markings anywhere.",
+   "priceInPaise": 125000,
+   "mrpInPaise": 240000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Hostel Mess courtyard",
+   "viewCount": 68,
+   "createdAt": "2026-10-21T06:23:01.353Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "561775d7-503f-47bf-9a5d-d2264631e947",
+    "name": "Priya Nair",
+    "rollNumber": "22BEC2033",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 4,
+    "ratingCount": 1,
+    "createdAt": "2026-06-14T06:23:01.310Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-d.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "casio-fx-82ms-scientific-calculator-41aeb3": {
+   "id": "d783aa6e-d94f-4dc3-85c0-e0381b41aeb3",
+   "slug": "casio-fx-82ms-scientific-calculator-41aeb3",
+   "title": "Casio FX-82MS Scientific Calculator",
+   "description": "Basic model, fine for first year. Cover included.",
+   "priceInPaise": 34000,
+   "mrpInPaise": 59500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 11,
+   "createdAt": "2026-10-20T06:23:01.375Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-05-23T06:23:01.300Z"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "let-us-c-yashavant-kanetkar-18th-ed-a146ce": {
+   "id": "fb2f8e48-799c-4fc0-8501-208a66a146ce",
+   "slug": "let-us-c-yashavant-kanetkar-18th-ed-a146ce",
+   "title": "Let Us C — Yashavant Kanetkar, 18th Ed",
+   "description": "First-year C programming. Some notes in the pointers chapter.",
+   "priceInPaise": 18000,
+   "mrpInPaise": 42500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 69,
+   "createdAt": "2026-10-20T06:23:01.364Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+    "name": "Asha Rao",
+    "rollNumber": "21BCS1041",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-05-23T06:23:01.300Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "digital-multimeter-dt830d-33695e": {
+   "id": "2e1cd96a-3e0a-46f3-b8bd-65fa1333695e",
+   "slug": "digital-multimeter-dt830d-33695e",
+   "title": "Digital Multimeter — DT830D",
+   "description": "Accurate, probes included. Backlight does not work.",
+   "priceInPaise": 31000,
+   "mrpInPaise": 65000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 39,
+   "createdAt": "2026-10-19T06:23:01.392Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-08T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "computer-networks-tanenbaum-5th-ed-9f1005": {
+   "id": "8acb8112-6f08-4fb2-b38d-ff940d9f1005",
+   "slug": "computer-networks-tanenbaum-5th-ed-9f1005",
+   "title": "Computer Networks — Tanenbaum, 5th Ed",
+   "description": "Standard networks text. A few dog-eared pages in the TCP section.",
+   "priceInPaise": 54000,
+   "mrpInPaise": 97500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 150,
+   "createdAt": "2026-10-19T06:23:01.357Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-17T06:23:01.313Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "cricket-bat-kashmir-willow-sh-3502cd": {
+   "id": "dd16eefd-24a8-4795-a136-59ad433502cd",
+   "slug": "cricket-bat-kashmir-willow-sh-3502cd",
+   "title": "Cricket Bat — Kashmir Willow, SH",
+   "description": "Knocked in properly. Some ball marks on the face, no splits.",
+   "priceInPaise": 125000,
+   "mrpInPaise": 280000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 131,
+   "createdAt": "2026-10-18T06:23:01.411Z",
+   "category": {
+    "name": "Sports & Fitness",
+    "slug": "sports-fitness",
+    "parent": null
+   },
+   "seller": {
+    "id": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+    "name": "Vikram Patel",
+    "rollNumber": "21BCE4077",
+    "department": "CIVIL",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-17T06:23:01.313Z"
+   },
+   "images": [
+    {
+     "url": "/products/bat-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "raspberry-pi-4-model-b-4gb-with-case-056e2d": {
+   "id": "81cef161-3477-40eb-a214-eaa619056e2d",
+   "slug": "raspberry-pi-4-model-b-4gb-with-case-056e2d",
+   "title": "Raspberry Pi 4 Model B (4GB) with Case",
+   "description": "Ran a home server on it for a year. Includes case and heatsinks, no SD card.",
+   "priceInPaise": 380000,
+   "mrpInPaise": 650000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 141,
+   "createdAt": "2026-10-15T06:23:01.389Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+    "name": "Sneha Iyer",
+    "rollNumber": "22BCS1402",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-07-06T06:23:01.312Z"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/pcb-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "laptop-cooling-pad-5-fan-4cafdf": {
+   "id": "eaa52ee8-406f-43f8-a4ae-bfd8824cafdf",
+   "slug": "laptop-cooling-pad-5-fan-4cafdf",
+   "title": "Laptop Cooling Pad — 5 Fan",
+   "description": "Used for one summer. All fans spin, LED works.",
+   "priceInPaise": 62000,
+   "mrpInPaise": 129900,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 52,
+   "createdAt": "2026-10-15T06:23:01.381Z",
+   "category": {
+    "name": "Laptop Accessories",
+    "slug": "laptop-accessories",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+    "name": "Karthik Reddy",
+    "rollNumber": "22BEC2190",
+    "department": "ECE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-08T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/laptopstand-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "theory-of-machines-r-s-khurmi-0f96e3": {
+   "id": "2effdefb-594b-418d-8b8f-58a7330f96e3",
+   "slug": "theory-of-machines-r-s-khurmi-0f96e3",
+   "title": "Theory of Machines — R.S. Khurmi",
+   "description": "No markings. Used for one semester only.",
+   "priceInPaise": 39500,
+   "mrpInPaise": 77500,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 15,
+   "createdAt": "2026-10-13T06:23:01.363Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-10T06:23:01.317Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "esp32-development-board-2-pieces-8283eb": {
+   "id": "1dbc1005-66e8-418b-96c3-0340c48283eb",
+   "slug": "esp32-development-board-2-pieces-8283eb",
+   "title": "ESP32 Development Board (2 pieces)",
+   "description": "Bought three, used one. Both remaining are untouched.",
+   "priceInPaise": 52000,
+   "mrpInPaise": 110000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 58,
+   "createdAt": "2026-10-12T06:23:01.391Z",
+   "category": {
+    "name": "Components & Kits",
+    "slug": "components-kits",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA",
+    "bio": null,
+    "ratingAvg": 5,
+    "ratingCount": 1,
+    "createdAt": "2026-07-28T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/pcb-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/pcb-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "engineering-graph-books-set-of-4-1a8b93": {
+   "id": "5de2bdea-609e-474c-b7a9-c66c081a8b93",
+   "slug": "engineering-graph-books-set-of-4-1a8b93",
+   "title": "Engineering Graph Books — Set of 4",
+   "description": "Two are unused, two have a few pages torn out from the back.",
+   "priceInPaise": 16000,
+   "mrpInPaise": 30000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 34,
+   "createdAt": "2026-10-10T06:23:01.399Z",
+   "category": {
+    "name": "Stationery",
+    "slug": "stationery",
+    "parent": null
+   },
+   "seller": {
+    "id": "af1c7681-8fa4-449d-b134-b724ae613c23",
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-25T06:23:01.311Z"
+   },
+   "images": [
+    {
+     "url": "/products/notebook-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/notebook-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "laptop-stand-adjustable-aluminium-09735b": {
+   "id": "9d1dd5c4-5fee-484c-a731-d33bb409735b",
+   "slug": "laptop-stand-adjustable-aluminium-09735b",
+   "title": "Laptop Stand — Adjustable Aluminium",
+   "description": "Sturdy, folds flat. Small scratch on the base.",
+   "priceInPaise": 69000,
+   "mrpInPaise": 145000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Sports Complex gate",
+   "viewCount": 154,
+   "createdAt": "2026-10-10T06:23:01.383Z",
+   "category": {
+    "name": "Laptop Accessories",
+    "slug": "laptop-accessories",
+    "parent": {
+     "name": "Electronics",
+     "slug": "electronics"
+    }
+   },
+   "seller": {
+    "id": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-10T06:23:01.317Z"
+   },
+   "images": [
+    {
+     "url": "/products/laptopstand-a.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/laptopstand-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "fluid-mechanics-and-hydraulic-machines-r-k-bansal-b4ed79": {
+   "id": "3eba96ef-0e47-435b-bf6b-875ae1b4ed79",
+   "slug": "fluid-mechanics-and-hydraulic-machines-r-k-bansal-b4ed79",
+   "title": "Fluid Mechanics and Hydraulic Machines — R.K. Bansal",
+   "description": "Mechanical third sem. Clean copy.",
+   "priceInPaise": 35000,
+   "mrpInPaise": 70000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Central Canteen",
+   "viewCount": 121,
+   "createdAt": "2026-10-07T06:23:01.362Z",
+   "category": {
+    "name": "Engineering",
+    "slug": "engineering-textbooks",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "c07e39be-7385-4ae8-8e9e-62a115388340",
+    "name": "Rohan Gupta",
+    "rollNumber": "20BME3144",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-08-30T06:23:01.316Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "rotring-drawing-set-compass-dividers-extension-bar-041cb7": {
+   "id": "d7d626c7-09ac-4c24-ab2f-1fdd8b041cb7",
+   "slug": "rotring-drawing-set-compass-dividers-extension-bar-041cb7",
+   "title": "Rotring Drawing Set — Compass, Dividers, Extension Bar",
+   "description": "Proper German set from first-year engineering drawing. Kept in its case.",
+   "priceInPaise": 89000,
+   "mrpInPaise": 180000,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 117,
+   "createdAt": "2026-10-06T06:23:01.378Z",
+   "category": {
+    "name": "Drawing Instruments",
+    "slug": "drawing-instruments",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "af1c7681-8fa4-449d-b134-b724ae613c23",
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-25T06:23:01.311Z"
+   },
+   "images": [
+    {
+     "url": "/products/drafting-b.jpg",
+     "width": 800,
+     "height": 800
+    },
+    {
+     "url": "/products/drafting-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "gate-cse-previous-years-solved-papers-made-easy-f41200": {
+   "id": "369d89f6-9ae5-47a7-825d-3a1c28f41200",
+   "slug": "gate-cse-previous-years-solved-papers-made-easy-f41200",
+   "title": "GATE CSE Previous Years Solved Papers — Made Easy",
+   "description": "Worked through about half. Solutions written in pencil, erasable.",
+   "priceInPaise": 39000,
+   "mrpInPaise": 72000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 90,
+   "createdAt": "2026-10-05T06:23:01.370Z",
+   "category": {
+    "name": "Competitive Exams",
+    "slug": "competitive-exams",
+    "parent": {
+     "name": "Textbooks",
+     "slug": "textbooks"
+    }
+   },
+   "seller": {
+    "id": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA",
+    "bio": null,
+    "ratingAvg": 5,
+    "ratingCount": 1,
+    "createdAt": "2026-07-28T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "study-table-lamp-led-adjustable-arm-43a8f5": {
+   "id": "76013b41-9270-45b5-8531-3ef59943a8f5",
+   "slug": "study-table-lamp-led-adjustable-arm-43a8f5",
+   "title": "Study Table Lamp — LED, Adjustable Arm",
+   "description": "Three brightness levels, all working. Clamp mount.",
+   "priceInPaise": 42000,
+   "mrpInPaise": 89900,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Admin Block reception",
+   "viewCount": 116,
+   "createdAt": "2026-10-04T06:23:01.402Z",
+   "category": {
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "parent": null
+   },
+   "seller": {
+    "id": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+    "name": "Meera Krishnan",
+    "rollNumber": "23MCA0118",
+    "department": "MCA",
+    "bio": null,
+    "ratingAvg": 5,
+    "ratingCount": 1,
+    "createdAt": "2026-07-28T06:23:01.314Z"
+   },
+   "images": [
+    {
+     "url": "/products/book-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "duffel-bag-60l-4fcaeb": {
+   "id": "ea5efffd-4918-480e-badd-e6578e4fcaeb",
+   "slug": "duffel-bag-60l-4fcaeb",
+   "title": "Duffel Bag 60L",
+   "description": "Good for going home at semester break.",
+   "priceInPaise": 54000,
+   "mrpInPaise": 120000,
+   "condition": "GOOD",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Main Library entrance",
+   "viewCount": 110,
+   "createdAt": "2026-10-03T06:23:01.409Z",
+   "category": {
+    "name": "Bags & Luggage",
+    "slug": "bags-luggage",
+    "parent": null
+   },
+   "seller": {
+    "id": "af1c7681-8fa4-449d-b134-b724ae613c23",
+    "name": "Arjun Sharma",
+    "rollNumber": "20BME3012",
+    "department": "MECH",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-06-25T06:23:01.311Z"
+   },
+   "images": [
+    {
+     "url": "/products/trolley-a.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  },
+  "casio-fx-991ex-classwiz-scientific-calculator-9a012b": {
+   "id": "a91fbc96-e942-4ee3-85d6-2fdf029a012b",
+   "slug": "casio-fx-991ex-classwiz-scientific-calculator-9a012b",
+   "title": "Casio FX-991EX Classwiz Scientific Calculator",
+   "description": "Bought in second year, used for about three semesters. Display is flawless, all functions tested. Comes with the original slide cover.",
+   "priceInPaise": 95000,
+   "mrpInPaise": 139500,
+   "condition": "LIKE_NEW",
+   "status": "ACTIVE",
+   "quantity": 1,
+   "pickupArea": "Academic Block A foyer",
+   "viewCount": 22,
+   "createdAt": "2026-10-02T06:23:01.374Z",
+   "category": {
+    "name": "Scientific Calculators",
+    "slug": "scientific-calculators",
+    "parent": {
+     "name": "Calculators & Instruments",
+     "slug": "calculators-instruments"
+    }
+   },
+   "seller": {
+    "id": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+    "name": "Divya Pillai",
+    "rollNumber": "21BCS1298",
+    "department": "CSE",
+    "bio": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "createdAt": "2026-09-10T06:23:01.317Z"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-b.jpg",
+     "width": 800,
+     "height": 800
+    }
+   ]
+  }
+ },
+ "categoryStrip": [
+  {
+   "name": "Textbooks",
+   "slug": "textbooks",
+   "icon": "book-open",
+   "count": 21
+  },
+  {
+   "name": "Calculators & Instruments",
+   "slug": "calculators-instruments",
+   "icon": "calculator",
+   "count": 8
+  },
+  {
+   "name": "Electronics",
+   "slug": "electronics",
+   "icon": "cpu",
+   "count": 12
+  },
+  {
+   "name": "Lab Equipment",
+   "slug": "lab-equipment",
+   "icon": "flask-conical",
+   "count": 6
+  },
+  {
+   "name": "Stationery",
+   "slug": "stationery",
+   "icon": "pencil",
+   "count": 4
+  },
+  {
+   "name": "Hostel Essentials",
+   "slug": "hostel-essentials",
+   "icon": "lamp",
+   "count": 6
+  },
+  {
+   "name": "Bags & Luggage",
+   "slug": "bags-luggage",
+   "icon": "backpack",
+   "count": 3
+  },
+  {
+   "name": "Sports & Fitness",
+   "slug": "sports-fitness",
+   "icon": "dumbbell",
+   "count": 4
+  }
+ ],
+ "categoryOptions": [
+  {
+   "id": "cmxfqrog60000lfitbqloggkb",
+   "name": "Textbooks",
+   "parentId": null,
+   "children": [
+    {
+     "id": "cmxfqrog80001lfitk4nw4iyo",
+     "name": "Engineering",
+     "parentId": "cmxfqrog60000lfitbqloggkb"
+    },
+    {
+     "id": "cmxfqrog80002lfit15592y8n",
+     "name": "Management",
+     "parentId": "cmxfqrog60000lfitbqloggkb"
+    },
+    {
+     "id": "cmxfqrog90003lfitqacg7ek7",
+     "name": "Competitive Exams",
+     "parentId": "cmxfqrog60000lfitbqloggkb"
+    }
+   ]
+  },
+  {
+   "id": "cmxfqrog90004lfittnviw5ba",
+   "name": "Calculators & Instruments",
+   "parentId": null,
+   "children": [
+    {
+     "id": "cmxfqrog90005lfitw4dljq93",
+     "name": "Scientific Calculators",
+     "parentId": "cmxfqrog90004lfittnviw5ba"
+    },
+    {
+     "id": "cmxfqroga0006lfitdodnpyxy",
+     "name": "Drawing Instruments",
+     "parentId": "cmxfqrog90004lfittnviw5ba"
+    }
+   ]
+  },
+  {
+   "id": "cmxfqroga0007lfit1glbnn1v",
+   "name": "Electronics",
+   "parentId": null,
+   "children": [
+    {
+     "id": "cmxfqroga0008lfit7e8e4lez",
+     "name": "Laptop Accessories",
+     "parentId": "cmxfqroga0007lfit1glbnn1v"
+    },
+    {
+     "id": "cmxfqrogb0009lfitygulmsvp",
+     "name": "Audio",
+     "parentId": "cmxfqroga0007lfit1glbnn1v"
+    },
+    {
+     "id": "cmxfqrogb000alfitif7aqjrv",
+     "name": "Components & Kits",
+     "parentId": "cmxfqroga0007lfit1glbnn1v"
+    }
+   ]
+  },
+  {
+   "id": "cmxfqrogc000blfith2z2rplw",
+   "name": "Lab Equipment",
+   "parentId": null,
+   "children": [
+    {
+     "id": "cmxfqrogc000clfittsay3ic6",
+     "name": "Lab Coats & Safety",
+     "parentId": "cmxfqrogc000blfith2z2rplw"
+    },
+    {
+     "id": "cmxfqrogc000dlfitsmp9o6n9",
+     "name": "Apparatus",
+     "parentId": "cmxfqrogc000blfith2z2rplw"
+    }
+   ]
+  },
+  {
+   "id": "cmxfqrogc000elfitqsotumgn",
+   "name": "Stationery",
+   "parentId": null,
+   "children": []
+  },
+  {
+   "id": "cmxfqrogc000flfit9crczz9p",
+   "name": "Hostel Essentials",
+   "parentId": null,
+   "children": []
+  },
+  {
+   "id": "cmxfqrogd000glfitqs4y21bm",
+   "name": "Bags & Luggage",
+   "parentId": null,
+   "children": []
+  },
+  {
+   "id": "cmxfqrogd000hlfit87q939ho",
+   "name": "Sports & Fitness",
+   "parentId": null,
+   "children": []
+  }
+ ],
+ "totals": {
+  "listings": 64,
+  "sellers": 12,
+  "categories": 8
+ },
+ "departments": [
+  "CIVIL",
+  "CSE",
+  "ECE",
+  "MBA",
+  "MCA",
+  "MECH"
+ ],
+ "priceBounds": {
+  "min": 110,
+  "max": 3800
+ },
+ "demoUser": {
+  "id": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "name": "Asha Rao",
+  "email": "asha.rao@students.example.edu.in",
+  "rollNumber": "21BCS1041",
+  "department": "CSE",
+  "hostel": "Lotus Block A",
+  "phone": "9845164048",
+  "upiId": "asharao@okaxis",
+  "role": "ADMIN",
+  "image": null,
+  "emailVerified": true,
+  "createdAt": "2026-05-23T06:23:01.300Z",
+  "updatedAt": "2026-05-23T06:23:01.300Z"
+ },
+ "ownListings": [
+  {
+   "id": "dfa97896-72c6-4a50-9117-802ee41ba437",
+   "slug": "wildcraft-backpack-35l-1ba437",
+   "title": "Wildcraft Backpack 35L",
+   "priceInPaise": 89000,
+   "status": "ACTIVE",
+   "createdAt": "2026-12-09T06:23:01.407Z",
+   "viewCount": 113,
+   "category": {
+    "name": "Bags & Luggage"
+   },
+   "images": [
+    {
+     "url": "/products/backpack-b.jpg"
+    }
+   ],
+   "_count": {
+    "cartItems": 0
+   }
+  },
+  {
+   "id": "3a09637a-0e5d-4a0b-a082-28bb9b6f6bd1",
+   "slug": "sony-wh-ch510-wireless-headphones-6f6bd1",
+   "title": "Sony WH-CH510 Wireless Headphones",
+   "priceInPaise": 165000,
+   "status": "ACTIVE",
+   "createdAt": "2026-12-09T06:23:01.385Z",
+   "viewCount": 62,
+   "category": {
+    "name": "Audio"
+   },
+   "images": [
+    {
+     "url": "/products/headphones-a.jpg"
+    }
+   ],
+   "_count": {
+    "cartItems": 0
+   }
+  },
+  {
+   "id": "3a78790e-a588-4b16-9bd9-b9ca2f74f3a6",
+   "slug": "laboratory-glassware-set-beakers-and-flasks-74f3a6",
+   "title": "Laboratory Glassware Set — Beakers and Flasks",
+   "priceInPaise": 45000,
+   "status": "ACTIVE",
+   "createdAt": "2026-11-21T06:23:01.396Z",
+   "viewCount": 156,
+   "category": {
+    "name": "Apparatus"
+   },
+   "images": [
+    {
+     "url": "/products/glassware-a.jpg"
+    }
+   ],
+   "_count": {
+    "cartItems": 0
+   }
+  },
+  {
+   "id": "08043b4b-9018-4ba5-aead-90b72d973d8b",
+   "slug": "higher-engineering-mathematics-b-s-grewal-44th-ed-973d8b",
+   "title": "Higher Engineering Mathematics — B.S. Grewal, 44th Ed",
+   "priceInPaise": 42000,
+   "status": "ACTIVE",
+   "createdAt": "2026-11-14T06:23:01.319Z",
+   "viewCount": 63,
+   "category": {
+    "name": "Engineering"
+   },
+   "images": [
+    {
+     "url": "/products/book-c.jpg"
+    }
+   ],
+   "_count": {
+    "cartItems": 0
+   }
+  },
+  {
+   "id": "d783aa6e-d94f-4dc3-85c0-e0381b41aeb3",
+   "slug": "casio-fx-82ms-scientific-calculator-41aeb3",
+   "title": "Casio FX-82MS Scientific Calculator",
+   "priceInPaise": 34000,
+   "status": "ACTIVE",
+   "createdAt": "2026-10-20T06:23:01.375Z",
+   "viewCount": 11,
+   "category": {
+    "name": "Scientific Calculators"
+   },
+   "images": [
+    {
+     "url": "/products/calculator-a.jpg"
+    }
+   ],
+   "_count": {
+    "cartItems": 0
+   }
+  },
+  {
+   "id": "fb2f8e48-799c-4fc0-8501-208a66a146ce",
+   "slug": "let-us-c-yashavant-kanetkar-18th-ed-a146ce",
+   "title": "Let Us C — Yashavant Kanetkar, 18th Ed",
+   "priceInPaise": 18000,
+   "status": "ACTIVE",
+   "createdAt": "2026-10-20T06:23:01.364Z",
+   "viewCount": 69,
+   "category": {
+    "name": "Engineering"
+   },
+   "images": [
+    {
+     "url": "/products/book-a.jpg"
+    }
+   ],
+   "_count": {
+    "cartItems": 0
+   }
+  }
+ ],
+ "sellerOf": {
+  "wildcraft-backpack-35l-1ba437": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "jbl-go-3-portable-speaker-855705": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+  "sony-wh-ch510-wireless-headphones-6f6bd1": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "drawing-board-a2-with-clips-13699f": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+  "strength-of-materials-r-k-bansal-402e16": "e449526f-f022-4730-8133-d7f17fd476a9",
+  "bucket-and-mug-set-6ad3ef": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+  "quantitative-aptitude-r-s-aggarwal-0465ad": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+  "classmate-notebooks-pack-of-6-unused-51b02e": "561775d7-503f-47bf-9a5d-d2264631e947",
+  "engineering-mechanics-s-s-bhavikatti-291e2e": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+  "arduino-uno-r3-with-usb-cable-4a2e11": "af1c7681-8fa4-449d-b134-b724ae613c23",
+  "mini-drafter-drawing-board-attachment-1ef30d": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+  "yonex-badminton-racket-nanoray-light-d5aac7": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+  "dell-65w-laptop-charger-original-09e23c": "e449526f-f022-4730-8133-d7f17fd476a9",
+  "cat-verbal-ability-arun-sharma-bd0837": "c07e39be-7385-4ae8-8e9e-62a115388340",
+  "database-system-concepts-korth-7th-ed-e338fa": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+  "single-bed-mattress-3-inch-foam-3d3c70": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+  "laboratory-glassware-set-beakers-and-flasks-74f3a6": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "football-size-5-nivia-0c4aa4": "e449526f-f022-4730-8133-d7f17fd476a9",
+  "camlin-geometry-box-with-compass-set-8fb162": "561775d7-503f-47bf-9a5d-d2264631e947",
+  "higher-engineering-mathematics-b-s-grewal-44th-ed-973d8b": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "boat-rockerz-450-bluetooth-headphones-fd5503": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+  "safety-goggles-anti-fog-7ec37d": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+  "data-structures-using-c-reema-thareja-1dad93": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+  "dissection-kit-full-set-859e4a": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+  "clothes-drying-rack-foldable-615436": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+  "microelectronic-circuits-sedra-smith-8984e4": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+  "signals-and-systems-oppenheim-d63ed9": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+  "pilot-v5-pens-box-of-10-5b9b7c": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+  "electric-kettle-1-5l-6a0f24": "e449526f-f022-4730-8133-d7f17fd476a9",
+  "document-file-folders-set-of-12-fc660b": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+  "white-lab-coat-size-m-7ac9b3": "e449526f-f022-4730-8133-d7f17fd476a9",
+  "electronics-component-kit-resistors-leds-breadboard-3948ab": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+  "yoga-mat-6mm-4c74de": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+  "wired-earphones-with-mic-boat-bassheads-100-85553d": "561775d7-503f-47bf-9a5d-d2264631e947",
+  "american-tourister-trolley-bag-55cm-9350b6": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+  "vernier-caliper-stainless-steel-150mm-611fd9": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+  "surveying-vol-1-b-c-punmia-009a34": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+  "organizational-behaviour-stephen-robbins-a29854": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+  "marketing-management-kotler-15th-ed-5a87ab": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+  "financial-management-prasanna-chandra-954e8a": "af1c7681-8fa4-449d-b134-b724ae613c23",
+  "casio-fx-991es-plus-scientific-calculator-2a0e60": "def0538c-b7d0-41fd-bdd3-eeb22e1525d5",
+  "white-lab-coat-size-l-f71b29": "c07e39be-7385-4ae8-8e9e-62a115388340",
+  "gate-ece-study-material-set-8-booklets-7b3851": "e449526f-f022-4730-8133-d7f17fd476a9",
+  "storage-trunk-metal-lockable-003931": "c07e39be-7385-4ae8-8e9e-62a115388340",
+  "texas-instruments-ti-30x-iis-8dd44d": "5b9250aa-62e5-4062-99f9-6feec4ec7961",
+  "operating-system-concepts-silberschatz-65f1d7": "af1c7681-8fa4-449d-b134-b724ae613c23",
+  "introduction-to-algorithms-clrs-3rd-ed-cde764": "561775d7-503f-47bf-9a5d-d2264631e947",
+  "casio-fx-82ms-scientific-calculator-41aeb3": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "let-us-c-yashavant-kanetkar-18th-ed-a146ce": "c347cfbf-43a0-4306-a0b1-990fcb2a3880",
+  "digital-multimeter-dt830d-33695e": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+  "computer-networks-tanenbaum-5th-ed-9f1005": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+  "cricket-bat-kashmir-willow-sh-3502cd": "0622ddb0-3818-4dd9-bcfb-737d216b0319",
+  "raspberry-pi-4-model-b-4gb-with-case-056e2d": "1185967e-e3e8-4902-a2e2-9aef9ccdb4fd",
+  "laptop-cooling-pad-5-fan-4cafdf": "6a798eb6-2409-405d-ba8b-03e3371ca0f0",
+  "theory-of-machines-r-s-khurmi-0f96e3": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+  "esp32-development-board-2-pieces-8283eb": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+  "engineering-graph-books-set-of-4-1a8b93": "af1c7681-8fa4-449d-b134-b724ae613c23",
+  "laptop-stand-adjustable-aluminium-09735b": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4",
+  "fluid-mechanics-and-hydraulic-machines-r-k-bansal-b4ed79": "c07e39be-7385-4ae8-8e9e-62a115388340",
+  "rotring-drawing-set-compass-dividers-extension-bar-041cb7": "af1c7681-8fa4-449d-b134-b724ae613c23",
+  "gate-cse-previous-years-solved-papers-made-easy-f41200": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+  "study-table-lamp-led-adjustable-arm-43a8f5": "1ed03ea8-da05-42f3-8e2a-3e12877dafa6",
+  "duffel-bag-60l-4fcaeb": "af1c7681-8fa4-449d-b134-b724ae613c23",
+  "casio-fx-991ex-classwiz-scientific-calculator-9a012b": "dbf92736-1e45-440f-a4a9-8d8f49f13cc4"
+ }
+}

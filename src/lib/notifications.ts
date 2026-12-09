@@ -1,3 +1,5 @@
+import type { Prisma } from "@/generated/prisma/client";
+import { DEMO } from "@/lib/demo/mode";
 import "server-only";
 
 import { db } from "./db";
@@ -29,13 +31,15 @@ export const notificationSelect = {
   createdAt: true,
 } as const;
 
-export type NotificationRow = Awaited<ReturnType<typeof getRecentNotifications>>[number];
+export type NotificationRow = Prisma.NotificationGetPayload<{ select: typeof notificationSelect }>;
 
 export async function getUnreadCount(userId: string): Promise<number> {
+  if (DEMO) return 0;
   return db.notification.count({ where: { userId, readAt: null } });
 }
 
 export async function getRecentNotifications(userId: string) {
+  if (DEMO) return [] as NotificationRow[];
   return db.notification.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },
@@ -45,6 +49,7 @@ export async function getRecentNotifications(userId: string) {
 }
 
 export async function getAllNotifications(userId: string) {
+  if (DEMO) return [] as NotificationRow[];
   return db.notification.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },
@@ -59,6 +64,7 @@ export async function getAllNotifications(userId: string) {
  * is worth avoiding.
  */
 export async function getHeaderNotifications(userId: string) {
+  if (DEMO) return { unread: 0, items: [] as NotificationRow[] };
   const [unread, items] = await Promise.all([
     getUnreadCount(userId),
     getRecentNotifications(userId),

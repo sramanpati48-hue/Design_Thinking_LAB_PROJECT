@@ -1,5 +1,6 @@
 "use server";
 
+import { DEMO } from "@/lib/demo/mode";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -40,6 +41,10 @@ export async function fileReport(
   _previous: ReportState,
   formData: FormData,
 ): Promise<ReportState> {
+  if (DEMO) {
+    return { status: "error", message: "Reporting is off in the demo build." };
+  }
+
   const session = await getSession();
   if (!session) {
     return { status: "error", message: "Sign in to report a listing." };
