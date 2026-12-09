@@ -19,13 +19,11 @@ import { hashPassword } from "better-auth/crypto";
 
 import type { ReportReason } from "../src/generated/prisma/enums";
 import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "../src/generated/prisma/client";
-import { placeholderSvg } from "../src/lib/placeholder";
+import { productPhoto } from "../src/lib/product-photo";
 
 if (process.env.NODE_ENV === "production") {
   throw new Error("Refusing to seed a production database.");
@@ -35,7 +33,6 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const db = new PrismaClient({ adapter });
 
 const SEED_PASSWORD = "campuscart-demo-99";
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "seed");
 
 // ── Deterministic randomness ────────────────────────────────────────────────
 // A fixed seed means re-running produces the same campus, so screenshots and
@@ -52,34 +49,15 @@ function daysAgo(n: number): Date {
   return new Date(Date.now() - n * 24 * 60 * 60 * 1000);
 }
 
-// ── Placeholder imagery ─────────────────────────────────────────────────────
-// Generated locally so the seeded catalogue renders with no network. Real
-// listings get real photos through the upload pipeline. The tile itself is
-// defined in src/lib/placeholder.ts, shared so that regenerating the demo
-// imagery and seeding from scratch cannot drift apart.
+// ── Listing imagery ────────────────────────────────────────────────────────
+// Real product photographs, committed under public/products and chosen by
+// matching the listing title. See src/lib/product-photo.ts for the licence
+// and the matching table. Nothing is written to disk and nothing is fetched.
 
-function writePlaceholder(
-  slug: string,
-  title: string,
-  index: number,
-  topCategorySlug: string,
-): string {
-  const file = `${slug}-${index}.svg`;
-  fs.writeFileSync(
-    path.join(UPLOAD_DIR, file),
-    placeholderSvg(title, `seed/${file}`, topCategorySlug),
-  );
-  return `/uploads/seed/${file}`;
+function listingPhoto(slug: string, title: string, index: number): string {
+  return productPhoto(title, `seed/${slug}-${index}`);
 }
 
-/** Child category slug -> its top-level parent, which owns the accent colour. */
-export function topLevelOf(childSlug: string): string {
-  for (const parent of CATEGORIES) {
-    if (parent.slug === childSlug) return parent.slug;
-    if (parent.children.some(([, slug]) => slug === childSlug)) return parent.slug;
-  }
-  return childSlug;
-}
 
 // ── Catalogue ───────────────────────────────────────────────────────────────
 
@@ -224,8 +202,6 @@ const PICKUP_SPOTS = [
 async function main() {
   console.log("Seeding CampusCart…\n");
 
-  fs.rmSync(UPLOAD_DIR, { recursive: true, force: true });
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
   // ── Clear, children before parents ──
   await db.auditLog.deleteMany();
@@ -329,8 +305,8 @@ async function main() {
         updatedAt: createdAt,
         images: {
           create: Array.from({ length: 1 + Math.floor(rand() * 2) }, (_, i) => ({
-            url: writePlaceholder(slug.slice(0, 40), title, i, topLevelOf(categorySlug)),
-            storageKey: `seed/${slug.slice(0, 40)}-${i}.svg`,
+            url: listingPhoto(slug.slice(0, 40), title, i),
+            storageKey: `seed/${slug.slice(0, 40)}-${i}`,
             width: 800,
             height: 800,
             position: i,
@@ -340,7 +316,7 @@ async function main() {
     });
     productIds.push(id);
   }
-  console.log(`· ${productIds.length} listings with placeholder imagery`);
+  console.log(`· ${productIds.length} listings with product photography`);
 
   // ── Carts ──
   let cartCount = 0;

@@ -183,7 +183,43 @@ would report permanent drift and demand a no-op migration on every
 
 ---
 
-## Deploying
+## Deploying to Netlify
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/sramanpati48-hue/Design_Thinking_LAB_PROJECT)
+
+The button clones the repository into your own GitHub account and prompts for
+every environment variable, with a description of each. Two accounts are
+needed first, both free:
+
+| Service | Why | Free tier |
+|---|---|---|
+| [Neon](https://neon.tech) | Postgres. The local database runs as an embedded binary on port 55432, which no serverless host can run. | 0.5 GB |
+| [Cloudinary](https://cloudinary.com) | Listing photo uploads. The local image adapter writes to `public/uploads`, and a deployed filesystem is read-only. | 25 GB |
+
+Three things to know, in order:
+
+1. **`BETTER_AUTH_URL` is not known until the first deploy finishes.** Put
+   anything valid in at first, then set it to the real site URL and redeploy.
+   Sign-in will not work until it matches.
+2. **Run the migrations and seed once the database exists.** Point
+   `DATABASE_URL` at Neon locally and run:
+
+   ```bash
+   npx prisma migrate deploy && npm run db:seed
+   ```
+
+3. **Set `IMAGE_STORAGE=cloudinary`.** With `local`, an upload throws on the
+   first write.
+
+The demo catalogue's photographs are committed under `public/products`, so the
+101 seeded listings have imagery on a fresh deploy with nothing uploaded.
+
+The hourly reservation sweep runs as a Netlify scheduled function
+(`netlify/functions/expire-reservations.mts`), which calls the same
+`/api/cron/expire` endpoint that `vercel.json` schedules on Vercel. Both hosts
+are configured; neither interferes with the other.
+
+## Deploying to Vercel
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsramanpati48-hue%2FDesign_Thinking_LAB_PROJECT&env=DATABASE_URL%2CBETTER_AUTH_SECRET%2CBETTER_AUTH_URL%2CCRON_SECRET%2CIMAGE_STORAGE%2CCLOUDINARY_CLOUD_NAME%2CCLOUDINARY_API_KEY%2CCLOUDINARY_API_SECRET%2CEMAIL_PROVIDER%2CEMAIL_FROM%2CRESEND_API_KEY%2CCAMPUS_EMAIL_DOMAINS%2CCAMPUS_ROLL_NUMBER_PATTERN%2CCAMPUS_ROLL_NUMBER_HINT%2CCAMPUS_DEPARTMENTS%2CCAMPUS_PICKUP_AREAS%2CRESERVATION_HOURS&envDescription=Copy%20from%20.env.example%3B%20DATABASE_URL%20must%20be%20a%20Neon%20pooled%20connection%20string&envLink=https%3A%2F%2Fgithub.com%2Fsramanpati48-hue%2FDesign_Thinking_LAB_PROJECT%2Fblob%2Fmain%2F.env.example)
 

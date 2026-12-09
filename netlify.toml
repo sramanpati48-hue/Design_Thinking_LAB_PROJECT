@@ -1,0 +1,55 @@
+# Netlify deployment for CampusCart.
+#
+# The Next.js runtime is installed automatically from this file; nothing needs
+# to be added to package.json for it.
+
+[build]
+  # `prisma generate` must run before `next build`. The generated client lives
+  # in src/generated, which is gitignored — a build from a fresh clone has no
+  # client at all, and `next build` fails on the first import. Running it here
+  # as well as in postinstall means the build does not depend on install-script
+  # execution being enabled.
+  command = "npx prisma generate && npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requires Node 20.9+. Pinned so a change to Netlify's default
+  # cannot alter a build that already works.
+  NODE_VERSION = "22"
+  # sharp ships prebuilt binaries; let npm fetch the Linux ones.
+  NPM_FLAGS = "--include=optional"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Uploaded images and product photographs are immutable once written: the
+# filename changes when the content does. A year is the conventional cap.
+[[headers]]
+  for = "/products/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
+
+# Prompts shown by the "Deploy to Netlify" button. These are descriptions, not
+# values — nothing secret belongs in this file, which is public.
+[template.environment]
+  DATABASE_URL = "Neon pooled connection string, e.g. postgresql://user:pass@ep-xxx-pooler.region.aws.neon.tech/campuscart?sslmode=require"
+  BETTER_AUTH_SECRET = "Session signing key. Generate with: openssl rand -base64 32"
+  BETTER_AUTH_URL = "The deployed site's URL, e.g. https://campuscart.netlify.app (set this after the first deploy, then redeploy)"
+  CRON_SECRET = "Authorises the hourly reservation sweep. Generate with: openssl rand -base64 32"
+  CAMPUS_EMAIL_DOMAINS = "Comma-separated institute email domains allowed to register, e.g. students.nitk.edu.in"
+  CAMPUS_ROLL_NUMBER_PATTERN = "Regex a roll number must match, e.g. ^[0-9]{2}[A-Z]{2}[0-9]{4}$"
+  CAMPUS_ROLL_NUMBER_HINT = "Shown under the roll-number field, e.g. Two digits, two letters, four digits"
+  CAMPUS_DEPARTMENTS = "Comma-separated department list for the sign-up form"
+  CAMPUS_PICKUP_AREAS = "Comma-separated public meeting points on campus. Never free text — students pick from this list"
+  EMAIL_PROVIDER = "resend to send real OTP emails, or console to print them to the function log"
+  RESEND_API_KEY = "Resend API key. Leave empty if EMAIL_PROVIDER is console"
+  EMAIL_FROM = "Sender address for OTP email, e.g. CampusCart <no-reply@yourdomain.in>"
+  IMAGE_STORAGE = "cloudinary — the local adapter writes to disk, and the filesystem here is read-only"
+  CLOUDINARY_CLOUD_NAME = "From your Cloudinary dashboard"
+  CLOUDINARY_API_KEY = "From your Cloudinary dashboard"
+  CLOUDINARY_API_SECRET = "From your Cloudinary dashboard"
+  RESERVATION_HOURS = "Hours a reservation is held before it expires. 48 is the default"

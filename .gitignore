@@ -45,13 +45,11 @@ next-env.d.ts
 /.pgdata/
 # Locally-stored uploads (dev image adapter). Anything a user uploads while
 # running locally stays out of the repository.
-/public/uploads/*
-
-# ...except the seeded demo imagery, which IS committed. It is generated
-# fixture data, like prisma/seed.ts itself — 101 drawings, about 400KB of
-# SVG — and without it a deployment has a catalogue of broken images, since
-# the host's filesystem is read-only and the seed script cannot write there.
-!/public/uploads/seed/
+#
+# The demo catalogue's photographs are NOT here — they live in
+# public/products and are committed, because the host's filesystem is
+# read-only and a deployment would otherwise show broken images.
+/public/uploads/
 # Generated deliverables that are rebuilt from source
 /docs/generated/
 
