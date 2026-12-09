@@ -362,3 +362,15 @@ export async function demoPickupCodes(): Promise<Record<string, string>> {
   }
   return out;
 }
+
+/**
+ * Put the catalogue back as it was shipped.
+ *
+ * A demonstration is walked through more than once, and the second viewer
+ * should not find the first one's purchases already sold. The state is one
+ * httpOnly cookie, so clearing it is the whole reset — and only the server
+ * can do it, which is why this exists rather than a line of client script.
+ */
+export async function demoReset(): Promise<void> {
+  (await cookies()).delete(COOKIE);
+}
