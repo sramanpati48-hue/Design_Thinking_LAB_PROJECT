@@ -1,3 +1,4 @@
+import { DEMO } from "@/lib/demo/mode";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getCategoryStrip, getMarketplaceTotals, getRecentListings } from "@/lib/queries";
@@ -69,7 +70,11 @@ export default async function HomePage() {
           </MountItem>
 
           <MountItem className="mt-5">
-            <SellCta />
+            <SellCta
+              {...(DEMO
+                ? { href: "/help", label: "Or see how a pickup works" }
+                : {})}
+            />
           </MountItem>
         </MountStagger>
 
