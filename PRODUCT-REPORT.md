@@ -117,7 +117,7 @@ changed their mind.
 | Area | Delivered |
 |---|---|
 | Accounts | Email OTP sign-in, campus email domain allowlist, roll-number format check, admin approval queue |
-| Catalogue | 8 top-level categories with sub-categories, 64 seeded listings, 101 generated product drawings |
+| Catalogue | 8 top-level categories with sub-categories, 64 seeded listings, 101 product photographs |
 | Discovery | Full-text search with typo tolerance, faceted filters (category, price, condition, branch), four sort orders |
 | Selling | Multi-image upload, re-encoding, EXIF stripping, edit and withdraw |
 | Buying | Server-persisted cart, transactional checkout, per-seller sub-orders, pickup codes, UPI deep links |
@@ -243,18 +243,21 @@ or a sterile e-commerce clone.
 - **Colour.** Eight accents, one per category, drawn from the campus and
   stationery vernacular — drafting ink, solder mask, copper sulphate, clay —
   rather than an evenly spaced hue wheel. Colour carries information: a
-  listing card, its badge, its category tile and its product drawing all read
+  listing card, its badge and its category tile all read
   in the same hue, which makes a mixed grid scannable before a word is read.
   Every one of the sixteen values (eight hues, two themes) clears WCAG AA as
   text on all six surfaces.
 - **Type.** A grotesque for display, a sans for body, a mono reserved for
   pickup codes and order references, and one serif used in exactly one place:
   the product word that rotates in the headline.
-- **Product imagery.** The seeded catalogue is illustrated with line drawings
-  of the actual objects, on graph paper, in each category's colour. Drawings
-  rather than stock photographs for two reasons: a wall of stock photos makes a
-  student marketplace look like a retailer, and real product photographs belong
-  to whoever took them.
+- **Product imagery.** Real photographs, chosen by matching each listing's
+  title and committed to the repository rather than hot-linked, so the
+  catalogue survives with no network. They are drawn from a source whose
+  licence permits redistribution and commercial use without attribution;
+  manufacturer and retailer product shots do not, and this repository is
+  public. Where a product type has several photographs the choice is derived
+  from the listing's storage key, so a grid of forty textbooks is not forty
+  copies of one image and a listing never changes picture between runs.
 - **Motion.** One orchestrated moment — the rotating word in the headline —
   plus feedback that answers a user's own action. Scroll performance is
   measured, not assumed: 16.7 ms median frame, zero dropped frames.
