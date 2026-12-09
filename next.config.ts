@@ -18,7 +18,10 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), payment=()",
   },
-  // Only meaningful over HTTPS; harmless locally.
+  // Browsers ignore this when it arrives over plain HTTP, so it does nothing
+  // locally and everything on the deployed site. The directive that *does*
+  // break a local HTTP server is `upgrade-insecure-requests`, which lives in
+  // proxy.ts and is keyed to the transport rather than to the build.
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",

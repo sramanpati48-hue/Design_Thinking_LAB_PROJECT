@@ -32,7 +32,7 @@ const PROTECTED = ["/sell", "/listings", "/cart", "/orders", "/dashboard", "/adm
  * CSS-based exfiltration rather than code execution. Nonce-ing styles would
  * mean giving up on both, for much less.
  */
-function contentSecurityPolicy(nonce: string, isDev: boolean): string {
+function contentSecurityPolicy(nonce: string, isDev: boolean, secure: boolean): string {
   const scriptSrc = isDev
     ? `'self' 'unsafe-inline' 'unsafe-eval'`
     : `'self' 'nonce-${nonce}' 'strict-dynamic'`;
@@ -58,7 +58,12 @@ function contentSecurityPolicy(nonce: string, isDev: boolean): string {
     /* A dangling-markup injection cannot retarget a form at its own server. */
     `form-action 'self'`,
     `base-uri 'self'`,
-    ...(isDev ? [] : [`upgrade-insecure-requests`]),
+    /* Keyed to the transport, not to the build. `next start` runs with
+       NODE_ENV=production, so gating this on the build sent it over plain
+       HTTP as well — and it tells the browser to re-fetch every stylesheet
+       and script over https://, which a local server is not listening for.
+       The page then arrives with no CSS and no JavaScript. */
+    ...(secure ? [`upgrade-insecure-requests`] : []),
   ].join("; ");
 }
 
@@ -69,7 +74,14 @@ export function proxy(request: NextRequest) {
   /* `randomUUID` is cryptographically random, which is the only property a
      nonce needs: it must not be guessable before the response is sent. */
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const csp = contentSecurityPolicy(nonce, isDev);
+
+  /* Behind Netlify the connection to the browser is HTTPS even though the
+     request arriving here is not, so the forwarded header decides. */
+  const secure =
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.nextUrl.protocol === "https:";
+
+  const csp = contentSecurityPolicy(nonce, isDev, secure);
 
   /**
    * Route protection.
