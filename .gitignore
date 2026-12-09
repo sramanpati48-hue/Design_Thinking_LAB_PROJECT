@@ -43,8 +43,15 @@ next-env.d.ts
 # CampusCart
 # Local embedded PostgreSQL data directory
 /.pgdata/
-# Locally-stored uploads (dev image adapter)
-/public/uploads/
+# Locally-stored uploads (dev image adapter). Anything a user uploads while
+# running locally stays out of the repository.
+/public/uploads/*
+
+# ...except the seeded demo imagery, which IS committed. It is generated
+# fixture data, like prisma/seed.ts itself — 101 drawings, about 400KB of
+# SVG — and without it a deployment has a catalogue of broken images, since
+# the host's filesystem is read-only and the seed script cannot write there.
+!/public/uploads/seed/
 # Generated deliverables that are rebuilt from source
 /docs/generated/
 
@@ -53,3 +60,6 @@ next-env.d.ts
 
 # Prisma generated client (rebuilt by `npm run db:generate`)
 /src/generated/
+
+# Served only while running an accessibility audit; never committed.
+public/axe.min.js

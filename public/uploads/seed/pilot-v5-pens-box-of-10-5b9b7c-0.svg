@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Pilot V5 Pens — Box of 10">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e3ddf0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f1eef8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e3ddf0" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-0.70) scale(0.92)"
+     stroke-linecap="round">
+  
+  <g transform="translate(-96 10)">
+    <path d="M-30 -158 h60 v226 l-30 56 l-30-56 z" fill="#6b4ea81f" stroke="#6b4ea8" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-30 -92 h60" stroke="#6b4ea8" stroke-width="7" opacity=".55"/>
+    <path d="M-30 68 h60" stroke="#6b4ea8" stroke-width="7" opacity=".55"/>
+  </g>
+  <g transform="translate(0 -14)">
+    <path d="M-30 -158 h60 v226 l-30 56 l-30-56 z" fill="#6b4ea81f" stroke="#6b4ea8" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-30 -92 h60" stroke="#6b4ea8" stroke-width="7" opacity=".55"/>
+    <path d="M-30 68 h60" stroke="#6b4ea8" stroke-width="7" opacity=".55"/>
+  </g>
+  <g transform="translate(96 10)">
+    <path d="M-30 -158 h60 v226 l-30 56 l-30-56 z" fill="#6b4ea81f" stroke="#6b4ea8" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-30 -92 h60" stroke="#6b4ea8" stroke-width="7" opacity=".55"/>
+    <path d="M-30 68 h60" stroke="#6b4ea8" stroke-width="7" opacity=".55"/>
+  </g>
+  </g>
+</svg>

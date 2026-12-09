@@ -16,6 +16,8 @@ import { config } from "dotenv";
 config({ path: [".env.local", ".env"] });
 
 import { hashPassword } from "better-auth/crypto";
+
+import type { ReportReason } from "../src/generated/prisma/enums";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +25,7 @@ import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "../src/generated/prisma/client";
+import { placeholderSvg } from "../src/lib/placeholder";
 
 if (process.env.NODE_ENV === "production") {
   throw new Error("Refusing to seed a production database.");
@@ -51,44 +54,31 @@ function daysAgo(n: number): Date {
 
 // ── Placeholder imagery ─────────────────────────────────────────────────────
 // Generated locally so the seeded catalogue renders with no network. Real
-// listings get real photos through the upload pipeline.
-const PALETTES = [
-  ["#FDF2E9", "#E8A87C", "#5E4534"],
-  ["#EAF4F4", "#86B3B3", "#2F4858"],
-  ["#F4EFEA", "#C9A227", "#4A3F28"],
-  ["#F0EDF6", "#9B8AC4", "#3B3054"],
-  ["#EFF5EC", "#8FB996", "#33493C"],
-  ["#FBEFEF", "#CE8A8A", "#4F2E2E"],
-] as const;
+// listings get real photos through the upload pipeline. The tile itself is
+// defined in src/lib/placeholder.ts, shared so that regenerating the demo
+// imagery and seeding from scratch cannot drift apart.
 
-function initials(title: string): string {
-  return title
-    .split(/\s+/)
-    .filter((w) => /^[A-Za-z0-9]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
+function writePlaceholder(
+  slug: string,
+  title: string,
+  index: number,
+  topCategorySlug: string,
+): string {
+  const file = `${slug}-${index}.svg`;
+  fs.writeFileSync(
+    path.join(UPLOAD_DIR, file),
+    placeholderSvg(title, `seed/${file}`, topCategorySlug),
+  );
+  return `/uploads/seed/${file}`;
 }
 
-function writePlaceholder(slug: string, title: string, index: number): string {
-  const [bg, accent, ink] = PALETTES[Math.floor(rand() * PALETTES.length)]!;
-  const label = initials(title);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="${title.replace(/[<>&"]/g, "")}">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${bg}"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0.55"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="800" fill="url(#g)"/>
-  <circle cx="640" cy="170" r="110" fill="${accent}" opacity="0.28"/>
-  <circle cx="180" cy="640" r="150" fill="${accent}" opacity="0.18"/>
-  <text x="400" y="430" font-family="Georgia, serif" font-size="200" font-weight="600"
-        fill="${ink}" opacity="0.72" text-anchor="middle">${label}</text>
-</svg>`;
-  const file = `${slug}-${index}.svg`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, file), svg);
-  return `/uploads/seed/${file}`;
+/** Child category slug -> its top-level parent, which owns the accent colour. */
+export function topLevelOf(childSlug: string): string {
+  for (const parent of CATEGORIES) {
+    if (parent.slug === childSlug) return parent.slug;
+    if (parent.children.some(([, slug]) => slug === childSlug)) return parent.slug;
+  }
+  return childSlug;
 }
 
 // ── Catalogue ───────────────────────────────────────────────────────────────
@@ -239,6 +229,8 @@ async function main() {
 
   // ── Clear, children before parents ──
   await db.auditLog.deleteMany();
+  await db.actionRateLimit.deleteMany();
+  await db.rateLimit.deleteMany();
   await db.notification.deleteMany();
   await db.report.deleteMany();
   await db.review.deleteMany();
@@ -337,7 +329,7 @@ async function main() {
         updatedAt: createdAt,
         images: {
           create: Array.from({ length: 1 + Math.floor(rand() * 2) }, (_, i) => ({
-            url: writePlaceholder(slug.slice(0, 40), title, i),
+            url: writePlaceholder(slug.slice(0, 40), title, i, topLevelOf(categorySlug)),
             storageKey: `seed/${slug.slice(0, 40)}-${i}.svg`,
             width: 800,
             height: 800,
@@ -483,6 +475,57 @@ async function main() {
     orderCount += 1;
   }
   console.log(`· ${orderCount} orders spanning PENDING → COMPLETED → EXPIRED`);
+
+  // ── Reports waiting for a moderator ──
+  //
+  // Two students flagging the same listing, so the queue demonstrates the
+  // thing that actually matters about it: reports group by listing, because
+  // three complaints about one item is one decision, not three.
+  const reportable = productIds.slice(10, 13);
+  const reporters = userIds.slice(3, 6);
+  let reportCount = 0;
+
+  if (reportable.length >= 2 && reporters.length >= 3) {
+    const sellerOf = new Map(
+      (
+        await db.product.findMany({
+          where: { id: { in: reportable } },
+          select: { id: true, sellerId: true },
+        })
+      ).map((row) => [row.id, row.sellerId]),
+    );
+
+    const drafts: { productId: string; reporterId: string; reason: ReportReason; detail: string }[] = [
+      {
+        productId: reportable[0],
+        reporterId: reporters[0],
+        reason: "MISLEADING",
+        detail: "Says 'like new' but the photo shows the spine is broken.",
+      },
+      {
+        productId: reportable[0],
+        reporterId: reporters[1],
+        reason: "MISLEADING",
+        detail: "Same book was listed last week at half this price.",
+      },
+      {
+        productId: reportable[1],
+        reporterId: reporters[2],
+        reason: "PROHIBITED_ITEM",
+        detail: "This is previous-year exam material, which is not allowed.",
+      },
+    ];
+
+    for (const draft of drafts) {
+      // Never let the seeded reporter be the seller — the action refuses
+      // that case, and seed data that the application would reject is a
+      // trap for whoever reads it next.
+      if (sellerOf.get(draft.productId) === draft.reporterId) continue;
+      await db.report.create({ data: draft });
+      reportCount += 1;
+    }
+  }
+  console.log(`· ${reportCount} reports waiting in the moderation queue`);
 
   // ── Recompute denormalised seller ratings ──
   const rated = await db.review.groupBy({

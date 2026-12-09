@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Duffel Bag 60L">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#eedbe3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f7edf1"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#eedbe3" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-1.40) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-128 -110 h256 v250 a30 30 0 0 1-30 30 h-196 a30 30 0 0 1-30-30 z" fill="#8f3f631f" stroke="#8f3f63" stroke-width="7"/>
+  <path d="M-70 -110 v280 M70 -110 v280" stroke="#8f3f63" stroke-width="7" opacity=".45"/>
+  <path d="M-62 -110 v-56 h124 v56" fill="none" stroke="#8f3f63" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="-82" cy="196" r="24" fill="none" stroke="#8f3f63" stroke-width="7"/>
+  <circle cx="82" cy="196" r="24" fill="none" stroke="#8f3f63" stroke-width="7"/>
+  </g>
+</svg>

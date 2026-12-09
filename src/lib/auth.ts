@@ -35,6 +35,13 @@ export const auth = betterAuth({
     autoSignIn: false,
   },
 
+  emailVerification: {
+    // Verifying the one-time code signs the student in. They set the password
+    // a minute ago and have just proved they control the mailbox; sending
+    // them back to a sign-in form proves nothing further.
+    autoSignInAfterVerification: true,
+  },
+
   user: {
     additionalFields: {
       rollNumber: { type: "string", required: true, input: true },
@@ -61,6 +68,34 @@ export const auth = betterAuth({
     cookieCache: {
       enabled: true,
       maxAge: 60 * 5, // avoid a DB round-trip for the session on every request
+    },
+  },
+
+  /**
+   * Brute-force and spam control on the auth endpoints.
+   *
+   * Stored in the database, not in memory: serverless hands every instance
+   * its own Map, so an in-memory limit is really "limit × instances", and
+   * a restart clears it entirely. An attacker does not need to be clever
+   * to benefit from either.
+   *
+   * The custom rules are the two endpoints worth guarding hardest.
+   * Sign-in is the password-guessing surface. OTP sending is both a
+   * guessing surface and a way to use our mail credits to post someone
+   * else's inbox — the limit is per email address, so flooding one student
+   * does not lock out the rest of the campus.
+   */
+  rateLimit: {
+    enabled: true,
+    storage: "database",
+    window: 60,
+    max: 60,
+    customRules: {
+      "/sign-in/email": { window: 300, max: 8 },
+      "/sign-up/email": { window: 3600, max: 5 },
+      "/email-otp/send-verification-otp": { window: 600, max: 4 },
+      "/email-otp/verify-email": { window: 600, max: 10 },
+      "/forget-password": { window: 3600, max: 5 },
     },
   },
 

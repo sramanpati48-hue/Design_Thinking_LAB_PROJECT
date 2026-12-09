@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Wildcraft Backpack 35L">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#eedbe3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f7edf1"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#eedbe3" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(2.10) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-130 -70 a130 130 0 0 1 260 0 v210 a40 40 0 0 1-40 40 h-180 a40 40 0 0 1-40-40 z" fill="#8f3f631f" stroke="#8f3f63" stroke-width="7"/>
+  <path d="M-74 -92 a74 86 0 0 1 148 0" fill="none" stroke="#8f3f63" stroke-width="7"/>
+  <path d="M-130 36 h260" stroke="#8f3f63" stroke-width="7"/>
+  <rect x="-58" y="68" width="116" height="78" rx="14" fill="none" stroke="#8f3f63" stroke-width="7" opacity=".7"/>
+  </g>
+</svg>

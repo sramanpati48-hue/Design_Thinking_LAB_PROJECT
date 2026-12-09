@@ -1,7 +1,7 @@
 -- ───────────────────────────────────────────────────────────────────────
 --  CampusCart — complete schema DDL
 --
---  Assembled from 2 migrations by `npm run docs:erd`.
+--  Assembled from 4 migrations by `npm run docs:erd`.
 --  Running this against an empty PostgreSQL 17 database reproduces the
 --  schema exactly.
 -- ───────────────────────────────────────────────────────────────────────
@@ -560,3 +560,37 @@ ALTER TABLE "product"
 CREATE INDEX "sub_order_live_reservations_idx"
   ON "sub_order" ("expiresAt")
   WHERE "status" IN ('PENDING', 'CONFIRMED', 'READY');
+
+
+-- ═══ 20261209060523_sub_order_expiry_notice ══════════════════════
+
+-- AlterTable
+ALTER TABLE "sub_order" ADD COLUMN     "expiryNoticeAt" TIMESTAMP(3);
+
+
+-- ═══ 20261209061014_rate_limiting ════════════════════════════════
+
+-- CreateTable
+CREATE TABLE "rate_limit" (
+    "id" TEXT NOT NULL,
+    "key" TEXT NOT NULL,
+    "count" INTEGER NOT NULL,
+    "lastRequest" BIGINT NOT NULL,
+
+    CONSTRAINT "rate_limit_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "action_rate_limit" (
+    "key" TEXT NOT NULL,
+    "count" INTEGER NOT NULL DEFAULT 0,
+    "windowStart" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "action_rate_limit_pkey" PRIMARY KEY ("key")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "rate_limit_key_key" ON "rate_limit"("key");
+
+-- CreateIndex
+CREATE INDEX "action_rate_limit_windowStart_idx" ON "action_rate_limit"("windowStart");

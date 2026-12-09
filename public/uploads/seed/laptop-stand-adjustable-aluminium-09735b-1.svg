@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Laptop Stand — Adjustable Aluminium">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#d6e8e8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#eaf4f4"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#d6e8e8" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-2.80) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-160 104 l116 -200 h88 l-116 200 z" fill="#0f6b701f" stroke="#0f6b70" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M160 104 l-116 -200 h-88" fill="none" stroke="#0f6b70" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-184 104 h368" stroke="#0f6b70" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-96 -96 h192" stroke="#0f6b70" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

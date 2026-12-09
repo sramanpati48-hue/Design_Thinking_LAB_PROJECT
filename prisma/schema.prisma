@@ -376,6 +376,11 @@ model SubOrder {
   /// When the reservation lapses and the items return to sale.
   expiresAt DateTime
 
+  /// When the "your reservation is nearly up" warning went out. The sweep
+  /// runs hourly and would otherwise send that warning every hour for the
+  /// whole of the final day; this is what makes the job idempotent.
+  expiryNoticeAt DateTime?
+
   confirmedAt  DateTime?
   completedAt  DateTime?
   cancelledAt  DateTime?
@@ -485,6 +490,36 @@ model Notification {
 
   @@index([userId, readAt, createdAt(sort: Desc)])
   @@map("notification")
+}
+
+// ── Abuse control ────────────────────────────────────────────────────────────
+
+/// Better Auth's own rate-limit counters, for sign-in, sign-up and OTP
+/// sending. The library owns this table's shape and semantics — application
+/// code never writes to it. Kept in the database rather than in memory so a
+/// limit survives a restart and is shared across serverless instances;
+/// per-instance counters are barely a limit at all.
+model RateLimit {
+  id          String @id @default(cuid())
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limit")
+}
+
+/// Rate-limit counters for Server Actions, which Better Auth never sees.
+/// Fixed window: `count` requests since `windowStart`. A sliding window
+/// would be fairer, but it needs a row per request, and this exists to
+/// reduce load rather than to add some.
+model ActionRateLimit {
+  key         String   @id
+  count       Int      @default(0)
+  windowStart DateTime
+
+  /// Lets the sweep drop windows nobody will look at again.
+  @@index([windowStart])
+  @@map("action_rate_limit")
 }
 
 /// Append-only record of privileged actions, so a takedown can always be

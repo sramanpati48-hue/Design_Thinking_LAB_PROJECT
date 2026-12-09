@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Cricket Bat — Kashmir Willow, SH">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e4e8d2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f2f4e8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e4e8d2" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(0.00) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-62 -178 h124 v56 a62 62 0 0 1-62 62 a62 62 0 0 1-62-62 z" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-30 -60 h60 v230 a30 30 0 0 1-60 0 z" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-30 96 h60 M-30 128 h60" stroke="#5f6b22" stroke-width="7" opacity=".45"/>
+  </g>
+</svg>

@@ -74,6 +74,11 @@ offline.
 | `npm run docs:erd` | Regenerate the ER diagram and schema DDL |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run lint` | ESLint |
+| `npm run test:race` | Two concurrent checkouts for one item — exactly one must win |
+| `npm run test:upload` | Upload hardening: disguised files, SVG, size cap, EXIF stripping |
+| `npm run test:expiry` | Reservation warnings and expiry, including idempotency |
+| `npm run test:ratelimit` | Rate limiting, including a concurrent burst |
+| `npm run audit:a11y` | Serve axe-core from the dev server to audit a page; `-- --clean` removes it |
 
 ---
 
@@ -153,5 +158,204 @@ would report permanent drift and demand a no-op migration on every
   compared in constant time.
 - **Secrets cannot reach the browser.** `src/lib/env.ts` is marked
   `server-only`, making it a build error to import from a Client Component.
-- Security headers are set in `next.config.ts`; CSP needs a per-request nonce
-  and is handled separately.
+- **IDOR is closed at the query, not after it.** Every mutation scopes by
+  owner in the `where` clause — `where: { id, sellerId: session.user.id }` —
+  rather than fetching a row and then checking it. A fetch-then-check has a
+  window; a scoped query has none.
+- **`/admin` 404s for a non-admin**, it does not 403. Telling someone the page
+  exists and that they are merely not allowed in is free reconnaissance.
+- **Security headers** are set in `next.config.ts`. The CSP needs a
+  per-request nonce, so it is built in `src/proxy.ts`: `'strict-dynamic'` with
+  a nonce in production, looser in development because Turbopack's HMR client
+  needs `eval` and a websocket. A policy strict enough to break the dev server
+  teaches you nothing about production.
+- **Rate limiting is in the database, not in memory.** Serverless gives every
+  instance its own memory, so an in-memory limit is really "limit × instances"
+  and a restart clears it. Better Auth guards its own endpoints; `src/lib/
+  rate-limit.ts` guards the Server Actions.
+- **Uploads are re-encoded, not just validated.** Magic bytes are sniffed, SVG
+  is rejected outright, and every image goes through `sharp`, which drops the
+  EXIF — including the GPS coordinates a phone writes into a photo taken in a
+  hostel room.
+- **Admin actions are logged inside the transaction that makes the change.** A
+  takedown that commits without its audit row is precisely the case the audit
+  log exists to explain.
+
+---
+
+## Deploying
+
+The app is a standard Next.js 16 project and deploys to Vercel unchanged. Two
+things need to be true before it works, and both are easy to miss:
+
+**1. A hosted PostgreSQL.** `npm run db` runs an embedded PostgreSQL for local
+development only — it cannot run on a serverless host. Create a database
+(Neon's free tier is enough) and set `DATABASE_URL` to its **pooled**
+connection string. Then, from your machine, point at it and run:
+
+```bash
+DATABASE_URL="<neon-pooled-url>" npx prisma migrate deploy
+DATABASE_URL="<neon-pooled-url>" npm run db:seed
+```
+
+**2. Cloudinary, for anything uploaded after deployment.** A serverless
+filesystem is read-only, so the local disk adapter cannot write there. Set
+`IMAGE_STORAGE=cloudinary` and the three `CLOUDINARY_*` variables. Environment
+validation fails the build if the mode is set without the credentials, which is
+deliberate — the alternative is a deploy that looks fine until the first
+student tries to list something.
+
+The **seeded catalogue imagery is committed** to `public/uploads/seed/`, so the
+demo renders correctly the moment it deploys, with no Cloudinary account and no
+seeding of image files.
+
+### Environment variables
+
+Copy every key from `.env.example`. The ones that must change for production:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Neon pooled connection string |
+| `BETTER_AUTH_URL` | The deployed origin, e.g. `https://campuscart.vercel.app` |
+| `BETTER_AUTH_SECRET` | A fresh secret — never reuse the local one |
+| `CRON_SECRET` | A fresh secret, guards the expiry sweep |
+| `IMAGE_STORAGE` | `cloudinary` |
+| `CLOUDINARY_*` | From your Cloudinary dashboard |
+| `EMAIL_PROVIDER` | `resend` (it logs to the console in development) |
+| `RESEND_API_KEY` | From Resend, for OTP delivery |
+| `CAMPUS_EMAIL_DOMAINS` | Your institute's real domain(s) |
+| `CAMPUS_ROLL_NUMBER_PATTERN` | Your institute's real roll-number format |
+
+The last two still hold placeholders. Sign-up will reject real students until
+they are set.
+
+### Expiry sweep
+
+Reservations expire after 48 hours and a sweep releases them. In production,
+schedule `GET /api/cron/expire` with the `CRON_SECRET` as a bearer token —
+on Vercel, a `vercel.json` cron entry. Without it, expired reservations are
+only released lazily when someone next reads the listing.
+
+## Running it in production mode
+
+`npm run prod` builds and serves on **:3001**, so it sits beside `npm run dev`
+on :3000 (`npm run prod:start` skips the rebuild). This is worth doing before a
+demo, because two things only switch on outside dev:
+
+- **The strict CSP.** Dev needs `'unsafe-eval'` and `ws:` for hot reload.
+  Production drops both and runs `'strict-dynamic'` with a per-request nonce.
+  A script that forgets the nonce works fine in dev and is silently blocked in
+  production, so the production server is the only place that check is real.
+- **Route guards and minification**, over real built output.
+
+`CRON_SECRET` is generated into `.env.local` on first run and guards the expiry
+sweep endpoint; rotate it in your host's environment rather than copying the
+local value.
+
+## Third-party components
+
+`src/components/reactdrops/` holds **Depth Field**, the 3D cloud of listing
+photographs in the hero, vendored from [reactdrops.dev](https://reactdrops.dev)
+under the ReactDrops Component License 1.0 (the full licence text is kept at the top of `depth-field.tsx`).
+That licence permits use inside an end product, personal or commercial; it does
+not permit redistributing the component itself as a reusable asset.
+
+It was read before it was used, not merely installed. The source contains no
+`fetch`, `XMLHttpRequest`, `eval`, `new Function`, `innerHTML`, dynamic
+`import()`, storage or cookie access, and no external URLs of any kind — it is
+`requestAnimationFrame`, `IntersectionObserver` and CSS 3D transforms, with
+zero npm dependencies, so it pulls in no 3D library and adds nothing to
+`package.json`. It pauses itself when scrolled out of view and composes a
+static field under `prefers-reduced-motion`.
+
+Depth Field uses no canvas at all, only CSS 3D transforms, and adds **zero**
+npm dependencies.
+
+`src/components/reactbits/` holds three more — **ClickSpark** (a marigold
+spark wherever you click), **CountUp** (the hero's live figures) and
+**Magnet** (the pull on the "list something" link) — from
+[reactbits.dev](https://reactbits.dev) under MIT + Commons Clause, which
+permits commercial use in a product but not reselling the components
+themselves. These were read before use on the same terms as above: zero
+`fetch`, `eval`, storage, cookies or external URLs across all three, and all
+three check `prefers-reduced-motion` themselves. **None adds an npm
+dependency** — CountUp imports `animate`, `cubicBezier` and `useInView`, which
+the project's Motion 15 already provides.
+
+Two React Bits components were rejected rather than installed: **SplitText**
+needs `gsap` and `@gsap/react`, two dependencies for text this project can
+already stagger with Motion, and **GlareHover** duplicates the glare the
+listing cards already have.
+
+`Magnet.tsx` carries one behavioural fix, marked in the file: upstream
+assigns `settingsRef.current` during render, which React 19 rejects, since a
+render can be discarded or run twice under StrictMode. It is moved into its
+own effect.
+
+Local changes, all documented inline: a `"use client"` directive on each (the
+registry ships them without one), a `no-img-element` exception — Depth Field
+measures `naturalWidth` off its own `<img>` elements to size the planes, so
+`next/image` would have it measuring a placeholder — and one
+`exhaustive-deps` suppression left so the file still diffs cleanly against
+upstream.
+
+## Verification
+
+Four scripted tests, each exercising the real application code rather than a
+reimplementation of it. They restore the demo data when they finish.
+
+| Command | What it proves |
+|---|---|
+| `npm run test:race` | Two concurrent checkouts for one calculator: exactly one wins, the loser is told by name, no half-written order survives |
+| `npm run test:upload` | A PHP file renamed `.png` is refused; a GPS-tagged JPEG comes back as WebP with no EXIF, no camera make and no coordinates |
+| `npm run test:expiry` | A reservation near its deadline warns both parties exactly once however often the sweep runs; past its deadline it expires and the item returns to sale |
+| `npm run test:ratelimit` | Twelve simultaneous requests against a limit of six let exactly six through — the case a read-then-write limiter fails |
+
+Accessibility is checked with axe: `npm run audit:a11y` serves axe-core from
+the dev server and prints a console snippet; `npm run audit:a11y -- --clean`
+removes it. All pages are clean in light and dark, at 375px and desktop.
+
+### Viva walkthrough
+
+A ten-minute path through everything that matters, with two browser profiles
+so both sides of a trade are visible at once.
+
+1. **Sign up** with a `gmail.com` address — refused. Sign up with
+   `you@students.example.edu.in` and a roll number that does not match the
+   pattern — also refused. Both checks run server-side in a Better Auth
+   database hook, the one place every registration path passes through.
+2. **Verify** with the one-time code printed to the terminal.
+3. **Search** `calculater` and watch the trigram index find *Calculator*.
+   Filter by condition and price; the facet counts come from the same query.
+4. **Sell** something. Attach a photo with GPS data in it, then look at the
+   stored file in `public/uploads` — it is a WebP with no EXIF at all.
+5. **Add to cart from two accounts at once**, then check out in both. One
+   succeeds; the other is told which item went, and nothing is half-written.
+   `npm run test:race` is the same thing, scripted.
+6. **Complete the pickup**: the buyer reads the six-digit code, the seller
+   types it into the dashboard. The sub-order goes COMPLETED and the product
+   goes SOLD with its `soldAt` set — the database `CHECK` makes those two move
+   together or neither.
+7. **Report a listing** as the buyer; **moderate it** as `asha.rao`, who is
+   the seeded admin. The listing comes down, every open report on it closes,
+   the seller is notified, and `/admin/audit` records who did it.
+8. **Hit `/admin` as a student** — 404.
+
+---
+
+## Deployment
+
+Not yet deployed. What a deployment needs:
+
+- **Neon** for PostgreSQL. `prisma migrate deploy` applies the migrations;
+  `pg_trgm` is available on the free tier.
+- **Vercel** for the application. `vercel.json` already declares the hourly
+  cron that sweeps expired reservations.
+- **Environment.** Everything in `.env.example`. `CRON_SECRET` is required in
+  production — `src/lib/env.ts` refuses to boot without it — and
+  `CAMPUS_EMAIL_DOMAINS` and `CAMPUS_ROLL_NUMBER_PATTERN` must be set to the
+  real institute's values, which are placeholders here.
+- **Email.** Set `EMAIL_PROVIDER=resend` and `RESEND_API_KEY`. In development
+  the one-time codes print to the terminal instead.
+- **Images.** Set `IMAGE_STORAGE=cloudinary` and the three `CLOUDINARY_*`
+  variables, so uploads are served from a CDN origin rather than the app's.

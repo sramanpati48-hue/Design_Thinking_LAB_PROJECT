@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Laptop Sleeve 15.6 inch">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#eedbe3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f7edf1"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#eedbe3" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-0.70) scale(0.92)"
+     stroke-linecap="round">
+  <rect x="-178" y="-116" width="356" height="232" rx="26" fill="#8f3f631f" stroke="#8f3f63" stroke-width="7"/>
+  <path d="M-178 -46 h356" stroke="#8f3f63" stroke-width="7" opacity=".45"/>
+  <path d="M-120 -46 a120 60 0 0 0 240 0" fill="none" stroke="#8f3f63" stroke-width="7" opacity=".6"/>
+  <circle cx="134" cy="-80" r="14" fill="none" stroke="#8f3f63" stroke-width="7" opacity=".7"/>
+  </g>
+</svg>

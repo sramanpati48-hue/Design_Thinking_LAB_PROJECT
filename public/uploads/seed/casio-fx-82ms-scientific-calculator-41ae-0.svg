@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Casio FX-82MS Scientific Calculator">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#dde5f0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#eef2f8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#dde5f0" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-0.70) scale(0.92)"
+     stroke-linecap="round">
+  <rect x="-118" y="-178" width="236" height="356" rx="22" fill="#2f5a961f" stroke="#2f5a96" stroke-width="7"/>
+  <rect x="-82" y="-142" width="164" height="74" rx="8" fill="none" stroke="#2f5a96" stroke-width="7"/>
+  <path d="M-52 -98 h104" stroke="#2f5a96" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <rect x="-86" y="-26" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-38" y="-26" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="10" y="-26" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="58" y="-26" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-86" y="22" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-38" y="22" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="10" y="22" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="58" y="22" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-86" y="70" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-38" y="70" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="10" y="70" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="58" y="70" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-86" y="118" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="-38" y="118" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="10" y="118" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="0.68"/><rect x="58" y="118" width="34" height="34" rx="7" fill="none" stroke="#2f5a96" stroke-width="7" opacity="1"/>
+  </g>
+</svg>

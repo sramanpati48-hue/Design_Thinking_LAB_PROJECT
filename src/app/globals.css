@@ -1,1 +1,768 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   CampusCart design tokens. The direction, and the reasoning behind it, is in
+   DESIGN.md at the repo root. Change it there first.
+
+   The palette is bottle green and marigold, drawn from Indian college
+   stationery: lab record book covers, vellum, marigold, library date stamps.
+   Values are hex rather than oklch so they can be read against DESIGN.md
+   without conversion.
+--------------------------------------------------------------------------- */
+
+:root {
+    --paper: #f5f6f1;
+    --paper-raised: #ffffff;
+    --paper-sunk: #eef0ea;
+
+    --ink: #15302a;
+    --ink-soft: #4a5f57;
+    /* Darkened from #7c8d85 (3.5:1) so the quietest text tier still clears
+       4.5:1 on all three paper tones. Labels and metadata are content, not
+       decoration, and they were the most-used colour on the site. */
+    --ink-faint: #5f6e65;
+
+    --rule: #cbd6cc;
+    --rule-strong: #a9b8ab;
+    --grid: #e2e8e1;
+
+    /* Deepened one step. The old #c98a12 gave white text only 2.9:1 on a
+       filled button and 2.9:1 as the hero price — the accent that carries
+       every primary action could not legibly carry text in either
+       direction. At #9d6a0b it clears 4.5:1 both ways, and reads more like
+       ink than like a highlighter. */
+    --marigold: #9d6a0b;
+    --marigold-deep: #855908;
+    --marigold-wash: #fbf2dc;
+
+    --stamp: #6b4ea8;
+    --stamp-wash: #f0ecf9;
+
+    --alert: #a8322f;
+    --alert-wash: #fbeceb;
+
+    /* Mapping onto shadcn's semantic names, so every Radix component we pull
+       in inherits the palette instead of the default neutral greys. */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper-raised);
+    --card-foreground: var(--ink);
+    --popover: var(--paper-raised);
+    --popover-foreground: var(--ink);
+    --primary: var(--marigold);
+    --primary-foreground: #ffffff;
+    --secondary: var(--paper-sunk);
+    --secondary-foreground: var(--ink);
+    --muted: var(--paper-sunk);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--marigold-wash);
+    --accent-foreground: var(--marigold-deep);
+    --destructive: var(--alert);
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--marigold);
+
+    --sidebar: var(--paper-raised);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--marigold);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: var(--marigold-wash);
+    --sidebar-accent-foreground: var(--marigold-deep);
+    --sidebar-border: var(--rule);
+    --sidebar-ring: var(--marigold);
+
+    --chart-1: var(--marigold);
+    --chart-2: var(--ink);
+    --chart-3: var(--stamp);
+    --chart-4: var(--ink-soft);
+    --chart-5: var(--rule-strong);
+
+    /* Was 3px — "drawn, not cut". That read as flat rather than as
+       deliberate, so the sheet now has a softer cut and real elevation to
+       go with it. Still well short of the 16-20px pill that makes every
+       site look like the same site. */
+    --radius: 10px;
+
+    /* ── Elevation ──────────────────────────────────────────────────────
+       Shadows are tinted with the ink, not with black. A neutral grey
+       shadow under a bottle-green interface reads as dirt; a shadow that
+       carries a trace of the surface colour above it reads as depth.
+
+       Four steps, each a pair: a tight contact shadow that anchors the
+       element to what is under it, and a wider ambient one that gives it
+       height. A single blurred shadow always looks like a sticker. */
+    --shadow-contact: color-mix(in oklab, var(--ink) 10%, transparent);
+    --shadow-ambient: color-mix(in oklab, var(--ink) 7%, transparent);
+
+    /* Resting: cards, cells, anything sitting on the page. */
+    --elev-1:
+        0 1px 2px -1px var(--shadow-contact),
+        0 2px 6px -2px var(--shadow-ambient);
+    /* Hovered or focused: the same object, picked up. */
+    --elev-2:
+        0 2px 4px -1px var(--shadow-contact),
+        0 8px 20px -6px var(--shadow-ambient);
+    /* Floating: dropdowns, the notification panel, popovers. */
+    --elev-3:
+        0 4px 8px -2px var(--shadow-contact),
+        0 16px 40px -12px var(--shadow-ambient);
+    /* The page sheet itself, lifted off the graph paper. */
+    --elev-sheet:
+        0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
+        0 12px 32px -8px color-mix(in oklab, var(--ink) 9%, transparent),
+        0 40px 80px -32px color-mix(in oklab, var(--ink) 12%, transparent);
+
+    /* A one-pixel highlight along the top edge. In the light theme this is
+       white and reads as a lit edge; in the dark theme it is what stops a
+       raised surface from disappearing into the one behind it, because a
+       shadow on a dark background has almost nothing to darken. */
+    --edge-light: inset 0 1px 0 color-mix(in oklab, #ffffff 70%, transparent);
+    color-scheme: light;
+}
+
+/* Dark mode is the record book itself: the bottle-green cover becomes the
+   surface and the vellum becomes the ink.
+
+   Applied by a class, which `ThemeScript` sets before first paint from the
+   stored choice or, failing that, the OS setting. It was a bare media query
+   until the header gained a toggle — a media query cannot be overridden by
+   a button. The `dark:` variant at the top of this file keys off the same
+   class, and the two must always agree: if the tokens flip but shadcn's own
+   `dark:` utilities do not, the theme applies by halves.
+
+   The cost is that dark mode needs JavaScript. That is the same trade
+   every theme toggle makes, and the alternative — a media query *and* a
+   class — means maintaining this palette twice and watching the copies
+   drift. */
+.dark {
+    --paper: #12241f;
+    --paper-raised: #1a2f28;
+    --paper-sunk: #0d1a16;
+
+    --ink: #edf1ec;
+    --ink-soft: #a9bcb2;
+    --ink-faint: #8a9c93;
+
+    --rule: #2f473e;
+    --rule-strong: #456257;
+    --grid: #1b332b;
+
+    --marigold: #e5a92e;
+    --marigold-deep: #f0c268;
+    --marigold-wash: #30260f;
+
+    --stamp: #a78be0;
+    --stamp-wash: #271f3d;
+
+    --alert: #e0736e;
+    --alert-wash: #351c1b;
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper-raised);
+    --card-foreground: var(--ink);
+    --popover: var(--paper-raised);
+    --popover-foreground: var(--ink);
+    --primary: var(--marigold);
+    --primary-foreground: #12241f;
+    --secondary: var(--paper-sunk);
+    --secondary-foreground: var(--ink);
+    --muted: var(--paper-sunk);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--paper-sunk);
+    --accent-foreground: var(--ink);
+    --destructive: var(--alert);
+    --destructive-foreground: #ffffff;
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--marigold);
+
+    --sidebar: var(--paper-raised);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--marigold);
+    --sidebar-primary-foreground: #12241f;
+    --sidebar-accent: var(--paper-sunk);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--rule);
+    --sidebar-ring: var(--marigold);
+
+    --chart-1: var(--marigold);
+    --chart-2: var(--ink);
+    --chart-3: var(--stamp);
+    --chart-4: var(--ink-soft);
+    --chart-5: var(--rule-strong);
+
+    /* Shadows have to work harder here and do less. There is very little
+       left to darken under a #12241f surface, so the ambient spread is
+       nearly pure black and the real separation comes from the top edge
+       highlight below. */
+    --shadow-contact: rgb(0 0 0 / 0.45);
+    --shadow-ambient: rgb(0 0 0 / 0.35);
+    --elev-sheet:
+        0 1px 2px rgb(0 0 0 / 0.4),
+        0 12px 32px -8px rgb(0 0 0 / 0.45),
+        0 40px 80px -32px rgb(0 0 0 / 0.6);
+
+    /* A fifth of the light theme's strength. Any more and every card looks
+       like it has been outlined in chalk. */
+    --edge-light: inset 0 1px 0 color-mix(in oklab, #ffffff 9%, transparent);
+
+    color-scheme: dark;
+}
+
+@theme inline {
+    --color-paper: var(--paper);
+    --color-paper-raised: var(--paper-raised);
+    --color-paper-sunk: var(--paper-sunk);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ink-faint: var(--ink-faint);
+    --color-rule: var(--rule);
+    --color-rule-strong: var(--rule-strong);
+    --color-grid: var(--grid);
+    --color-marigold: var(--marigold);
+    --color-marigold-deep: var(--marigold-deep);
+    --color-marigold-wash: var(--marigold-wash);
+    --color-stamp: var(--stamp);
+    --color-stamp-wash: var(--stamp-wash);
+    --color-alert: var(--alert);
+    --color-alert-wash: var(--alert-wash);
+
+    --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+    --font-serif: var(--font-instrument-serif), Georgia, serif;
+    --font-heading: var(--font-display);
+
+    /* Modular 1.25 scale, rounded to usable pixels. */
+    --text-display: clamp(2.25rem, 1.55rem + 3.3vw, 4.5rem);
+    --text-display--line-height: 0.98;
+    --text-display--letter-spacing: -0.03em;
+    --text-h1: 2.25rem;
+    --text-h1--line-height: 1.1;
+    --text-h1--letter-spacing: -0.02em;
+    --text-h2: 1.5rem;
+    --text-h2--line-height: 1.2;
+    --text-h2--letter-spacing: -0.01em;
+    --text-h3: 1.125rem;
+    --text-h3--line-height: 1.35;
+    --text-label: 0.75rem;
+    --text-label--line-height: 1.3;
+    --text-label--letter-spacing: 0.02em;
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* shadow-1 / shadow-2 / shadow-3 / shadow-sheet */
+    --shadow-1: var(--elev-1);
+    --shadow-2: var(--elev-2);
+    --shadow-3: var(--elev-3);
+    --shadow-sheet: var(--elev-sheet);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        @apply font-sans;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-paper text-ink;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display;
+        text-wrap: balance;
+    }
+
+    /* Marigold focus ring, 2px, everywhere. Never removed. */
+    :focus-visible {
+        outline: 2px solid var(--marigold);
+        outline-offset: 2px;
+        border-radius: 1px;
+    }
+
+    /* Prices and quantities line up in columns. */
+    [data-numeric] {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum";
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Category accents
+
+   Eight hues, one per top-level category, so colour carries information
+   rather than decorating. A listing card, a badge and a category tile for
+   the same category all read in the same hue, which makes a mixed grid
+   scannable before a single word is read.
+
+   They are drawn from the campus and stationery vernacular — drafting ink,
+   solder mask, copper sulphate, clay — not from an evenly spaced hue wheel,
+   which always reads as a generic rainbow.
+
+   Every value below clears 4.5:1 as text on all three light surfaces and
+   all three dark ones; the worst is 5.00. Set `data-cat` on an element and
+   its subtree can use var(--cat) and var(--cat-wash).
+   --------------------------------------------------------------------------- */
+
+[data-cat="textbooks"] {
+    /* marigold — the brand colour, darkened for text */
+    --cat: #8a5d09;
+    --cat-wash: #eae7da;
+    --cat-edge: #d7cbb0;
+}
+[data-cat="calculators-instruments"] {
+    /* ink blue — drafting pens */
+    --cat: #2f5a96;
+    --cat-wash: #e1e6e8;
+    --cat-edge: #becad8;
+}
+[data-cat="electronics"] {
+    /* teal — circuit-board solder mask */
+    --cat: #0f6b70;
+    --cat-wash: #dee8e4;
+    --cat-edge: #b5cfcd;
+}
+[data-cat="lab-equipment"] {
+    /* viridian — copper sulphate green */
+    --cat: #3a6b35;
+    --cat-wash: #e2e8de;
+    --cat-edge: #c1cfbc;
+}
+[data-cat="stationery"] {
+    /* stamp purple, already in the palette */
+    --cat: #6b4ea8;
+    --cat-wash: #e7e5ea;
+    --cat-edge: #cec7dd;
+}
+[data-cat="hostel-essentials"] {
+    /* terracotta — clay, kettles, chai */
+    --cat: #a2542a;
+    --cat-wash: #ede6dd;
+    --cat-edge: #dec9b9;
+}
+[data-cat="bags-luggage"] {
+    /* plum */
+    --cat: #8f3f63;
+    --cat-wash: #ebe4e3;
+    --cat-edge: #d8c3c9;
+}
+[data-cat="sports-fitness"] {
+    /* moss — playing-field green, gone to seed */
+    --cat: #5f6b22;
+    --cat-wash: #e6e8dc;
+    --cat-edge: #cbcfb7;
+}
+
+.dark [data-cat="textbooks"] {
+    --cat: #e5a92e;
+    --cat-wash: #303721;
+    --cat-edge: #5a5124;
+}
+.dark [data-cat="calculators-instruments"] {
+    --cat: #7fb0e8;
+    --cat-wash: #21383b;
+    --cat-edge: #375463;
+}
+.dark [data-cat="electronics"] {
+    --cat: #52c0c4;
+    --cat-wash: #1b3a36;
+    --cat-edge: #285957;
+}
+.dark [data-cat="lab-equipment"] {
+    --cat: #86c47e;
+    --cat-wash: #223a2c;
+    --cat-edge: #395a3f;
+}
+.dark [data-cat="stationery"] {
+    --cat: #a78be0;
+    --cat-wash: #27323a;
+    --cat-edge: #454761;
+}
+.dark [data-cat="hostel-essentials"] {
+    --cat: #e89a63;
+    --cat-wash: #303529;
+    --cat-edge: #5b4c36;
+}
+.dark [data-cat="bags-luggage"] {
+    --cat: #df8bae;
+    --cat-wash: #2f3233;
+    --cat-edge: #584750;
+}
+.dark [data-cat="sports-fitness"] {
+    --cat: #b3c25c;
+    --cat-wash: #293a28;
+    --cat-edge: #495a34;
+}
+
+/* ---------------------------------------------------------------------------
+   Primitives from DESIGN.md
+--------------------------------------------------------------------------- */
+
+/* A single sheet of paper, now lifted off the graph grid behind it. The
+   page's double border — the drawing-sheet device — is two nested elements
+   in <SheetFrame>, not an inset shadow, so that rules drawn inside the
+   sheet (a header's underline, a title block's dividers) stop cleanly at
+   the inner border instead of running across it.
+
+   The shadow goes on the outer element and the radius on both, or the
+   corners of the inner sheet poke through the rounded outer one. */
+@utility sheet {
+    background-color: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--elev-sheet), var(--edge-light);
+}
+
+/* A raised panel inside the sheet: a card, a cell group, a summary box.
+   Use `raised-interactive` instead where the thing can be clicked. */
+@utility raised {
+    background-color: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--elev-1), var(--edge-light);
+}
+
+/* The same, but it answers the pointer. Transform and box-shadow are the
+   only two properties here that the compositor can animate without
+   relayout, which is why the lift is a translate rather than a margin. */
+@utility raised-interactive {
+    background-color: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--elev-1), var(--edge-light);
+    transition:
+        box-shadow 220ms cubic-bezier(0.2, 0.7, 0.3, 1),
+        transform 220ms cubic-bezier(0.2, 0.7, 0.3, 1),
+        border-color 220ms ease;
+    will-change: transform;
+
+    &:hover {
+        box-shadow: var(--elev-2), var(--edge-light);
+        border-color: var(--rule-strong);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        box-shadow: var(--elev-1), var(--edge-light);
+        transform: translateY(0);
+    }
+}
+
+/* 24px graph grid, barely there. */
+@utility paper-grid {
+    background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center top;
+}
+
+/* A title-block cell: label above value, divided from its neighbours by a
+   hairline rather than by whitespace. */
+@utility cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.5rem 0.75rem;
+    min-width: 0;
+}
+
+@utility cell-label {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: 500;
+    color: var(--ink-faint);
+}
+
+/* A rubber stamp: status, in violet, with its word always present. */
+@utility stamp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid color-mix(in oklab, var(--stamp) 35%, transparent);
+    border-radius: var(--radius-sm);
+    background-color: var(--stamp-wash);
+    color: var(--stamp);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--text-label--letter-spacing);
+}
+
+/* A primary action: marigold at the top falling to marigold-deep at the
+   bottom, so the top edge catches light and the button reads as a convex
+   object rather than a rectangle of flat colour.
+
+   The first stop is plain `--marigold`, NOT a lightened one. Mixing even
+   4% white into it took the label from 4.67:1 to 4.34 and failed AA — the
+   accent was picked to be exactly as light as it can be while still
+   carrying white text, so there is no headroom to brighten it. The
+   gradient has to get its contrast by going darker downward.
+
+   The label is `text-primary-foreground`, never a literal white: in the
+   dark theme marigold is light (#e5a92e) and the foreground flips to dark
+   ink. Hardcoding white there gives 2.09:1. */
+@utility action {
+    border-radius: calc(var(--radius) * 0.8);
+    background-image: linear-gradient(to bottom, var(--marigold), var(--marigold-deep));
+    box-shadow: var(--elev-1), inset 0 1px 0 color-mix(in oklab, #ffffff 22%, transparent);
+    transition:
+        box-shadow 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+        transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+        filter 180ms ease;
+
+    &:hover {
+        filter: brightness(1.06);
+        box-shadow: var(--elev-2), inset 0 1px 0 color-mix(in oklab, #ffffff 22%, transparent);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: inset 0 2px 4px color-mix(in oklab, #000000 22%, transparent);
+    }
+}
+
+/* ── Texture ─────────────────────────────────────────────────────────────
+   A film of grain over the whole sheet.
+
+   This is the cheapest thing on the page and does more for the "not a
+   generated template" feeling than anything else here: flat vector colour
+   is what makes a screen read as synthetic, and a little noise is what
+   paper, print and photography all have. The SVG is a fractal-noise
+   turbulence filter inlined as a data URI — no network request, no image
+   file, about 300 bytes.
+
+   `mix-blend-mode: multiply` so it darkens rather than fogs. At 3.5% it is
+   invisible as texture and obvious by its absence. */
+@utility grain {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+/* Multiply does nothing useful on a dark surface — it just makes it
+   darker. Screen is the equivalent operation the other way up. */
+.dark .grain::before {
+    mix-blend-mode: screen;
+    opacity: 0.045;
+}
+
+/* A section divider that is not just a line: the rule fades out at both
+   ends, so it reads as a crease in the paper rather than as a border. */
+@utility fade-rule {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--rule-strong) 15%,
+        var(--rule-strong) 85%,
+        transparent
+    );
+}
+
+/* A form control, pressed *into* the sheet. The inset shadow is what
+   separates an input from a button: one is a hole, the other is an object
+   sitting on top. Get this backwards and a form reads as a row of buttons.
+   Kept shallow — a deep inset under 14px text starts to look like a
+   skeuomorphic toolbar from 2008. */
+@utility control {
+    border-radius: calc(var(--radius) * 0.8);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--ink) 7%, transparent);
+}
+
+/* A secondary button: an object on the surface that goes *down* when you
+   push it. The lift is 1px rather than the card's 2px, because a control
+   you are about to click should not move far enough to chase. */
+@utility pressable {
+    border-radius: calc(var(--radius) * 0.8);
+    box-shadow: var(--elev-1), var(--edge-light);
+    transition:
+        box-shadow 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+        transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+        background-color 180ms ease,
+        border-color 180ms ease;
+
+    &:hover {
+        box-shadow: var(--elev-2), var(--edge-light);
+        transform: translateY(-1px);
+    }
+
+    /* Flat and un-highlighted on the way down: the edge light is what
+       makes it look raised, so removing it is most of the press. */
+    &:active {
+        box-shadow: inset 0 1px 2px color-mix(in oklab, var(--ink) 12%, transparent);
+        transform: translateY(0);
+    }
+}
+
+/* ── 3D tilt ─────────────────────────────────────────────────────────────
+   The transform lives here rather than in the component so the browser can
+   hand it to the compositor: the script writes custom properties and never
+   touches `transform` itself, so a pointer move costs no style
+   recalculation.
+
+   `perspective` is on the card, not on a parent. A shared parent
+   perspective gives every card in a grid the same vanishing point, so the
+   ones at the edges shear away from the viewer and look broken. */
+@utility tilt {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+@utility tilt-live {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --tilt-lift: 0px;
+    --glare: 0;
+    --glare-x: 50%;
+    --glare-y: 50%;
+
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+        translateY(var(--tilt-lift));
+    /* Slower on the way back than on the way out: snapping flat the instant
+       the pointer leaves looks like the card was dropped. */
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+    &:hover {
+        transition: transform 80ms linear;
+    }
+}
+
+@utility tilt-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--glare, 0);
+    transition: opacity 300ms ease;
+    background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        color-mix(in oklab, #ffffff 26%, transparent),
+        transparent 55%
+    );
+}
+
+/* In the dark theme a white wash looks like fog on the glass. The highlight
+   becomes a warm tint of the accent instead, which reads as a lamp
+   somewhere off-screen rather than as condensation. */
+.dark .tilt-glare {
+    background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        color-mix(in oklab, var(--marigold) 14%, transparent),
+        transparent 55%
+    );
+}
+
+/* One focus treatment, everywhere. shadcn's components ship `outline-none`
+   plus a soft 3px ring at 50% opacity; a focused link would then look nothing
+   like a focused button. This replaces the ring with the 2px marigold outline
+   from DESIGN.md. The !important is deliberate — it is a single accessibility
+   invariant and should not be winnable by a utility class. */
+@layer utilities {
+    :focus-visible {
+        outline: 2px solid var(--marigold) !important;
+        outline-offset: 2px;
+    }
+
+    [data-slot]:focus-visible {
+        --tw-ring-shadow: 0 0 #0000;
+    }
+}
+
+@layer base {
+    /* Floor, not a feature. Motion components use Motion's own
+       useReducedMotion and degrade to opacity rather than vanishing; this
+       catches everything driven by CSS. */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+
+        /* Belt and braces for scroll reveals.
+
+           The Reveal components already branch on Motion's
+           `useReducedMotion` and render plain elements. This rule exists
+           because that branch is a JavaScript decision, and the failure
+           mode if it is ever wrong is not "an unwanted animation" — it is
+           a page of permanently invisible content, since every reveal
+           starts at opacity 0 and only JavaScript brings it back.
+
+           A correctness guarantee that matters this much should not rest
+           on one code path. The same declarations back the `<noscript>`
+           rule in the root layout, for the same reason. */
+        [data-reveal],
+        [data-reveal] * {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+}

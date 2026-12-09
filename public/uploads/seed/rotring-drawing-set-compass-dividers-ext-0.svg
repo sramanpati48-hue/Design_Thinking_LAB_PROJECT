@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Rotring Drawing Set — Compass, Dividers, Extension Bar">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#dde5f0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#eef2f8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#dde5f0" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-2.10) scale(0.92)"
+     stroke-linecap="round">
+  <circle cx="0" cy="-140" r="26" fill="#2f5a961f" stroke="#2f5a96" stroke-width="7"/>
+  <path d="M-12 -116 l-84 272" fill="none" stroke="#2f5a96" stroke-width="7" stroke-linecap="round"/>
+  <path d="M12 -116 l84 272" fill="none" stroke="#2f5a96" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-62 36 h124" stroke="#2f5a96" stroke-width="7" opacity=".5"/>
+  <path d="M-96 156 l-14 34 M96 156 l14 34" stroke="#2f5a96" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

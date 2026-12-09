@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Football — Size 5, Nivia">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e4e8d2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f2f4e8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e4e8d2" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-0.70) scale(0.92)"
+     stroke-linecap="round">
+  <circle cx="0" cy="0" r="160" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7"/>
+  <path d="M0 -88 l84 61 -32 99 h-104 l-32-99 z" fill="none" stroke="#5f6b22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M0 -88 v-72 M84 -27 l68-50 M52 72 l42 66 M-52 72 l-42 66 M-84 -27 l-68-50" stroke="#5f6b22" stroke-width="7" opacity=".6"/>
+  </g>
+</svg>

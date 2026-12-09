@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Document File Folders — Set of 12">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e3ddf0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f1eef8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e3ddf0" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(2.80) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-170 -118 h128 l34 46 h178 a16 16 0 0 1 16 16 v190 a16 16 0 0 1-16 16 h-340 a16 16 0 0 1-16-16 v-236 a16 16 0 0 1 16-16 z" fill="#6b4ea81f" stroke="#6b4ea8" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-186 -16 h372" stroke="#6b4ea8" stroke-width="7" opacity=".45"/>
+  <path d="M-110 64 h220" stroke="#6b4ea8" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+  </g>
+</svg>

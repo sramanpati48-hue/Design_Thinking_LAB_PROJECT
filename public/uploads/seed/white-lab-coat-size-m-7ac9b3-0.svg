@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="White Lab Coat — Size M">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#dde9db" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#eef4ed"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#dde9db" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(1.40) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-46 -166 l-92 40 a30 30 0 0 0-18 28 v258 a26 26 0 0 0 26 26 h260 a26 26 0 0 0 26-26 v-258 a30 30 0 0 0-18-28 l-92-40 z" fill="#3a6b351f" stroke="#3a6b35" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-46 -166 l46 64 l46-64" fill="none" stroke="#3a6b35" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M0 -102 v288" stroke="#3a6b35" stroke-width="7" opacity=".45"/>
+  <rect x="34" y="52" width="76" height="70" rx="8" fill="none" stroke="#3a6b35" stroke-width="7" opacity=".7"/>
+  </g>
+</svg>

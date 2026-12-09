@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Single Bed Mattress — 3 inch Foam">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#efded1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f8f0ea"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#efded1" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-2.10) scale(0.92)"
+     stroke-linecap="round">
+  <rect x="-186" y="-74" width="372" height="148" rx="34" fill="#a2542a1f" stroke="#a2542a" stroke-width="7"/>
+  <path d="M-186 -20 h372" stroke="#a2542a" stroke-width="7" opacity=".4"/>
+  <circle cx="-124" cy="28" r="13" fill="none" stroke="#a2542a" stroke-width="7" opacity=".55"/><circle cx="-42" cy="28" r="13" fill="none" stroke="#a2542a" stroke-width="7" opacity=".55"/><circle cx="42" cy="28" r="13" fill="none" stroke="#a2542a" stroke-width="7" opacity=".55"/><circle cx="124" cy="28" r="13" fill="none" stroke="#a2542a" stroke-width="7" opacity=".55"/>
+  <path d="M-150 96 v34 M150 96 v34" stroke="#a2542a" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

@@ -3,7 +3,7 @@
 > Generated from the live database by `npm run docs:erd`.
 > Do not edit by hand — change the Prisma schema or a migration and regenerate.
 
-15 tables · 7 enumerated types · 21 foreign keys · 17 check constraints
+17 tables · 7 enumerated types · 21 foreign keys · 17 check constraints
 
 ## Diagram
 
@@ -45,6 +45,11 @@ erDiagram
         timestamp createdAt
         timestamp updatedAt
         text userId FK
+    }
+    ACTION_RATE_LIMIT {
+        text key PK
+        int count
+        timestamp windowStart
     }
     AUDIT_LOG {
         text id PK
@@ -125,6 +130,12 @@ erDiagram
         int position
         text productId FK
     }
+    RATE_LIMIT {
+        text id PK
+        text key
+        int count
+        bigint lastRequest
+    }
     REPORT {
         text id PK
         ReportReason reason
@@ -170,6 +181,7 @@ erDiagram
         text cancelReason "nullable"
         text orderId FK
         text sellerId FK
+        timestamp expiryNoticeAt "nullable"
     }
     USER {
         text id PK

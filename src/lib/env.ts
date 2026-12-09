@@ -41,6 +41,31 @@ const schema = z.object({
   CAMPUS_ROLL_NUMBER_PATTERN: z.string().min(1),
   CAMPUS_ROLL_NUMBER_HINT: z.string().min(1),
 
+  /** Departments offered at sign-up. Institute-specific, so configurable. */
+  CAMPUS_DEPARTMENTS: z
+    .string()
+    .default("CSE,IT,ECE,EEE,MECH,CIVIL,BIOTECH,MBA,MCA")
+    .transform((value) =>
+      value
+        .split(",")
+        .map((part) => part.trim().toUpperCase())
+        .filter(Boolean),
+    )
+    .pipe(z.array(z.string()).min(1)),
+
+  /**
+   * Where hand-overs may be arranged. A fixed list of public, busy places,
+   * not free text — a seller typing "H4 room 212" would be publishing where
+   * they sleep to everyone on the site.
+   */
+  CAMPUS_PICKUP_AREAS: z
+    .string()
+    .default(
+      "Main Library entrance,Academic Block A foyer,Admin Block reception,Central Canteen,Hostel Mess courtyard,Sports Complex gate",
+    )
+    .transform((value) => value.split(",").map((part) => part.trim()).filter(Boolean))
+    .pipe(z.array(z.string()).min(1)),
+
   EMAIL_PROVIDER: z.enum(["console", "resend"]).default("console"),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().min(1),
@@ -51,6 +76,14 @@ const schema = z.object({
   CLOUDINARY_API_SECRET: z.string().optional(),
 
   RESERVATION_HOURS: z.coerce.number().int().positive().default(48),
+
+  /**
+   * Bearer token the scheduled sweep must present. Optional in development,
+   * where there is no scheduler; required in production, enforced below,
+   * because an unauthenticated endpoint that writes to every live
+   * reservation is not something to leave open.
+   */
+  CRON_SECRET: z.string().min(16).optional(),
 });
 
 function load() {
@@ -70,6 +103,11 @@ function load() {
   // Cross-field rules the per-field schema cannot express.
   if (value.EMAIL_PROVIDER === "resend" && !value.RESEND_API_KEY) {
     throw new Error("EMAIL_PROVIDER is \"resend\" but RESEND_API_KEY is empty.");
+  }
+  if (value.NODE_ENV === "production" && !value.CRON_SECRET) {
+    throw new Error(
+      "CRON_SECRET is required in production — generate one with `openssl rand -base64 32`.",
+    );
   }
   if (
     value.IMAGE_STORAGE === "cloudinary" &&

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Electric Kettle 1.5L">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#efded1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f8f0ea"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#efded1" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(-2.10) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-110 -56 h190 v174 a46 46 0 0 1-46 46 h-98 a46 46 0 0 1-46-46 z" fill="#a2542a1f" stroke="#a2542a" stroke-width="7"/>
+  <path d="M80 -14 a58 58 0 0 1 0 104" fill="none" stroke="#a2542a" stroke-width="7"/>
+  <path d="M-124 -56 h218" stroke="#a2542a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-46 -56 v-44 h62 v44" fill="none" stroke="#a2542a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M-150 176 h260" stroke="#a2542a" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  </g>
+</svg>

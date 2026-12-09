@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Yonex Badminton Racket — Nanoray Light">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e4e8d2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f2f4e8"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e4e8d2" stroke-width="1"/>
+  <g transform="translate(400 400) rotate(0.70) scale(0.92)"
+     stroke-linecap="round">
+  <path d="M-160 -96 l64 248 M160 -96 l-64 248" stroke="#5f6b22" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-160 -96 h320" stroke="#5f6b22" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-142 -40 h284" stroke="#5f6b22" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M-132 6 h264" stroke="#5f6b22" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M-122 52 h244" stroke="#5f6b22" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M-112 98 h224" stroke="#5f6b22" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  </g>
+</svg>
