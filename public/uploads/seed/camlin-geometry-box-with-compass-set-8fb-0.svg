@@ -3,16 +3,15 @@
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#dde5f0" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="#eef2f8"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#dde5f0" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(-1.40) scale(0.92)"
-     stroke-linecap="round">
-  <circle cx="0" cy="-140" r="26" fill="#2f5a961f" stroke="#2f5a96" stroke-width="7"/>
-  <path d="M-12 -116 l-84 272" fill="none" stroke="#2f5a96" stroke-width="7" stroke-linecap="round"/>
-  <path d="M12 -116 l84 272" fill="none" stroke="#2f5a96" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-62 36 h124" stroke="#2f5a96" stroke-width="7" opacity=".5"/>
-  <path d="M-96 156 l-14 34 M96 156 l14 34" stroke="#2f5a96" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(400 452) rotate(3.30) scale(1.12)"><ellipse cx="0" cy="0" rx="112" ry="48" fill="#0b1b16" opacity="0.13"/><polygon points="-123.8,-46.5 28.6,41.5 28.6,71.5 -123.8,-16.5" fill="#345b8f"/><polygon points="123.8,-13.5 28.6,41.5 28.6,71.5 123.8,16.5" fill="#264368"/><polygon points="-28.6,-101.5 123.8,-13.5 28.6,41.5 -123.8,-46.5" fill="#799ac6"/><polygon points="-113.4,-54.5 28.6,27.5 28.6,35.5 -113.4,-46.5" fill="#738ba9"/><polygon points="113.4,-21.5 28.6,27.5 28.6,35.5 113.4,-13.5" fill="#54657c"/><polygon points="-28.6,-103.5 113.4,-21.5 28.6,27.5 -113.4,-54.5" fill="#afc3dd"/><polygon points="-26.0,-79.0 57.2,-31.0 57.2,-19.0 -26.0,-67.0" fill="#727e79"/><polygon points="67.5,-37.0 57.2,-31.0 57.2,-19.0 67.5,-25.0" fill="#535c59"/><polygon points="-15.6,-85.0 67.5,-37.0 57.2,-31.0 -26.0,-79.0" fill="#aeb8b4"/><polygon points="-35.5,-56.5 19.9,-24.5 19.9,-13.5 -35.5,-45.5" fill="#323d39"/><polygon points="28.6,-29.5 19.9,-24.5 19.9,-13.5 28.6,-18.5" fill="#252c2a"/><polygon points="-26.8,-61.5 28.6,-29.5 19.9,-24.5 -35.5,-56.5" fill="#77807e"/>
   </g>
 </svg>

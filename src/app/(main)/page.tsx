@@ -5,7 +5,7 @@ import { ListingCard } from "@/components/listing/listing-card";
 import { CategoryStrip } from "@/components/home/category-strip";
 import { SearchField } from "@/components/home/search-field";
 import { HeroField } from "@/components/home/hero-field";
-import { RotatingWord } from "@/components/home/rotating-word";
+import { HeroMood, HeroWash, RotatingWord } from "@/components/home/hero-mood";
 import { SellCta } from "@/components/home/sell-cta";
 import { MountItem, MountStagger, Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 
@@ -26,6 +26,7 @@ export default async function HomePage() {
   return (
     <>
 
+      <HeroMood>
       <section className="relative isolate overflow-hidden px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[32rem]">
         {/* The image cloud fills the whole hero rather than a column.
             It was in a 20rem column first and the planes rendered 9-98px
@@ -41,10 +42,7 @@ export default async function HomePage() {
             headline has to stay readable over moving images, and a
             scrim is cheaper and more reliable than restricting where
             the images are allowed to drift. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,color-mix(in_oklab,var(--marigold)_9%,transparent),transparent_70%)]"
-        />
+        <HeroWash />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-paper-raised via-paper-raised/92 to-transparent lg:block lg:[--tw-gradient-via-position:48%]"
@@ -77,6 +75,8 @@ export default async function HomePage() {
 
         </div>
       </section>
+
+      </HeroMood>
 
       <CategoryStrip categories={categories} />
 

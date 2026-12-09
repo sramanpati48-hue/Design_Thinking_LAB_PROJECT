@@ -3,15 +3,15 @@
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#dde9db" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="#eef4ed"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#dde9db" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(1.40) scale(0.92)"
-     stroke-linecap="round">
-  <path d="M-46 -166 l-92 40 a30 30 0 0 0-18 28 v258 a26 26 0 0 0 26 26 h260 a26 26 0 0 0 26-26 v-258 a30 30 0 0 0-18-28 l-92-40 z" fill="#3a6b351f" stroke="#3a6b35" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-46 -166 l46 64 l46-64" fill="none" stroke="#3a6b35" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M0 -102 v288" stroke="#3a6b35" stroke-width="7" opacity=".45"/>
-  <rect x="34" y="52" width="76" height="70" rx="8" fill="none" stroke="#3a6b35" stroke-width="7" opacity=".7"/>
+  <g transform="translate(400 452) rotate(-3.30) scale(1.12)"><ellipse cx="0" cy="0" rx="98" ry="44" fill="#0b1b16" opacity="0.13"/><polygon points="-84.0,-203.5 30.3,-137.5 30.3,48.5 -84.0,-17.5" fill="#c6c7c4"/><polygon points="84.0,-168.5 30.3,-137.5 30.3,48.5 84.0,17.5" fill="#91928f"/><polygon points="-30.3,-234.5 84.0,-168.5 30.3,-137.5 -84.0,-203.5" fill="#f5f7f4"/><polygon points="-31.2,-173.0 -22.5,-168.0 -22.5,18.0 -31.2,13.0" fill="#385e32"/><polygon points="31.2,-199.0 -22.5,-168.0 -22.5,18.0 31.2,-13.0" fill="#294525"/><polygon points="22.5,-204.0 31.2,-199.0 -22.5,-168.0 -31.2,-173.0" fill="#7c9d77"/><polygon points="37.2,-93.5 75.3,-71.5 75.3,-37.5 37.2,-59.5" fill="#4c7447"/><polygon points="84.0,-76.5 75.3,-71.5 75.3,-37.5 84.0,-42.5" fill="#385534"/><polygon points="45.9,-98.5 84.0,-76.5 75.3,-71.5 37.2,-93.5" fill="#8eaf89"/><polygon points="-46.8,-212.0 0.0,-185.0 0.0,-159.0 -46.8,-186.0" fill="#31542c"/><polygon points="46.8,-212.0 0.0,-185.0 0.0,-159.0 46.8,-186.0" fill="#243d20"/><polygon points="0.0,-239.0 46.8,-212.0 0.0,-185.0 -46.8,-212.0" fill="#779472"/><polygon points="-31.2,-230.0 0.0,-212.0 0.0,-194.0 -31.2,-212.0" fill="#3d6938"/><polygon points="31.2,-230.0 0.0,-212.0 0.0,-194.0 31.2,-212.0" fill="#2d4d29"/><polygon points="0.0,-248.0 31.2,-230.0 0.0,-212.0 -31.2,-230.0" fill="#81a67c"/>
   </g>
 </svg>

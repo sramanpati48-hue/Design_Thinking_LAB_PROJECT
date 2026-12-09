@@ -3,16 +3,18 @@
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e4e8d2" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="#f2f4e8"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e4e8d2" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(2.80) scale(0.92)"
-     stroke-linecap="round">
-  <rect x="-54" y="-26" width="108" height="52" rx="10" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7"/>
-  <rect x="-130" y="-74" width="56" height="148" rx="16" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7"/>
-  <rect x="74" y="-74" width="56" height="148" rx="16" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7"/>
-  <rect x="-186" y="-48" width="48" height="96" rx="14" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7"/>
-  <rect x="138" y="-48" width="48" height="96" rx="14" fill="#5f6b221f" stroke="#5f6b22" stroke-width="7"/>
+  <g transform="translate(400 452) rotate(0.00) scale(1.12)"><ellipse cx="0" cy="0" rx="118" ry="44" fill="#0b1b16" opacity="0.13"/><path d="M-47.63 -61.1 L47.63 -6.100000000000001 A11.2 17.6 0 0 1 47.63 29.1
+       L-47.63 -25.9 A11.2 17.6 0 0 1 -47.63 -61.1 Z" fill="#6c7873"/><ellipse cx="47.63" cy="11.5" rx="11.2" ry="17.6" fill="#aeb8b4"/><path d="M-89.198 -148.1 L-52.826 -127.1 A32.199999999999996 50.6 0 0 1 -52.826 -25.9
+       L-89.198 -46.9 A32.199999999999996 50.6 0 0 1 -89.198 -148.1 Z" fill="#606c24"/><ellipse cx="-52.826" cy="-76.5" rx="32.199999999999996" ry="50.6" fill="#a3ad6d"/><path d="M52.826 -66.1 L89.198 -45.1 A32.199999999999996 50.6 0 0 1 89.198 56.1
+       L52.826 35.1 A32.199999999999996 50.6 0 0 1 52.826 -66.1 Z" fill="#606c24"/><ellipse cx="89.198" cy="5.5" rx="32.199999999999996" ry="50.6" fill="#a3ad6d"/>
   </g>
 </svg>

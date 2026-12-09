@@ -3,15 +3,15 @@
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#d6e8e8" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="#eaf4f4"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#d6e8e8" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(-2.80) scale(0.92)"
-     stroke-linecap="round">
-  <path d="M0 -178 a128 128 0 0 1 128 128 v96 a128 128 0 0 1-256 0 v-96 a128 128 0 0 1 128-128 z" fill="#0f6b701f" stroke="#0f6b70" stroke-width="7"/>
-  <path d="M0 -178 v108" stroke="#0f6b70" stroke-width="7"/>
-  <path d="M-128 -70 h256" stroke="#0f6b70" stroke-width="7" opacity=".45"/>
-  <rect x="-14" y="-140" width="28" height="48" rx="14" fill="none" stroke="#0f6b70" stroke-width="7"/>
+  <g transform="translate(400 452) rotate(3.30) scale(1.12)"><ellipse cx="0" cy="0" rx="74" ry="38" fill="#0b1b16" opacity="0.13"/><polygon points="-91.8,-23.0 -19.1,19.0 -19.1,53.0 -91.8,11.0" fill="#166a6f"/><polygon points="91.8,-45.0 -19.1,19.0 -19.1,53.0 91.8,-11.0" fill="#104d51"/><polygon points="19.1,-87.0 91.8,-45.0 -19.1,19.0 -91.8,-23.0" fill="#5fa7ab"/><polygon points="-32.9,-65.0 36.4,-25.0 36.4,-15.0 -32.9,-55.0" fill="#458487"/><polygon points="88.3,-55.0 36.4,-25.0 36.4,-15.0 88.3,-45.0" fill="#326163"/><polygon points="19.1,-95.0 88.3,-55.0 36.4,-25.0 -32.9,-65.0" fill="#87bdc0"/><polygon points="21.6,-70.5 28.6,-66.5 28.6,-54.5 21.6,-58.5" fill="#323d39"/><polygon points="47.6,-77.5 28.6,-66.5 28.6,-54.5 47.6,-65.5" fill="#252c2a"/><polygon points="40.7,-81.5 47.6,-77.5 28.6,-66.5 21.6,-70.5" fill="#77807e"/>
   </g>
 </svg>

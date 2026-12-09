@@ -39,10 +39,23 @@ export function ListingCard({
 
   return (
     <Tilt className={cn("flex", className)}>
-      <article className="group/card raised-interactive flex flex-1 flex-col overflow-hidden">
+      <article
+        /* The card carries its category's hue, so the accent bar, the title
+           on hover and the product render behind it all agree. Products hang
+           off child categories; the colour belongs to the top-level parent. */
+        data-cat={listing.category.parent?.slug ?? listing.category.slug}
+        className="group/card raised-interactive relative flex flex-1 flex-col overflow-hidden"
+      >
+        {/* A hairline of the category colour along the top edge. It is the
+            cheapest way to make a mixed grid scannable by category before a
+            single word is read. */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[var(--cat)] opacity-70 transition-opacity duration-200 group-hover/card:opacity-100"
+        />
         <Link
           href={`/listing/${listing.slug}`}
-          className="flex flex-1 flex-col transition-colors hover:[&_.card-title]:text-marigold-deep"
+          className="flex flex-1 flex-col transition-colors hover:[&_.card-title]:text-[var(--cat)]"
         >
           {/* The photograph grows inside a fixed frame rather than the
               frame growing: `scale` on the image with `overflow-hidden`

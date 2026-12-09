@@ -16,7 +16,9 @@ export const listingCardSelect = {
   status: true,
   pickupArea: true,
   createdAt: true,
-  category: { select: { name: true, slug: true } },
+  /* `parent` because accents belong to the eight top-level categories;
+     products hang off their children. */
+  category: { select: { name: true, slug: true, parent: { select: { slug: true } } } },
   seller: { select: { name: true, rollNumber: true, department: true } },
   images: {
     select: { url: true, width: true, height: true },

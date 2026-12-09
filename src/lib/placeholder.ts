@@ -2,38 +2,37 @@
  * Imagery for seeded listings.
  *
  * Real listings carry real photographs through the upload pipeline. These
- * stand in for the demo catalogue and are drawn locally, so a seeded site
- * renders with no network at all and nothing is scraped from anyone.
+ * stand in for the demo catalogue: 3D isometric renders of the actual object,
+ * built from the primitives in ./iso and shaded by one light source, so a
+ * grid of them looks like one product set rather than a pile of clip art.
  *
- * They are line drawings of the actual object — a book, a calculator, a
- * kettle — on squared paper, in that category's accent colour. Two reasons
- * for drawings rather than stock photography: a wall of stock photos makes a
- * student marketplace look like a retailer, which is exactly what this is
- * not; and real product photographs belong to whoever took them.
+ * They are rendered rather than photographed because a student marketplace
+ * has no rights to real product photography, and this repository is public.
  *
- * The drawing is picked by matching the listing title against the table at
- * the bottom, most specific pattern first, so "laptop cooling pad" gets a
- * cooling pad rather than the laptop it matches later.
+ * The object is chosen by matching the listing title against the table near
+ * the bottom, most specific pattern first, so "laptop cooling pad" is a
+ * cooling pad rather than the laptop it would also match.
  */
+import { box, cylinder, groundShadow, lying, shade, sphere } from "./iso";
 
-/* The eight category accents from globals.css, light-theme values. The SVG is
-   a static file served to both themes, so it cannot read a CSS variable;
-   these are the light values and the drawings are tuned to sit quietly under
-   the dark theme's dimmer surfaces. */
+/* The eight category accents from globals.css, light-theme values. An SVG
+   file is served to both themes and cannot read a CSS variable, so these are
+   the light values; the renders are mid-tone enough to hold up on the dark
+   theme's dimmer surfaces. */
 const ACCENT: Record<string, { ink: string; wash: string; grid: string }> = {
-  textbooks: { ink: "#8a5d09", wash: "#f7f2e6", grid: "#ece2cd" },
-  "calculators-instruments": { ink: "#2f5a96", wash: "#eef2f8", grid: "#dde5f0" },
-  electronics: { ink: "#0f6b70", wash: "#eaf4f4", grid: "#d6e8e8" },
-  "lab-equipment": { ink: "#3a6b35", wash: "#eef4ed", grid: "#dde9db" },
-  stationery: { ink: "#6b4ea8", wash: "#f1eef8", grid: "#e3ddf0" },
-  "hostel-essentials": { ink: "#a2542a", wash: "#f8f0ea", grid: "#efded1" },
-  "bags-luggage": { ink: "#8f3f63", wash: "#f7edf1", grid: "#eedbe3" },
-  "sports-fitness": { ink: "#5f6b22", wash: "#f2f4e8", grid: "#e4e8d2" },
+  textbooks: { ink: "#b8802a", wash: "#f7f2e6", grid: "#ece2cd" },
+  "calculators-instruments": { ink: "#3f6fae", wash: "#eef2f8", grid: "#dde5f0" },
+  electronics: { ink: "#1b8187", wash: "#eaf4f4", grid: "#d6e8e8" },
+  "lab-equipment": { ink: "#4b8044", wash: "#eef4ed", grid: "#dde9db" },
+  stationery: { ink: "#7d5fbd", wash: "#f1eef8", grid: "#e3ddf0" },
+  "hostel-essentials": { ink: "#bc6534", wash: "#f8f0ea", grid: "#efded1" },
+  "bags-luggage": { ink: "#a64f76", wash: "#f7edf1", grid: "#eedbe3" },
+  "sports-fitness": { ink: "#7b8a2e", wash: "#f2f4e8", grid: "#e4e8d2" },
 };
 
-const FALLBACK = { ink: "#4a5f57", wash: "#eef0ea", grid: "#dfe4dd" };
+const FALLBACK = { ink: "#6c8279", wash: "#eef0ea", grid: "#dfe4dd" };
 
-/** FNV-1a. Deterministic, so a listing always gets the same drawing. */
+/** FNV-1a. Deterministic, so a listing always gets the same render. */
 function hash(input: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < input.length; i += 1) {
@@ -60,216 +59,270 @@ export function placeholderInitials(title: string): string {
 }
 
 /* ---------------------------------------------------------------------------
-   The drawings
+   The objects
 
-   Each returns SVG drawn inside a 400×400 box centred on the origin, so the
-   caller can place them all the same way. Stroke widths are uniform at 7 so
-   every object in a grid reads as one hand. `I` is the accent, `F` a 12%
-   fill of it for the solid faces.
+   Each takes the category colour and returns isometric geometry centred on
+   the origin, sitting on the ground plane (z = 0). A neutral grey is mixed in
+   for parts that read as plastic or metal rather than as the product's own
+   colour, so a calculator does not come out monochrome.
    --------------------------------------------------------------------------- */
 
-type Draw = (I: string, F: string) => string;
+type Build = (c: string) => string;
 
-const book: Draw = (I, F) => `
-  <path d="M-150 -170 h200 a46 46 0 0 1 46 46 v248 a46 46 0 0 0 46-46 v-248 a46 46 0 0 0-46-46 h-200 a46 46 0 0 0-46 46 z" fill="${F}"/>
-  <path d="M-150 -170 h200 a46 46 0 0 1 46 46 v248" fill="none" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <rect x="-150" y="-170" width="246" height="340" rx="10" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-150 124 h246" stroke="${I}" stroke-width="7"/>
-  <path d="M-108 -108 h120 M-108 -62 h162 M-108 -16 h140" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-  <path d="M96 -170 l54 34 v306 l-54 -26" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>`;
+const GREY = "#8b9a94";
+const DARK = "#3d4a46";
 
-const calculator: Draw = (I, F) => `
-  <rect x="-118" y="-178" width="236" height="356" rx="22" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="-82" y="-142" width="164" height="74" rx="8" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-52 -98 h104" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-  ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) =>
-    `<rect x="${-86 + c * 48}" y="${-26 + r * 48}" width="34" height="34" rx="7" fill="none" stroke="${I}" stroke-width="7" opacity="${r === 3 && c === 3 ? 1 : 0.68}"/>`).join("")).join("")}`;
+const book: Build = (c) =>
+  groundShadow(132, 56) +
+  box(190, 140, 16, shade(c, 0.9), { z: 0 }) +
+  box(184, 134, 12, "#f3f1ea", { z: 16 }) +
+  box(190, 140, 14, c, { z: 28 }) +
+  /* A spine stripe and two ruled lines, so it reads as a book and not a slab. */
+  box(16, 140, 15, shade(c, 0.66), { x: -87, z: 28 }) +
+  box(96, 8, 16, shade(c, 1.5), { x: 18, y: -28, z: 28 }) +
+  box(70, 8, 16, shade(c, 1.5), { x: 5, y: -6, z: 28 });
 
-const headphones: Draw = (I, F) => `
-  <path d="M-150 36 v-34 a150 150 0 0 1 300 0 v34" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <rect x="-178" y="22" width="68" height="128" rx="30" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="110" y="22" width="68" height="128" rx="30" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-144 56 v60 M144 56 v60" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".55"/>`;
+const bookStack: Build = (c) =>
+  groundShadow(136, 58) +
+  box(190, 142, 18, shade(c, 0.78), { z: 0 }) +
+  box(178, 132, 16, shade(c, 1.12), { x: 6, y: 4, z: 18 }) +
+  box(186, 138, 17, c, { x: -4, y: -3, z: 34 }) +
+  box(16, 138, 18, shade(c, 0.6), { x: -89, y: -3, z: 34 });
 
-const speaker: Draw = (I, F) => `
-  <rect x="-170" y="-86" width="340" height="172" rx="86" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <circle cx="-62" cy="0" r="52" fill="none" stroke="${I}" stroke-width="7"/>
-  <circle cx="-62" cy="0" r="18" fill="none" stroke="${I}" stroke-width="7" opacity=".6"/>
-  <circle cx="62" cy="0" r="52" fill="none" stroke="${I}" stroke-width="7"/>
-  <circle cx="62" cy="0" r="18" fill="none" stroke="${I}" stroke-width="7" opacity=".6"/>
-  <path d="M-170 -120 h340" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".4"/>`;
+const calculator: Build = (c) =>
+  groundShadow(104, 52) +
+  box(120, 180, 18, shade(c, 0.88)) +
+  box(96, 54, 6, "#dfe8e4", { y: -52, z: 18 }) +
+  Array.from({ length: 4 }, (_, r) =>
+    Array.from({ length: 3 }, (_, k) =>
+      box(22, 22, 7, k === 2 && r === 3 ? shade(c, 1.35) : GREY, {
+        x: -32 + k * 32, y: -6 + r * 28, z: 18,
+      }),
+    ).join(""),
+  ).join("");
 
-const backpack: Draw = (I, F) => `
-  <path d="M-130 -70 a130 130 0 0 1 260 0 v210 a40 40 0 0 1-40 40 h-180 a40 40 0 0 1-40-40 z" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-74 -92 a74 86 0 0 1 148 0" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-130 36 h260" stroke="${I}" stroke-width="7"/>
-  <rect x="-58" y="68" width="116" height="78" rx="14" fill="none" stroke="${I}" stroke-width="7" opacity=".7"/>`;
+const headphones: Build = (c) =>
+  groundShadow(118, 50) +
+  box(28, 28, 118, shade(c, 0.95), { x: -78 }) +
+  box(28, 28, 118, shade(c, 0.95), { x: 78 }) +
+  box(184, 24, 20, c, { z: 112 }) +
+  cylinder(34, 54, shade(c, 1.08), { x: -78 }) +
+  cylinder(34, 54, shade(c, 1.08), { x: 78 }) +
+  cylinder(22, 60, DARK, { x: -78 }) +
+  cylinder(22, 60, DARK, { x: 78 });
 
-const trolley: Draw = (I, F) => `
-  <path d="M-128 -110 h256 v250 a30 30 0 0 1-30 30 h-196 a30 30 0 0 1-30-30 z" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-70 -110 v280 M70 -110 v280" stroke="${I}" stroke-width="7" opacity=".45"/>
-  <path d="M-62 -110 v-56 h124 v56" fill="none" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <circle cx="-82" cy="196" r="24" fill="none" stroke="${I}" stroke-width="7"/>
-  <circle cx="82" cy="196" r="24" fill="none" stroke="${I}" stroke-width="7"/>`;
+const speaker: Build = (c) =>
+  groundShadow(112, 46) + lying(52, 170, c) + lying(16, 174, shade(c, 0.5));
 
-const kettle: Draw = (I, F) => `
-  <path d="M-110 -56 h190 v174 a46 46 0 0 1-46 46 h-98 a46 46 0 0 1-46-46 z" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M80 -14 a58 58 0 0 1 0 104" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-124 -56 h218" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-46 -56 v-44 h62 v44" fill="none" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-150 176 h260" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".45"/>`;
+const backpack: Build = (c) =>
+  groundShadow(104, 48) +
+  box(124, 86, 170, c) +
+  box(128, 20, 96, shade(c, 0.78), { y: 40, z: 20 }) +
+  box(96, 10, 34, shade(c, 1.3), { y: 46, z: 36 }) +
+  box(26, 54, 24, shade(c, 0.62), { x: -36, y: -44, z: 170 }) +
+  box(26, 54, 24, shade(c, 0.62), { x: 36, y: -44, z: 170 });
 
-const compass: Draw = (I, F) => `
-  <circle cx="0" cy="-140" r="26" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-12 -116 l-84 272" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M12 -116 l84 272" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-62 36 h124" stroke="${I}" stroke-width="7" opacity=".5"/>
-  <path d="M-96 156 l-14 34 M96 156 l14 34" stroke="${I}" stroke-width="7" stroke-linecap="round"/>`;
+const trolley: Build = (c) =>
+  groundShadow(112, 50) +
+  box(150, 86, 184, c, { z: 16 }) +
+  box(154, 90, 10, shade(c, 0.55), { z: 190 }) +
+  box(14, 14, 56, GREY, { x: -42, z: 200 }) +
+  box(14, 14, 56, GREY, { x: 42, z: 200 }) +
+  box(112, 12, 12, GREY, { z: 250 }) +
+  cylinder(15, 14, DARK, { x: -56, y: 30 }) +
+  cylinder(15, 14, DARK, { x: 56, y: 30 });
 
-const board: Draw = (I, F) => `
-  <rect x="-176" y="-134" width="352" height="268" rx="10" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-176 -78 h352" stroke="${I}" stroke-width="7" opacity=".45"/>
-  <path d="M-96 -134 v268" stroke="${I}" stroke-width="7" opacity=".3"/>
-  <path d="M-150 -164 v40 M150 -164 v40" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-120 60 l76 -76 l54 54 l64 -64" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`;
+const kettle: Build = (c) =>
+  groundShadow(94, 42) +
+  cylinder(62, 22, DARK) +
+  cylinder(58, 112, c, { z: 22, taper: 0.9 }) +
+  cylinder(40, 16, shade(c, 1.28), { z: 134 }) +
+  box(16, 16, 76, shade(c, 0.7), { x: 66, y: 34, z: 36 }) +
+  box(20, 20, 14, shade(c, 1.2), { z: 150 });
 
-const flask: Draw = (I, F) => `
-  <path d="M-44 -162 v104 l-104 184 a30 30 0 0 0 26 46 h244 a30 30 0 0 0 26-46 l-104-184 v-104" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-70 -162 h140" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-104 72 h208" stroke="${I}" stroke-width="7" opacity=".55"/>
-  <circle cx="-30" cy="120" r="13" fill="${I}" opacity=".4"/>
-  <circle cx="34" cy="146" r="9" fill="${I}" opacity=".4"/>`;
+const flask: Build = (c) =>
+  groundShadow(88, 40) +
+  cylinder(66, 54, shade(c, 1.1), { taper: 0.52 }) +
+  cylinder(34, 86, shade(c, 1.22), { z: 54, taper: 0.72 }) +
+  cylinder(24, 22, shade(c, 0.9), { z: 140 }) +
+  cylinder(58, 26, c, { taper: 0.82 });
 
-const goggles: Draw = (I, F) => `
-  <path d="M-168 -42 h336 v76 a56 56 0 0 1-56 56 h-72 a40 40 0 0 1-40-28 a40 40 0 0 1-40 28 h-72 a56 56 0 0 1-56-56 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-168 -42 a120 120 0 0 1 336 0" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-168 -4 h-46 M168 -4 h46" stroke="${I}" stroke-width="7" stroke-linecap="round"/>`;
+const beakerSet: Build = (c) =>
+  groundShadow(112, 46) +
+  cylinder(44, 86, shade(c, 1.18), { x: -50, taper: 0.96 }) +
+  cylinder(44, 34, c, { x: -50, taper: 0.98 }) +
+  cylinder(34, 62, shade(c, 1.22), { x: 46, y: 24, taper: 0.96 }) +
+  cylinder(34, 24, c, { x: 46, y: 24, taper: 0.98 });
 
-const dumbbell: Draw = (I, F) => `
-  <rect x="-54" y="-26" width="108" height="52" rx="10" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="-130" y="-74" width="56" height="148" rx="16" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="74" y="-74" width="56" height="148" rx="16" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="-186" y="-48" width="48" height="96" rx="14" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="138" y="-48" width="48" height="96" rx="14" fill="${F}" stroke="${I}" stroke-width="7"/>`;
+const compass: Build = (c) =>
+  groundShadow(86, 38) +
+  box(16, 16, 148, GREY, { x: -26, y: -14 }) +
+  box(16, 16, 148, shade(c, 1.05), { x: 26, y: 14 }) +
+  cylinder(20, 18, c, { z: 148 }) +
+  box(10, 10, 30, DARK, { x: -26, y: -14, z: -2 });
 
-const bat: Draw = (I, F) => `
-  <path d="M-62 -178 h124 v56 a62 62 0 0 1-62 62 a62 62 0 0 1-62-62 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-30 -60 h60 v230 a30 30 0 0 1-60 0 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-30 96 h60 M-30 128 h60" stroke="${I}" stroke-width="7" opacity=".45"/>`;
+const geometryBox: Build = (c) =>
+  groundShadow(112, 48) +
+  box(176, 110, 30, c) +
+  box(164, 98, 8, shade(c, 1.4), { z: 30 }) +
+  box(96, 12, 12, GREY, { y: -24, z: 34 }) +
+  box(64, 10, 11, DARK, { y: 4, z: 34 });
 
-const ball: Draw = (I, F) => `
-  <circle cx="0" cy="0" r="160" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M0 -88 l84 61 -32 99 h-104 l-32-99 z" fill="none" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M0 -88 v-72 M84 -27 l68-50 M52 72 l42 66 M-52 72 l-42 66 M-84 -27 l-68-50" stroke="${I}" stroke-width="7" opacity=".6"/>`;
+const drawingBoard: Build = (c) =>
+  groundShadow(140, 56) +
+  box(230, 160, 14, shade(c, 0.86)) +
+  box(216, 148, 6, "#f6f4ee", { z: 14 }) +
+  box(200, 8, 8, c, { y: -62, z: 20 }) +
+  box(10, 140, 9, shade(c, 0.7), { x: -96, z: 20 });
 
-const board_pcb: Draw = (I, F) => `
-  <rect x="-170" y="-124" width="340" height="248" rx="14" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="-96" y="-56" width="112" height="98" rx="8" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-96 -30 h-54 M-96 6 h-54 M16 -30 h58 M16 6 h58" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${-150 + i * 50}" y="-116" width="30" height="16" rx="4" fill="${I}" opacity=".35"/>`).join("")}
-  <circle cx="112" cy="76" r="20" fill="none" stroke="${I}" stroke-width="7" opacity=".7"/>`;
+const notebook: Build = (c) =>
+  groundShadow(118, 50) +
+  box(150, 184, 12, shade(c, 0.9)) +
+  box(144, 178, 9, "#f5f3ec", { z: 12 }) +
+  box(150, 184, 11, c, { z: 21 }) +
+  Array.from({ length: 5 }, (_, i) =>
+    cylinder(7, 10, GREY, { x: -62, y: -64 + i * 32, z: 21 }),
+  ).join("");
 
-const laptopStand: Draw = (I, F) => `
-  <path d="M-160 104 l116 -200 h88 l-116 200 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M160 104 l-116 -200 h-88" fill="none" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-184 104 h368" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-96 -96 h192" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".5"/>`;
+const pens: Build = (c) =>
+  groundShadow(92, 40) +
+  cylinder(44, 86, shade(c, 0.82), { taper: 0.94 }) +
+  [-18, 2, 22].map((x, i) =>
+    cylinder(7, 120 + i * 10, [c, shade(c, 1.3), DARK][i]!, { x, y: i * 8 - 8, z: 70 }),
+  ).join("");
 
-const mouse: Draw = (I, F) => `
-  <path d="M0 -178 a128 128 0 0 1 128 128 v96 a128 128 0 0 1-256 0 v-96 a128 128 0 0 1 128-128 z" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M0 -178 v108" stroke="${I}" stroke-width="7"/>
-  <path d="M-128 -70 h256" stroke="${I}" stroke-width="7" opacity=".45"/>
-  <rect x="-14" y="-140" width="28" height="48" rx="14" fill="none" stroke="${I}" stroke-width="7"/>`;
+const folder: Build = (c) =>
+  groundShadow(124, 52) +
+  box(186, 130, 10, shade(c, 0.76)) +
+  box(180, 124, 8, "#f6f4ee", { z: 10 }) +
+  box(186, 130, 9, c, { z: 18 }) +
+  box(62, 12, 11, shade(c, 1.4), { x: 50, y: -56, z: 18 });
 
-const notebook: Draw = (I, F) => `
-  <rect x="-130" y="-172" width="260" height="344" rx="14" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-70 -172 v344" stroke="${I}" stroke-width="7" opacity=".5"/>
-  ${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="-100" cy="${-120 + i * 54}" r="11" fill="none" stroke="${I}" stroke-width="7" opacity=".6"/>`).join("")}
-  <path d="M-34 -96 h128 M-34 -40 h128 M-34 16 h128 M-34 72 h92" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".5"/>`;
+const pcb: Build = (c) =>
+  groundShadow(124, 52) +
+  box(196, 136, 10, shade(c, 0.74)) +
+  box(66, 54, 16, DARK, { z: 10 }) +
+  box(34, 26, 12, shade(c, 1.3), { x: -58, y: 34, z: 10 }) +
+  box(26, 26, 20, GREY, { x: 62, y: -32, z: 10 }) +
+  Array.from({ length: 6 }, (_, i) =>
+    box(12, 10, 14, shade(c, 1.45), { x: -70 + i * 26, y: -56, z: 10 }),
+  ).join("");
 
-const pens: Draw = (I, F) => `
-  ${[-96, 0, 96].map((x, i) => `
-  <g transform="translate(${x} ${i === 1 ? -14 : 10})">
-    <path d="M-30 -158 h60 v226 l-30 56 l-30-56 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M-30 -92 h60" stroke="${I}" stroke-width="7" opacity=".55"/>
-    <path d="M-30 68 h60" stroke="${I}" stroke-width="7" opacity=".55"/>
-  </g>`).join("")}`;
+const multimeter: Build = (c) =>
+  groundShadow(96, 46) +
+  box(118, 174, 26, c) +
+  box(92, 52, 6, "#dfe8e4", { y: -50, z: 26 }) +
+  cylinder(28, 10, DARK, { y: 22, z: 26 }) +
+  cylinder(9, 12, shade(c, 1.4), { x: -32, y: 68, z: 26 }) +
+  cylinder(9, 12, DARK, { x: 32, y: 68, z: 26 });
 
-const folder: Draw = (I, F) => `
-  <path d="M-170 -118 h128 l34 46 h178 a16 16 0 0 1 16 16 v190 a16 16 0 0 1-16 16 h-340 a16 16 0 0 1-16-16 v-236 a16 16 0 0 1 16-16 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-186 -16 h372" stroke="${I}" stroke-width="7" opacity=".45"/>
-  <path d="M-110 64 h220" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".4"/>`;
+const laptopStand: Build = (c) =>
+  groundShadow(124, 50) +
+  box(168, 20, 12, shade(c, 0.78), { y: 48 }) +
+  box(168, 20, 12, shade(c, 0.78), { y: -48 }) +
+  box(176, 128, 10, c, { z: 44 }) +
+  box(20, 110, 44, shade(c, 0.66), { x: -74, z: 0 }) +
+  box(20, 110, 44, shade(c, 0.66), { x: 74, z: 0 });
 
-const multimeter: Draw = (I, F) => `
-  <rect x="-128" y="-176" width="256" height="352" rx="24" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <rect x="-88" y="-136" width="176" height="80" rx="8" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-56 -96 h112" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-  <circle cx="0" cy="24" r="62" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M0 24 l0 -44" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="-62" cy="134" r="16" fill="none" stroke="${I}" stroke-width="7" opacity=".7"/>
-  <circle cx="62" cy="134" r="16" fill="none" stroke="${I}" stroke-width="7" opacity=".7"/>`;
+const coolingPad: Build = (c) =>
+  groundShadow(128, 52) +
+  box(200, 144, 16, c) +
+  cylinder(38, 6, shade(c, 0.6), { x: -46, z: 16 }) +
+  cylinder(38, 6, shade(c, 0.6), { x: 46, z: 16 }) +
+  cylinder(10, 9, GREY, { x: -46, z: 22 }) +
+  cylinder(10, 9, GREY, { x: 46, z: 22 });
 
-const mattress: Draw = (I, F) => `
-  <rect x="-186" y="-74" width="372" height="148" rx="34" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-186 -20 h372" stroke="${I}" stroke-width="7" opacity=".4"/>
-  ${[-124, -42, 42, 124].map((x) => `<circle cx="${x}" cy="28" r="13" fill="none" stroke="${I}" stroke-width="7" opacity=".55"/>`).join("")}
-  <path d="M-150 96 v34 M150 96 v34" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".5"/>`;
+const mouse: Build = (c) =>
+  groundShadow(74, 38) +
+  box(84, 128, 34, c) +
+  box(80, 60, 10, shade(c, 1.25), { y: -32, z: 34 }) +
+  box(8, 22, 12, DARK, { y: -40, z: 42 });
 
-const bucket: Draw = (I, F) => `
-  <path d="M-124 -82 h248 l-32 232 a26 26 0 0 1-26 22 h-132 a26 26 0 0 1-26-22 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-140 -82 h280" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-108 -92 a108 108 0 0 1 216 0" fill="none" stroke="${I}" stroke-width="7" opacity=".6"/>`;
+const charger: Build = (c) =>
+  groundShadow(84, 38) +
+  box(110, 110, 56, c) +
+  box(14, 14, 30, GREY, { x: -22, z: 56 }) +
+  box(14, 14, 30, GREY, { x: 22, z: 56 }) +
+  lying(7, 120, DARK, { y: 70, z: 0 });
 
-const rack: Draw = (I, _F) => `
-  <path d="M-160 -96 l64 248 M160 -96 l-64 248" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-160 -96 h320" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  ${[0, 1, 2, 3].map((i) => `<path d="M${-142 + i * 10} ${-40 + i * 46} h${284 - i * 20}" stroke="${I}" stroke-width="7" stroke-linecap="round" opacity=".55"/>`).join("")}`;
+const sleeve: Build = (c) =>
+  groundShadow(126, 52) +
+  box(204, 140, 26, c) +
+  box(204, 140, 5, shade(c, 0.62), { z: 26 }) +
+  box(44, 12, 8, shade(c, 1.35), { x: 62, y: -62, z: 28 });
 
-const charger: Draw = (I, F) => `
-  <rect x="-110" y="-146" width="220" height="168" rx="24" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-46 -146 v-44 M46 -146 v-44" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M0 22 c0 80 -130 48 -130 128" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
-  <rect x="-154" y="150" width="48" height="28" rx="7" fill="${I}" opacity=".45"/>`;
+const goggles: Build = (c) =>
+  groundShadow(104, 42) +
+  box(176, 56, 48, shade(c, 1.05), { z: 10 }) +
+  box(150, 44, 30, "#dcebe6", { y: -10, z: 20 }) +
+  box(40, 14, 12, DARK, { x: -100, y: 10, z: 34 }) +
+  box(40, 14, 12, DARK, { x: 100, y: 10, z: 34 });
 
-const coolingPad: Draw = (I, F) => `
-  <path d="M-184 86 l54 -170 h260 l54 170 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <circle cx="-66" cy="0" r="52" fill="none" stroke="${I}" stroke-width="7"/>
-  <circle cx="66" cy="0" r="52" fill="none" stroke="${I}" stroke-width="7"/>
-  <path d="M-66 -52 a52 52 0 0 1 52 52 M66 -52 a52 52 0 0 1 52 52" stroke="${I}" stroke-width="7" opacity=".5" fill="none"/>
-  <path d="M-184 86 h368" stroke="${I}" stroke-width="7" stroke-linecap="round"/>`;
+const labCoat: Build = (c) =>
+  groundShadow(98, 44) +
+  box(132, 62, 186, "#f1f3ef") +
+  box(10, 62, 186, shade(c, 0.9), { x: 0 }) +
+  box(44, 10, 34, shade(c, 1.1), { x: 38, y: -32, z: 54 }) +
+  box(54, 54, 26, shade(c, 0.8), { z: 186 }) +
+  box(36, 36, 18, c, { z: 212 });
 
-const sleeve: Draw = (I, F) => `
-  <rect x="-178" y="-116" width="356" height="232" rx="26" fill="${F}" stroke="${I}" stroke-width="7"/>
-  <path d="M-178 -46 h356" stroke="${I}" stroke-width="7" opacity=".45"/>
-  <path d="M-120 -46 a120 60 0 0 0 240 0" fill="none" stroke="${I}" stroke-width="7" opacity=".6"/>
-  <circle cx="134" cy="-80" r="14" fill="none" stroke="${I}" stroke-width="7" opacity=".7"/>`;
+const dumbbell: Build = (c) =>
+  groundShadow(118, 44) +
+  lying(16, 110, GREY) +
+  lying(46, 42, shade(c, 1.0), { x: -82 }) +
+  lying(46, 42, shade(c, 1.0), { x: 82 });
 
-const labCoat: Draw = (I, F) => `
-  <path d="M-46 -166 l-92 40 a30 30 0 0 0-18 28 v258 a26 26 0 0 0 26 26 h260 a26 26 0 0 0 26-26 v-258 a30 30 0 0 0-18-28 l-92-40 z" fill="${F}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-46 -166 l46 64 l46-64" fill="none" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M0 -102 v288" stroke="${I}" stroke-width="7" opacity=".45"/>
-  <rect x="34" y="52" width="76" height="70" rx="8" fill="none" stroke="${I}" stroke-width="7" opacity=".7"/>`;
+const bat: Build = (c) =>
+  groundShadow(78, 112) +
+  box(92, 44, 22, shade(c, 1.12), { y: 40 }) +
+  box(92, 44, 10, shade(c, 0.8), { y: 40, z: 22 }) +
+  box(34, 110, 20, shade(c, 0.9), { y: -60, z: 2 }) +
+  box(34, 24, 22, DARK, { y: -108, z: 2 });
 
-/* Most specific first — "laptop cooling pad" must not fall through to the
-   laptop-stand drawing, and "drawing board" must beat "board". */
-const MATCHERS: Array<[RegExp, Draw]> = [
+const ball: Build = (c) => groundShadow(70, 30) + sphere(72, c);
+
+const mattress: Build = (c) =>
+  groundShadow(142, 64) +
+  box(230, 160, 44, shade(c, 1.1)) +
+  box(222, 152, 6, shade(c, 1.35), { z: 44 }) +
+  box(230, 160, 8, c, { z: 0 });
+
+const bucket: Build = (c) =>
+  groundShadow(82, 38) +
+  cylinder(50, 112, c, { taper: 1.22 }) +
+  cylinder(61, 12, shade(c, 1.3), { z: 112, taper: 1.0 });
+
+const rack: Build = (c) =>
+  groundShadow(124, 52) +
+  box(14, 14, 160, GREY, { x: -86, y: 40 }) +
+  box(14, 14, 160, GREY, { x: 86, y: 40 }) +
+  box(14, 14, 160, shade(c, 0.9), { x: -86, y: -40 }) +
+  box(14, 14, 160, shade(c, 0.9), { x: 86, y: -40 }) +
+  Array.from({ length: 4 }, (_, i) =>
+    box(180, 8, 7, c, { y: -34 + i * 24, z: 150 }),
+  ).join("");
+
+/* Most specific pattern first. */
+const MATCHERS: Array<[RegExp, Build]> = [
   [/cooling pad/i, coolingPad],
-  [/laptop (sleeve|bag)|sleeve/i, sleeve],
+  [/laptop sleeve|sleeve/i, sleeve],
   [/laptop stand|stand/i, laptopStand],
   [/charger|adapter/i, charger],
   [/mouse/i, mouse],
   [/headphone|earphone|rockerz|wh-ch/i, headphones],
   [/speaker|jbl|boombox/i, speaker],
   [/multimeter/i, multimeter],
-  [/arduino|raspberry|esp32|component kit|resistor|breadboard|development board/i, board_pcb],
-  [/drawing board|drafter/i, board],
-  [/compass|divider|geometry box|drawing set|rotring/i, compass],
+  [/arduino|raspberry|esp32|component kit|resistor|breadboard|development board/i, pcb],
+  [/drawing board|drafter/i, drawingBoard],
+  [/geometry box|drawing set|rotring/i, geometryBox],
+  [/compass|divider/i, compass],
   [/graph book|notebook|classmate|register/i, notebook],
   [/pen|pencil|marker/i, pens],
-  [/folder|file/i, folder],
+  [/folder|document file/i, folder],
   [/lab coat|apron/i, labCoat],
   [/goggle|safety/i, goggles],
-  [/glassware|beaker|flask|dissection|burette|pipette/i, flask],
+  [/glassware|beaker/i, beakerSet],
+  [/flask|dissection|burette|pipette/i, flask],
   [/trolley|suitcase|luggage|duffel/i, trolley],
   [/backpack|rucksack|wildcraft|bag/i, backpack],
   [/kettle|heater|induction/i, kettle],
@@ -280,35 +333,37 @@ const MATCHERS: Array<[RegExp, Draw]> = [
   [/cricket bat|bat|racket|racquet/i, bat],
   [/football|volleyball|basketball|ball/i, ball],
   [/calculator|casio|classwiz|fx-/i, calculator],
-  /* Everything left over in the catalogue is a book: every textbook, every
-     set of solved papers, every study-material bundle. */
+  [/set|papers|material|booklet/i, bookStack],
   [/.*/, book],
 ];
 
-function pick(title: string): Draw {
-  for (const [pattern, draw] of MATCHERS) if (pattern.test(title)) return draw;
+function pick(title: string): Build {
+  for (const [pattern, build] of MATCHERS) if (pattern.test(title)) return build;
   return book;
 }
 
 export function placeholderSvg(title: string, key: string, categorySlug?: string): string {
   const theme = (categorySlug && ACCENT[categorySlug]) || FALLBACK;
-  const draw = pick(title);
-  /* A small deterministic rotation so a grid of the same object — and the
-     catalogue has a lot of books — does not look like a repeated tile. */
-  const tilt = ((hash(key) % 9) - 4) * 0.7;
-  const fill = `${theme.ink}1f`; // 12% of the accent
+  const build = pick(title);
+  /* A small deterministic yaw so a shelf of the same object — and the
+     catalogue is mostly books — does not look like one tile repeated. */
+  const yaw = ((hash(key) % 7) - 3) * 1.1;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="${escapeXml(title)}">
   <defs>
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="${theme.grid}" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="${theme.wash}"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="${theme.grid}" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(${tilt.toFixed(2)}) scale(0.92)"
-     stroke-linecap="round">${draw(theme.ink, fill)}
+  <g transform="translate(400 452) rotate(${yaw.toFixed(2)}) scale(1.12)">${build(theme.ink)}
   </g>
 </svg>`;
 }

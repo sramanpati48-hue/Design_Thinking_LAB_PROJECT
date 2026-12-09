@@ -3,17 +3,17 @@
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#d6e8e8" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="#eaf4f4"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#d6e8e8" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(0.70) scale(0.92)"
-     stroke-linecap="round">
-  <rect x="-170" y="-86" width="340" height="172" rx="86" fill="#0f6b701f" stroke="#0f6b70" stroke-width="7"/>
-  <circle cx="-62" cy="0" r="52" fill="none" stroke="#0f6b70" stroke-width="7"/>
-  <circle cx="-62" cy="0" r="18" fill="none" stroke="#0f6b70" stroke-width="7" opacity=".6"/>
-  <circle cx="62" cy="0" r="52" fill="none" stroke="#0f6b70" stroke-width="7"/>
-  <circle cx="62" cy="0" r="18" fill="none" stroke="#0f6b70" stroke-width="7" opacity=".6"/>
-  <path d="M-170 -120 h340" stroke="#0f6b70" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+  <g transform="translate(400 452) rotate(0.00) scale(1.12)"><ellipse cx="0" cy="0" rx="112" ry="46" fill="#0b1b16" opacity="0.13"/><path d="M-73.61 -151.7 L73.61 -66.7 A36.4 57.2 0 0 1 73.61 47.7
+       L-73.61 -37.3 A36.4 57.2 0 0 1 -73.61 -151.7 Z" fill="#156569"/><ellipse cx="73.61" cy="-9.5" rx="36.4" ry="57.2" fill="#5fa7ab"/><path d="M-75.342 -77.1 L75.342 9.899999999999999 A11.2 17.6 0 0 1 75.342 45.1
+       L-75.342 -41.9 A11.2 17.6 0 0 1 -75.342 -77.1 Z" fill="#0b3335"/><ellipse cx="75.342" cy="27.5" rx="11.2" ry="17.6" fill="#567a7c"/>
   </g>
 </svg>

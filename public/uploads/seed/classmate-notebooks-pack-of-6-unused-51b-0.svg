@@ -3,15 +3,35 @@
     <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e3ddf0" stroke-width="1"/>
     </pattern>
+    <linearGradient id="lift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="800" height="800" fill="#f1eef8"/>
   <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#lift)"/>
   <rect x="24.5" y="24.5" width="751" height="751" fill="none" stroke="#e3ddf0" stroke-width="1"/>
-  <g transform="translate(400 400) rotate(2.10) scale(0.92)"
-     stroke-linecap="round">
-  <rect x="-130" y="-172" width="260" height="344" rx="14" fill="#6b4ea81f" stroke="#6b4ea8" stroke-width="7"/>
-  <path d="M-70 -172 v344" stroke="#6b4ea8" stroke-width="7" opacity=".5"/>
-  <circle cx="-100" cy="-120" r="11" fill="none" stroke="#6b4ea8" stroke-width="7" opacity=".6"/><circle cx="-100" cy="-66" r="11" fill="none" stroke="#6b4ea8" stroke-width="7" opacity=".6"/><circle cx="-100" cy="-12" r="11" fill="none" stroke="#6b4ea8" stroke-width="7" opacity=".6"/><circle cx="-100" cy="42" r="11" fill="none" stroke="#6b4ea8" stroke-width="7" opacity=".6"/><circle cx="-100" cy="96" r="11" fill="none" stroke="#6b4ea8" stroke-width="7" opacity=".6"/><circle cx="-100" cy="150" r="11" fill="none" stroke="#6b4ea8" stroke-width="7" opacity=".6"/>
-  <path d="M-34 -96 h128 M-34 -40 h128 M-34 16 h128 M-34 72 h92" stroke="#6b4ea8" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  <g transform="translate(400 452) rotate(1.10) scale(1.12)"><ellipse cx="0" cy="0" rx="118" ry="50" fill="#0b1b16" opacity="0.13"/><polygon points="-144.6,-3.5 -14.7,71.5 -14.7,83.5 -144.6,8.5" fill="#5d478b"/><polygon points="144.6,-20.5 -14.7,71.5 -14.7,83.5 144.6,-8.5" fill="#443466"/><polygon points="14.7,-95.5 144.6,-20.5 -14.7,71.5 -144.6,-3.5" fill="#9c89c4"/><polygon points="-139.4,-12.5 -14.7,59.5 -14.7,68.5 -139.4,-3.5" fill="#c9c7c2"/><polygon points="139.4,-29.5 -14.7,59.5 -14.7,68.5 139.4,-20.5" fill="#93928e"/><polygon points="14.7,-101.5 139.4,-29.5 -14.7,59.5 -139.4,-12.5" fill="#f8f7f2"/><polygon points="-144.6,-23.5 -14.7,51.5 -14.7,62.5 -144.6,-12.5" fill="#674e9b"/><polygon points="144.6,-40.5 -14.7,51.5 -14.7,62.5 144.6,-29.5" fill="#4b3971"/><polygon points="14.7,-115.5 144.6,-40.5 -14.7,51.5 -144.6,-23.5" fill="#a48fd1"/><path d="M-10.392000000000001 -84 A12.124 7 0 0 0 13.856 -84
+       L13.856 -94 A12.124 7 0 0 0 -10.392000000000001 -94 Z"
+       fill="#646f6b"/><path d="M-10.392000000000001 -84 A12.124 7 0 0 1 13.856 -84
+       L13.856 -94 A12.124 7 0 0 1 -10.392000000000001 -94 Z"
+       fill="#646f6b"/><ellipse cx="1.732" cy="-94" rx="12.124" ry="7" fill="#aeb8b4"/><path d="M-38.104 -68 A12.124 7 0 0 0 -13.856 -68
+       L-13.856 -78 A12.124 7 0 0 0 -38.104 -78 Z"
+       fill="#646f6b"/><path d="M-38.104 -68 A12.124 7 0 0 1 -13.856 -68
+       L-13.856 -78 A12.124 7 0 0 1 -38.104 -78 Z"
+       fill="#646f6b"/><ellipse cx="-25.98" cy="-78" rx="12.124" ry="7" fill="#aeb8b4"/><path d="M-65.816 -52 A12.124 7 0 0 0 -41.568 -52
+       L-41.568 -62 A12.124 7 0 0 0 -65.816 -62 Z"
+       fill="#646f6b"/><path d="M-65.816 -52 A12.124 7 0 0 1 -41.568 -52
+       L-41.568 -62 A12.124 7 0 0 1 -65.816 -62 Z"
+       fill="#646f6b"/><ellipse cx="-53.692" cy="-62" rx="12.124" ry="7" fill="#aeb8b4"/><path d="M-93.52799999999999 -36 A12.124 7 0 0 0 -69.28 -36
+       L-69.28 -46 A12.124 7 0 0 0 -93.52799999999999 -46 Z"
+       fill="#646f6b"/><path d="M-93.52799999999999 -36 A12.124 7 0 0 1 -69.28 -36
+       L-69.28 -46 A12.124 7 0 0 1 -93.52799999999999 -46 Z"
+       fill="#646f6b"/><ellipse cx="-81.404" cy="-46" rx="12.124" ry="7" fill="#aeb8b4"/><path d="M-121.24 -20 A12.124 7 0 0 0 -96.992 -20
+       L-96.992 -30 A12.124 7 0 0 0 -121.24 -30 Z"
+       fill="#646f6b"/><path d="M-121.24 -20 A12.124 7 0 0 1 -96.992 -20
+       L-96.992 -30 A12.124 7 0 0 1 -121.24 -30 Z"
+       fill="#646f6b"/><ellipse cx="-109.116" cy="-30" rx="12.124" ry="7" fill="#aeb8b4"/>
   </g>
 </svg>
