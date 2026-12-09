@@ -43,11 +43,9 @@ export function SiteFooter() {
           <Link href="/browse" className="rounded-sm text-label text-ink-soft hover:text-ink">
             Browse
           </Link>
-          {DEMO ? null : (
-            <Link href="/sell" className="rounded-sm text-label text-ink-soft hover:text-ink">
-              Sell something
-            </Link>
-          )}
+          <Link href="/sell" className="rounded-sm text-label text-ink-soft hover:text-ink">
+            Sell something
+          </Link>
           <Link href="/help" className="rounded-sm text-label text-ink-soft hover:text-ink">
             How it works
           </Link>

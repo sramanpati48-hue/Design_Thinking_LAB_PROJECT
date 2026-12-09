@@ -46,12 +46,13 @@ export async function SiteHeader() {
             <span className="max-sm:sr-only">Browse</span>
           </NavLink>
 
-          {!DEMO && (
-            <NavLink href="/sell">
-              <Plus className="size-4" aria-hidden />
-              <span className="max-sm:sr-only">Sell</span>
-            </NavLink>
-          )}
+          {/* Shown in a demo build too. Submitting the form fails there and
+              says why, but the listing flow is half of what this application
+              is, and hiding it leaves a marketplace you can only buy from. */}
+          <NavLink href="/sell">
+            <Plus className="size-4" aria-hidden />
+            <span className="max-sm:sr-only">Sell</span>
+          </NavLink>
 
           <NavLink href="/cart">
             <span className="relative">
