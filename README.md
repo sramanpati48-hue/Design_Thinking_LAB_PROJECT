@@ -259,6 +259,40 @@ are configured; neither interferes with the other.
 
 ## Deploying to Vercel
 
+The demonstration build deploys with nothing configured, exactly as it does
+on Netlify. `vercel.json` sets `NEXT_PUBLIC_DEMO_MODE=true` as a build
+variable, so:
+
+1. Push this repository to GitHub.
+2. On [vercel.com/new](https://vercel.com/new), import it.
+3. Leave every setting alone — no environment variables, no database.
+4. Deploy.
+
+**Why the flag is a `NEXT_PUBLIC_` name.** Vercel's `build.env` and
+Netlify's `[build.environment]` apply to the build, not to the running
+server. A plain `DEMO_MODE` would therefore be absent at request time, and
+the deployed app would fall back to its real data layer: env validation
+would demand a `DATABASE_URL`, the route guard would bounce every signed-in
+page to `/sign-in`, and the pages that survived would try to reach a
+database that is not there. Next substitutes `NEXT_PUBLIC_` variables into
+the bundle while building, so the flag is baked in and no runtime variable
+is needed. Whether a build is a demonstration is decided when it is built,
+so this is the accurate place to decide it.
+
+`DEMO_MODE` still works for local runs, where the process environment is
+read directly:
+
+```bash
+DEMO_MODE=true npm run build && DEMO_MODE=true npm start
+```
+
+To deploy the real application, remove the `build` block from `vercel.json`
+and set the variables described below instead.
+
+---
+
+## Deploying the real application to Vercel
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsramanpati48-hue%2FDesign_Thinking_LAB_PROJECT&env=DATABASE_URL%2CBETTER_AUTH_SECRET%2CBETTER_AUTH_URL%2CCRON_SECRET%2CIMAGE_STORAGE%2CCLOUDINARY_CLOUD_NAME%2CCLOUDINARY_API_KEY%2CCLOUDINARY_API_SECRET%2CEMAIL_PROVIDER%2CEMAIL_FROM%2CRESEND_API_KEY%2CCAMPUS_EMAIL_DOMAINS%2CCAMPUS_ROLL_NUMBER_PATTERN%2CCAMPUS_ROLL_NUMBER_HINT%2CCAMPUS_DEPARTMENTS%2CCAMPUS_PICKUP_AREAS%2CRESERVATION_HOURS&envDescription=Copy%20from%20.env.example%3B%20DATABASE_URL%20must%20be%20a%20Neon%20pooled%20connection%20string&envLink=https%3A%2F%2Fgithub.com%2Fsramanpati48-hue%2FDesign_Thinking_LAB_PROJECT%2Fblob%2Fmain%2F.env.example)
 
 The button clones this repository and prompts for every variable below. It

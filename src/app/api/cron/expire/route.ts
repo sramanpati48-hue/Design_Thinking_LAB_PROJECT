@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 import { NextResponse, type NextRequest } from "next/server";
 
+import { DEMO } from "@/lib/demo/mode";
 import { env } from "@/lib/env";
 import { expireStaleReservations, warnExpiringReservations } from "@/lib/orders";
 import { pruneRateLimits } from "@/lib/rate-limit";
@@ -41,6 +42,15 @@ function authorised(request: NextRequest): boolean {
 }
 
 export async function GET(request: NextRequest) {
+  /* A demonstration build keeps its reservations in each visitor's own
+     cookie, where no scheduled job can reach them, and has no rate-limit
+     table to prune. Answered before the authorisation check because there
+     is nothing here to protect — and because a demo sets no CRON_SECRET,
+     so the check would otherwise turn every scheduled run into a 401. */
+  if (DEMO) {
+    return NextResponse.json({ demo: true, warned: 0, expired: 0, pruned: 0 });
+  }
+
   if (!authorised(request)) {
     return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   }

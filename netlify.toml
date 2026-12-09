@@ -25,7 +25,7 @@
   #
   # DELETE THIS LINE to deploy the real application, and set the variables
   # listed under [template.environment] below instead.
-  DEMO_MODE = "true"
+  NEXT_PUBLIC_DEMO_MODE = "true"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

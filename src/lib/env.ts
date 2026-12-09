@@ -117,6 +117,10 @@ const DEMO_DEFAULTS: Record<string, string> = {
 
 function load() {
   const source: Record<string, string | undefined> = { ...process.env };
+  /* The build-time name is inlined by Next, so it is present in the
+     deployed server bundle even when the host exposes no runtime variable. */
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === "true") source["DEMO_MODE"] = "true";
+
   if (source["DEMO_MODE"] === "true") {
     for (const [key, value] of Object.entries(DEMO_DEFAULTS)) {
       if (!source[key]) source[key] = value;

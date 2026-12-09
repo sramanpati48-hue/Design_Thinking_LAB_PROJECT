@@ -3,7 +3,12 @@
   "crons": [
     {
       "path": "/api/cron/expire",
-      "schedule": "0 * * * *"
+      "schedule": "0 3 * * *"
     }
-  ]
+  ],
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_DEMO_MODE": "true"
+    }
+  }
 }
