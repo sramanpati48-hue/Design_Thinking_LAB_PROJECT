@@ -185,6 +185,13 @@ would report permanent drift and demand a no-op migration on every
 
 ## Deploying
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsramanpati48-hue%2FDesign_Thinking_LAB_PROJECT&env=DATABASE_URL%2CBETTER_AUTH_SECRET%2CBETTER_AUTH_URL%2CCRON_SECRET%2CIMAGE_STORAGE%2CCLOUDINARY_CLOUD_NAME%2CCLOUDINARY_API_KEY%2CCLOUDINARY_API_SECRET%2CEMAIL_PROVIDER%2CEMAIL_FROM%2CRESEND_API_KEY%2CCAMPUS_EMAIL_DOMAINS%2CCAMPUS_ROLL_NUMBER_PATTERN%2CCAMPUS_ROLL_NUMBER_HINT%2CCAMPUS_DEPARTMENTS%2CCAMPUS_PICKUP_AREAS%2CRESERVATION_HOURS&envDescription=Copy%20from%20.env.example%3B%20DATABASE_URL%20must%20be%20a%20Neon%20pooled%20connection%20string&envLink=https%3A%2F%2Fgithub.com%2Fsramanpati48-hue%2FDesign_Thinking_LAB_PROJECT%2Fblob%2Fmain%2F.env.example)
+
+The button clones this repository and prompts for every variable below. It
+cannot create the database for you — do that first, or the first build fails
+on environment validation.
+
+
 The app is a standard Next.js 16 project and deploys to Vercel unchanged. Two
 things need to be true before it works, and both are easy to miss:
 
