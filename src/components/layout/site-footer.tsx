@@ -1,4 +1,5 @@
 import { DEMO } from "@/lib/demo/mode";
+import { resetDemo } from "@/app/actions/demo";
 import Link from "next/link";
 
 /**
@@ -50,6 +51,21 @@ export function SiteFooter() {
           <Link href="/help" className="rounded-sm text-label text-ink-soft hover:text-ink">
             How it works
           </Link>
+          {/* The demo's cart and orders live in a cookie the page cannot
+              clear itself, so the way back to a clean catalogue has to be a
+              server action. It sits here rather than in a banner because it
+              is for whoever is running the demonstration, not for whoever is
+              watching it. */}
+          {DEMO ? (
+            <form action={resetDemo}>
+              <button
+                type="submit"
+                className="rounded-sm text-label text-ink-soft transition-colors hover:text-ink"
+              >
+                Reset the demo
+              </button>
+            </form>
+          ) : null}
         </nav>
       </div>
     </footer>
